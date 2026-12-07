@@ -40,6 +40,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 UPROJECT = os.path.join(ROOT, "VR_Test", "VR_Test.uproject")
 ENGINE = os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.8")
 INI = os.path.join(ROOT, "VR_Test", "Config", "DefaultEngine.ini")
+INI_ANDROID = os.path.join(ROOT, "VR_Test", "Config", "Android", "AndroidEngine.ini")
 USERINI = os.path.join(ROOT, "VR_Test", "Saved", "Config", "WindowsEditor", "EditorPerProjectUserSettings.ini")
 MAPS = ["/Game/SoulCharger/Obra/L_SoulCharger_Obra", "/Game/SoulCharger/Mechanics/Breath/Maps/Test_Breath", "/Game/SoulCharger/Mechanics/Heart/Maps/Test_Heart", "/Game/SoulCharger/Mechanics/Mind/Maps/Test_Mind",
         "/Game/SoulCharger/Mechanics/Sequencer/Maps/Test_Sequencer", "/Game/SoulCharger/Mechanics/Draw/Maps/Test_Draw", "/Game/SoulCharger/Hall/Maps/Test_Hall"]
@@ -123,7 +124,7 @@ VARIANTES["v7mind"] = dict(pkg="com.almadigital.v7mind", nombre="V7 Mind", carpe
 Z = "/Game/Zemdaris/Maps/"
 VARIANTES["zemdaris"] = dict(pkg="com.almadigital.zemdaris", nombre="ZEMDARIS", carpeta="Android_Zemdaris",
                              maps=[Z + "L_Zem_Menu", Z + "L_Zem_Breath", Z + "L_Zem_Heart", Z + "L_Zem_Draw"],
-                             mapa_inicio=Z + "L_Zem_Menu.L_Zem_Menu", quest=True, copia=os.path.join("Packagings", "ZEMDARIS", "Android"))
+                             mapa_inicio=Z + "L_Zem_Menu.L_Zem_Menu", quest=True, sin_pso=True, copia=os.path.join("Packagings", "ZEMDARIS", "Android"))
 
 PICO_SEC = "[/Script/PICOOpenXRRuntimeSettings.PICOOpenXRRuntimeSettings]"
 
@@ -154,6 +155,15 @@ def ini_quest(ini):
     if not re.search(r'com\.oculus\.supportedDevices" android:value="[^"]*quest2', ini):
         sys.exit("el ini no lista quest2 en com.oculus.supportedDevices: no cocino.")
     return ini
+
+def ini_android_para(v, txt0):
+    # sin_pso: r.PSOPrecaching=0 solo en esa variante. Va en AndroidEngine.ini porque ahi esta el =1 que usan las demas apps.
+    if not v.get("sin_pso"):
+        return txt0
+    txt, n = re.subn(r"^r\.PSOPrecaching=1$", "r.PSOPrecaching=0", txt0, flags=re.M)
+    if n != 1:
+        sys.exit("AndroidEngine.ini: esperaba una linea 'r.PSOPrecaching=1' y hay %d: no cocino." % n)
+    return txt
 
 def fix_mcp_autostart():
     # el cocinado arranca con bAutoStartServer=False para no pelear el puerto 8000 con el editor; si esa
@@ -211,6 +221,8 @@ def main():
     import ini_respaldo
     ini0 = ini_respaldo.ini_limpio(INI)
     ini = ini_para(v, ini0)
+    and0 = ini_respaldo.ini_limpio(INI_ANDROID)
+    andr = ini_android_para(v, and0)
     cmd = comando_uat(v, arch)
     if a.variante.startswith("demo"):
         # la demo no se cocina con las perillas de prueba encendidas (autopiloto, senal falsa, reloj corto): ver tools/demo/verificar_perillas.py
@@ -233,6 +245,8 @@ def main():
         print("MAPS (-map=):\n  " + "\n  ".join(v["maps"]))
         print("cambios a DefaultEngine.ini (temporales):")
         print("\n".join(difflib.unified_diff(ini0.splitlines(), ini.splitlines(), "DefaultEngine.ini", "DefaultEngine.ini (UAT)", lineterm="", n=0)) or "  (ninguno)")
+        print("cambios a AndroidEngine.ini (temporales):")
+        print("\n".join(difflib.unified_diff(and0.splitlines(), andr.splitlines(), "AndroidEngine.ini", "AndroidEngine.ini (UAT)", lineterm="", n=0)) or "  (ninguno)")
         print("comando UAT:\n  " + " ".join(cmd))
         return
     shutil.rmtree(arch, ignore_errors=True)
@@ -242,10 +256,14 @@ def main():
     try:
         if ini != ini0:
             ini_respaldo.escribir_temporal(INI, ini)
+        if andr != and0:
+            ini_respaldo.escribir_temporal(INI_ANDROID, andr)
         with open(log, "w", encoding="utf-8", errors="ignore") as f:
             rc = subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=ROOT)
     finally:
         ini_respaldo.restaurar(INI, ini0)
+        if andr != and0:
+            ini_respaldo.restaurar(INI_ANDROID, and0)
         fix_mcp_autostart()
         import mcp_config; mcp_config.asegurar_autostart()
     print("UAT termino con codigo %d en %d min" % (rc, (time.time() - t0) / 60))
