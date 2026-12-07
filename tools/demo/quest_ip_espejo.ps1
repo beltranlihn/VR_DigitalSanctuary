@@ -28,6 +28,8 @@ $tmp = Join-Path $env:TEMP "UECommandLine.txt"
 foreach ($r in $rutas) {
     adb shell mkdir -p "$r" | Out-Null
     adb push $tmp "$r/UECommandLine.txt" | Out-Null
+    # 12-07: en un visor donde la app nunca se abrio, la carpeta queda a nombre de adb y la app no puede entrar (manda a 127.0.0.1)
+    adb shell "chmod 777 ${r}/.. $r; chmod 666 $r/UECommandLine.txt" 2>$null | Out-Null
     Write-Host "escrito: $r/UECommandLine.txt -> $linea"
 }
 if ($Lanzar) {

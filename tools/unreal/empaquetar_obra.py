@@ -7,6 +7,7 @@
   python tools/unreal/empaquetar_obra.py --variante metaballmesh # paquete com.almadigital.metaballmesh "Metaball Mesh" (solo Test_MetaballMesh)
   python tools/unreal/empaquetar_obra.py --variante entornoelegante # paquete com.almadigital.entornoelegante "Entorno Elegante" (solo Test_EntornoElegante)
   python tools/unreal/empaquetar_obra.py --variante demo # paquete com.almadigital.soulchargerdemo "Soul Charger Demo" (app aparte: menu + Breath + Draw)
+  python tools/unreal/empaquetar_obra.py --variante zemdaris # paquete com.almadigital.zemdaris "ZEMDARIS" (app aparte: L_Zem_Menu + Breath + Heart + Draw)
   python tools/unreal/empaquetar_obra.py --variante demo --en-seco   # muestra variante, mapas, comando UAT y cambios al ini; no escribe ni cocina
   python tools/unreal/empaquetar_obra.py --variante demo --nombre Demo_BDW   # la demo con otro nombre en el visor y en la copia
 
@@ -115,6 +116,15 @@ VARIANTES["v7galeria"] = dict(pkg="com.almadigital.v7galeria", nombre="V7 Galeri
 VARIANTES["v7mind"] = dict(pkg="com.almadigital.v7mind", nombre="V7 Mind", carpeta="Android_V7Mind",
                            maps=[V7 + "Maps/Test_V7Mind"], mapa_inicio=V7 + "Maps/Test_V7Mind.Test_V7Mind", quest=True)
 
+# 2026-12-08: ZEMDARIS VR (docs/zemdaris-vr/PRODUCCION-UNREAL.md §2), app aparte para GITEX: el menu nuevo + ENTERING, RECOGNIZING y
+# SURROUNDING, duplicados de la demo en /Game/Zemdaris (la V1.0 no se toca). quest=True como v6/v7. Se empaqueta en OTRO PC, desde
+# GitHub: python tools/unreal/empaquetar_obra.py --variante zemdaris  (antes, --en-seco). El menu abre los otros tres con OpenLevel
+# por nombre: los cuatro van en MAPS. Las perillas de prueba se revisan igual que en la demo (verificar_perillas.main(zem=True)).
+Z = "/Game/Zemdaris/Maps/"
+VARIANTES["zemdaris"] = dict(pkg="com.almadigital.zemdaris", nombre="ZEMDARIS", carpeta="Android_Zemdaris",
+                             maps=[Z + "L_Zem_Menu", Z + "L_Zem_Breath", Z + "L_Zem_Heart", Z + "L_Zem_Draw"],
+                             mapa_inicio=Z + "L_Zem_Menu.L_Zem_Menu", quest=True, copia=os.path.join("Packagings", "ZEMDARIS", "Android"))
+
 PICO_SEC = "[/Script/PICOOpenXRRuntimeSettings.PICOOpenXRRuntimeSettings]"
 
 def ini_pico(ini, hz):
@@ -207,6 +217,11 @@ def main():
         sys.path.insert(0, os.path.join(ROOT, "tools", "demo"))
         import verificar_perillas
         verificar_perillas.main()
+    if a.variante == "zemdaris":
+        # ZEMDARIS repite los niveles de la demo: las mismas perillas de prueba, leidas de Content/Zemdaris/Maps/L_Zem_*.umap
+        sys.path.insert(0, os.path.join(ROOT, "tools", "demo"))
+        import verificar_perillas
+        verificar_perillas.main(zem=True)
     if a.variante.startswith("innercanvas"):
         # Inner Canvas tampoco (idioma/nombre/mano automaticos, trazo sintetico, tiempos cortos, capturas)
         sys.path.insert(0, os.path.join(ROOT, "tools", "innercanvas"))

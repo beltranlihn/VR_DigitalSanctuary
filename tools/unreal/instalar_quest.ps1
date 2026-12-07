@@ -12,6 +12,7 @@
 #       espera que cargue Test_MetaballMesh.
 #   -Variante entornoelegante (2026-11-23): Entorno Elegante + metaball de malla, paquete com.almadigital.entornoelegante,
 #       carpeta Android_EntornoElegante; espera que cargue Test_EntornoElegante.
+#   -Variante zemdaris (2026-12-08): ZEMDARIS VR, paquete com.almadigital.zemdaris, carpeta Android_Zemdaris; espera que cargue L_Zem_Menu.
 #   -Simular: solo muestra paquete, carpeta, APK, OBB y destino en el visor; no toca adb.
 # Antes: python tools/unreal/empaquetar_obra.py [--variante v2|demo]. El visor tiene que estar conectado y con depuracion USB.
 # Si el OBB no queda (secure_mkdirs): abre la app una vez para que el sistema cree la carpeta y repite el push.
@@ -23,7 +24,7 @@
 #   -Variante v7 (2026-11-23): Soul Charger V7 (docs/obra-v7/PLAN-V7.md 6), paquete com.almadigital.soulchargerv7, carpeta
 #       Android_ObraV7; espera "OBRA: Hall - inicio" (el director V7 es un duplicado del de la Obra) y, como v6, no instala si
 #       el visor esta en uso. Solo con la orden del director (duda D9).
-param([ValidateSet("obra", "v2", "demo", "demobi", "v6", "v7", "almalab", "entornolomas", "metaballmesh", "entornoelegante", "v7galeria", "v7mind")][string]$Variante = "obra", [string]$Marcador = "", [switch]$Simular, [switch]$SinLanzar)
+param([ValidateSet("obra", "v2", "demo", "demobi", "v6", "v7", "almalab", "entornolomas", "metaballmesh", "entornoelegante", "v7galeria", "v7mind", "zemdaris")][string]$Variante = "obra", [string]$Marcador = "", [switch]$Simular, [switch]$SinLanzar)
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 # $marca = linea de logcat que confirma que arranco; $resumen = lineas que se muestran al final; $meta = como se llama ese punto
@@ -67,6 +68,12 @@ elseif ($Variante -eq "v7mind") {
   # 2026-11-24: Mind V7 (solo Test_V7Mind)
   $pkg = "com.almadigital.v7mind"; $dir = Join-Path $root "VR_Test\Saved\Packaged\Android_V7Mind"
   $marca = "seconds to LoadMap\(.*Test_V7Mind"; $resumen = "seconds to LoadMap\(.*Test_V7Mind|MINDCLARO|AMEBA|MINDPERF"; $meta = "MIND V7"   # TK-52b: con -MBPerf (UECommandLine.txt) BP_MindPerf_SC escribe "MINDPERF fase=<n> <nombre> dt_ms= fps="
+}
+elseif ($Variante -eq "zemdaris") {
+  # 2026-12-08: ZEMDARIS VR (docs/zemdaris-vr/PRODUCCION-UNREAL.md 2): menu nuevo + ENTERING, RECOGNIZING y SURROUNDING.
+  # Las lineas "ZEM nivel=<x> fase=<n> t=<s>" las escriben BP_ZemMenu_SC y BP_ZemFlow_SC en cada cambio de fase.
+  $pkg = "com.almadigital.zemdaris"; $dir = Join-Path $root "VR_Test\Saved\Packaged\Android_Zemdaris"
+  $marca = "seconds to LoadMap\(.*L_Zem_Menu"; $resumen = "ZEM nivel=|DEMO:|seconds to LoadMap\(.*L_Zem_"; $meta = "MENU (ZEMDARIS)"
 }
 elseif ($Variante -eq "demo" -or $Variante -eq "demobi") {
   $pkg = "com.almadigital.soulchargerdemo"; $dir = Join-Path $root "VR_Test\Saved\Packaged\Android_Demo"

@@ -3,6 +3,7 @@
   python tools/unreal/empaquetar_robot.py              # renderer movil (se ve como el Quest)
   python tools/unreal/empaquetar_robot.py --escritorio # renderer de escritorio (SM6), sin el formato movil
   python tools/unreal/empaquetar_robot.py --en-seco    # muestra comando y cambios al ini, no cocina
+  python tools/unreal/empaquetar_robot.py --variante zemdaris   # el robot de ZEMDARIS VR (L_Zem_*), carpeta Win64_RobotZem
 
 Es el MISMO contenido que el APK de la demo (L_Demo_Menu, L_Demo_Breath, L_Demo_Draw, L_Demo_Heart). En cada nivel, BP_MirrorLink_SC decide
 su rol solo: con visor emite (el Quest), sin visor recibe (este .exe) y mueve la camara y los mandos del VR Pawn con lo que llega.
@@ -30,6 +31,12 @@ V6 = "/Game/SoulCharger/ObraV6/"
 MAPS_V6 = [V6 + "L_SoulCharger_V6"] + [V6 + "Maps/V6_" + n for n in ("Hall", "Entering", "Recognizing", "Loving", "Attracting", "Surrounding")]
 MAPA_INICIO_V6 = V6 + "L_SoulCharger_V6.L_SoulCharger_V6"
 PACK_V6 = os.path.join(ROOT, "Packagings", "Soul Charger V6 Robot", "Windows")
+# --variante zemdaris (2026-12-08): el robot de ZEMDARIS VR (docs/zemdaris-vr/PRODUCCION-UNREAL.md §2): los cuatro L_Zem_* de
+# /Game/Zemdaris/Maps, con BP_ZemMirror_SC (lee el director y el menu nuevos). Arranca con -handleensurepercent=0. Se empaqueta
+# en OTRO PC, desde GitHub: python tools/unreal/empaquetar_robot.py --variante zemdaris  (antes, --en-seco).
+Z = "/Game/Zemdaris/Maps/"
+MAPS_ZEM = [Z + "L_Zem_Menu", Z + "L_Zem_Breath", Z + "L_Zem_Heart", Z + "L_Zem_Draw"]
+MAPA_INICIO_ZEM = Z + "L_Zem_Menu.L_Zem_Menu"
 # calidad en PC: MSAA 4x, 150 % de resolucion, texturas enteras (sin streaming de mips) y sin mensajes en pantalla
 CALIDAD = '-ExecCmds="r.MSAACount 4,r.ScreenPercentage 150,r.Streaming.FullyLoadUsedTextures 1,r.Streaming.PoolSize 4000,DisableAllScreenMessages"'
 
@@ -68,23 +75,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--escritorio", action="store_true", help="renderer de escritorio en vez del movil")
     ap.add_argument("--en-seco", action="store_true")
-    ap.add_argument("--variante", default="demo", choices=["demo", "v6"], help="demo = BDW (por defecto) · v6 = Soul Charger V6")
+    ap.add_argument("--variante", default="demo", choices=["demo", "v6", "zemdaris"], help="demo = BDW (por defecto) · v6 = Soul Charger V6 · zemdaris = ZEMDARIS VR")
     a = ap.parse_args()
     movil = not a.escritorio
     v6 = a.variante == "v6"
-    arch = os.path.join(ROOT, "VR_Test", "Saved", "Packaged", "Win64_RobotV6" if v6 else "Win64_Robot")
+    zem = a.variante == "zemdaris"
+    arch = os.path.join(ROOT, "VR_Test", "Saved", "Packaged", "Win64_RobotV6" if v6 else "Win64_RobotZem" if zem else "Win64_Robot")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import ini_respaldo
     ini0 = ini_respaldo.ini_limpio(INI)
-    ini = ini_para(ini0, movil, MAPA_INICIO_V6 if v6 else MAPA_INICIO)
-    cmd = comando_uat(arch, MAPS_V6 if v6 else MAPS)
+    ini = ini_para(ini0, movil, MAPA_INICIO_V6 if v6 else MAPA_INICIO_ZEM if zem else MAPA_INICIO)
+    cmd = comando_uat(arch, MAPS_V6 if v6 else MAPS_ZEM if zem else MAPS)
     args = ["-nohmd", "-unattended", "-MirrorRole=2", "-windowed", "-ResX=1920", "-ResY=1080", "-log"] + (["-FeatureLevelES31"] if movil else [])
+    if zem:
+        args.append("-handleensurepercent=0")     # un ensure no detiene el robot en plena feria
     # el robot repite la demo: tampoco se cocina con las perillas de prueba encendidas (tools/demo/verificar_perillas.py)
     if not v6:
         sys.path.insert(0, os.path.join(ROOT, "tools", "demo"))
         import verificar_perillas
-        verificar_perillas.main()
+        verificar_perillas.main(zem=zem)
     if a.en_seco:
+        print("variante %s  archivo: %s" % (a.variante, arch))
+        print("MAPS (-map=):\n  " + "\n  ".join(MAPS_V6 if v6 else MAPS_ZEM if zem else MAPS))
         print("renderer: " + ("movil (ES3.1)" if movil else "escritorio"))
         print("\n".join(difflib.unified_diff(ini0.splitlines(), ini.splitlines(), "DefaultEngine.ini", "(UAT)", lineterm="", n=0)))
         print("comando UAT:\n  " + " ".join(cmd))
@@ -141,7 +153,11 @@ def main():
     with open(os.path.join(os.path.dirname(exe), "Robot_ventana.bat"), "w", newline="") as f:
         f.write('@echo off\r\ncd /d "%~dp0"\r\nset MYIP=unknown\r\n' + ip +
                 'start "" "' + os.path.basename(exe) + '" ' + " ".join(args) + ' -MirrorMyIP=%MYIP%\r\n')
-    print("robot: %s\nlanzador: %s (pantalla completa en la segunda pantalla; Robot_ventana.bat = con borde)" % (exe, bat))
+    # 2026-12-08: Robot_mudo.bat = el de ventana con -nosound, para probar sin que nada suene en los parlantes
+    with open(os.path.join(os.path.dirname(exe), "Robot_mudo.bat"), "w", newline="") as f:
+        f.write('@echo off\r\ncd /d "%~dp0"\r\nset MYIP=unknown\r\n' + ip +
+                'start "" "' + os.path.basename(exe) + '" ' + " ".join(args) + ' -nosound -MirrorMyIP=%MYIP%\r\n')
+    print("robot: %s\nlanzador: %s (pantalla completa en la segunda pantalla; Robot_ventana.bat = con borde; Robot_mudo.bat = con borde y sin sonido)" % (exe, bat))
 
 if __name__ == "__main__":
     main()

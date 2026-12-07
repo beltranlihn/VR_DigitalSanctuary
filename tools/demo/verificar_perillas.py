@@ -6,6 +6,7 @@ Blueprint ya trae el valor de publico, no aparecer = bien. Las que tienen que es
 
   python tools/demo/verificar_perillas.py            # informe; sale con codigo 1 si algo no es de publico
   python tools/demo/verificar_perillas.py --mostrar  # ademas lista cada valor encontrado
+  python tools/demo/verificar_perillas.py --zem      # los niveles de ZEMDARIS (Content/Zemdaris/Maps/L_Zem_*), mismas reglas
 
 Lo llaman empaquetar_obra.py --variante demo y empaquetar_robot.py antes de cocinar.
 Si cambia un valor de publico, cambiarlo en PUBLICO y en docs/demo/DEMO-BDW.md (tabla "Antes del APK").
@@ -99,10 +100,16 @@ def valores(b, names, prop):
         out.append((t, v))
 
 
-def revisar(mostrar=False):
+MAPS_ZEM = os.path.join(ROOT, "VR_Test", "Content", "Zemdaris", "Maps")
+
+
+def revisar(mostrar=False, zem=False):
+    # zem=True (2026-12-08): los niveles de ZEMDARIS (L_Zem_*, duplicados de L_Demo_*) con las mismas reglas
     errores = []
     for mapa, reglas in PUBLICO.items():
-        path = os.path.join(MAPS, mapa + ".umap")
+        if zem:
+            mapa = mapa.replace("L_Demo_", "L_Zem_")
+        path = os.path.join(MAPS_ZEM if zem else MAPS, mapa + ".umap")
         if not os.path.exists(path):
             errores.append("%s: no existe %s" % (mapa, path)); continue
         b, names = leer(path)
@@ -124,15 +131,16 @@ def revisar(mostrar=False):
     return errores
 
 
-def main():
-    errores = revisar("--mostrar" in sys.argv)
+def main(zem=False):
+    zem = zem or "--zem" in sys.argv
+    errores = revisar("--mostrar" in sys.argv, zem)
     if errores:
         print("PERILLAS DE PRUEBA ENCENDIDAS - no se cocina la demo asi:")
         for e in errores:
             print("  - " + e)
         print("Arreglarlas en el editor (tabla 'Antes del APK' de docs/demo/DEMO-BDW.md), Save All, y volver a correr.")
         sys.exit(1)
-    print("perillas de la demo: valores de publico OK")
+    print("perillas de %s: valores de publico OK" % ("ZEMDARIS" if zem else "la demo"))
 
 
 if __name__ == "__main__":
