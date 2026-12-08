@@ -1,0 +1,38 @@
+[
+ {
+  "n": "SM_ZemPiedraEntering",
+  "fbx": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/fbx/SM_ZemPiedraEntering.fbx",
+  "tris": 6816,
+  "caja": "min (-44.5 -25.1 -2.7) max (3.8 25.1 106.3)"
+ },
+ {
+  "n": "SM_ZemPiedraRecognizing",
+  "fbx": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/fbx/SM_ZemPiedraRecognizing.fbx",
+  "tris": 6816,
+  "caja": "min (-43.9 -40.4 -2.8) max (2.9 40.4 83.9)"
+ },
+ {
+  "n": "SM_ZemPiedraSurrounding",
+  "fbx": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/fbx/SM_ZemPiedraSurrounding.fbx",
+  "tris": 10656,
+  "caja": "min (-51.6 -32.1 -2.7) max (8.0 31.9 101.7)"
+ },
+ {
+  "n": "SM_ZemMenuSuelo",
+  "fbx": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/fbx/SM_ZemMenuSuelo.fbx",
+  "tris": 2,
+  "caja": "min (-389.0 -762.5 -120.0) max (755.7 575.1 -120.0)"
+ },
+ {
+  "n": "SM_ZemMenuVentana",
+  "fbx": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/fbx/SM_ZemMenuVentana.fbx",
+  "tris": 4480,
+  "caja": "min (274.2 -541.6 -150.0) max (602.8 71.9 413.0)"
+ },
+ {
+  "n": "SM_ZemMenuHaz",
+  "fbx": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/fbx/SM_ZemMenuHaz.fbx",
+  "tris": 192,
+  "caja": "min (72.9 -357.4 -119.2) max (503.5 18.8 167.7)"
+ }
+]

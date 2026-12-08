@@ -1,0 +1,518 @@
+{
+ "nombre": "BP_ZemMenuArte_SC",
+ "carpeta": "/Game/Zemdaris/Blueprints",
+ "funcs": [
+  [
+   "ZArtEsconde",
+   "(fn ZArtEsconde ()\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu)) true)\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetBtnA (Variables|Default|GetMenu)) true)\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetBtnB (Variables|Default|GetMenu)) true)\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetBtnC (Variables|Default|GetMenu)) true)\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu)) true)\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu)) true)\n  (Rendering|SetActorHiddenInGame (Variables|Default|GetHandL) true)\n  (Rendering|SetActorHiddenInGame (Variables|Default|GetHandR) true)\n  (Rendering|SetActorHiddenInGame (Class|BPZemMenuSC|GetTitle (Variables|Default|GetMenu)) true))",
+   []
+  ],
+  [
+   "ZArtColoca",
+   "(fn ZArtColoca ()\n  (bind _ps (Actor|GetActorOfClass \"/Script/Engine.PlayerStart\"))\n  (bind _l (Transformation|GetActorLocation _ps))\n  (Transformation|SetActorLocationAndRotation self (Math|Vector|MakeVector (.x _l) (.y _l) (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)))) (Math|Rotator|MakeRotator 0.0 0.0 (+ (.yaw (Transformation|GetActorRotation _ps)) (Variables|Default|GetGiro))) false true)\n  (Variables|Default|SetLista true)\n  (CallFunction|ZArtBotones)\n  (CallFunction|ZArtMano)\n  (CallFunction|ZArtAhorro)\n  (Rendering|SetActorHiddenInGame (Actor|GetActorOfClass \"/Game/SoulCharger/Mechanics/Mind/Blueprints/BP_FluidMedium_SC.BP_FluidMedium_SC_C\") (Variables|Default|GetLugar))\n  (Development|PrintString \"ZEMARTE: menu ZEMDARIS en su sitio\" :bPrintToScreen false))",
+   []
+  ],
+  [
+   "ZArtBotones",
+   "(fn ZArtBotones ()\n  (bind _o (Transformation|GetActorLocation self))\n  (bind _y (.yaw (Transformation|GetActorRotation self)))\n  (bind _c (Math|Trig|Cos(Degrees) _y))\n  (bind _s (Math|Trig|Sin(Degrees) _y))\n  (Transformation|SetActorLocationAndRotation (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu)) (+ _o (Math|Vector|MakeVector (- (* 145.000 _c) (* 17.175 _s)) (+ (* 145.000 _s) (* 17.175 _c)) -23.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 180.00)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu))) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu))))) 9.117 5.000) true)\n  (Transformation|SetActorLocationAndRotation (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu)) (+ _o (Math|Vector|MakeVector (- (* 145.000 _c) (* 45.675 _s)) (+ (* 145.000 _s) (* 45.675 _c)) -23.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 180.00)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu))) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu))))) 9.617 5.000) true)\n  (Transformation|SetActorLocationAndRotation (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu)) (+ _o (Math|Vector|MakeVector (- (* 150.650 _c) (* -27.029 _s)) (+ (* 150.650 _s) (* -27.029 _c)) 26.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 188.50)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu))) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu))))) 9.800 4.667) true)\n  (Transformation|SetActorLocationAndRotation (Class|BPZemMenuSC|GetBtnA (Variables|Default|GetMenu)) (+ _o (Math|Vector|MakeVector (- (* 212.638 _c) (* -31.779 _s)) (+ (* 212.638 _s) (* -31.779 _c)) -50.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 171.50)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnA (Variables|Default|GetMenu))) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnA (Variables|Default|GetMenu))))) 32.000 70.000) true)\n  (Transformation|SetActorLocationAndRotation (Class|BPZemMenuSC|GetBtnC (Variables|Default|GetMenu)) (+ _o (Math|Vector|MakeVector (- (* 212.638 _c) (* 31.779 _s)) (+ (* 212.638 _s) (* 31.779 _c)) -50.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 188.50)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnC (Variables|Default|GetMenu))) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnC (Variables|Default|GetMenu))))) 32.000 70.000) true)\n  (Transformation|SetActorLocationAndRotation (Class|BPZemMenuSC|GetBtnB (Variables|Default|GetMenu)) (+ _o (Math|Vector|MakeVector (- (* 194.056 _c) (* 92.560 _s)) (+ (* 194.056 _s) (* 92.560 _c)) -50.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 205.50)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnB (Variables|Default|GetMenu))) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Class|BPZemMenuSC|GetBtnB (Variables|Default|GetMenu))))) 32.000 70.000) true))",
+   []
+  ],
+  [
+   "ZArtMano",
+   "(fn ZArtMano ()\n  (bind _o (Transformation|GetActorLocation self))\n  (bind _y (.yaw (Transformation|GetActorRotation self)))\n  (bind _c (Math|Trig|Cos(Degrees) _y))\n  (bind _s (Math|Trig|Sin(Degrees) _y))\n  (bind _es (Class|BPDemoVoiceSC|GetLangES (Class|BPZemMenuSC|GetVoice (Variables|Default|GetMenu))))\n  (Transformation|SetActorLocationAndRotation (Variables|Default|GetHandL) (+ _o (Math|Vector|MakeVector (- (* 145.0 _c) (* (select _es 19.425 17.175) _s)) (+ (* 145.0 _s) (* (select _es 19.425 17.175) _c)) -23.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 180.0)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Variables|Default|GetHandL)) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Variables|Default|GetHandL)))) (select _es 10.617 9.117) 5.0) true)\n  (Transformation|SetActorLocationAndRotation (Variables|Default|GetHandR) (+ _o (Math|Vector|MakeVector (- (* 145.0 _c) (* (select _es 50.175 45.675) _s)) (+ (* 145.0 _s) (* (select _es 50.175 45.675) _c)) -23.000)) (Math|Rotator|MakeRotator 0.0 0.0 (+ _y 180.0)) false true)\n  (Components|Box|SetBoxExtent (Class|BPShareButtonSC|GetHit (Variables|Default|GetHandR)) (Math|Vector|MakeVector (.x (Components|Box|GetUnscaledBoxExtent (Class|BPShareButtonSC|GetHit (Variables|Default|GetHandR)))) (select _es 9.617 9.617) 5.0) true))",
+   []
+  ],
+  [
+   "ZArtPaso",
+   "(fn ZArtPaso (Dt)\n  (bind _p (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)))\n  (Variables|Default|SetPort (Math|Interpolation|FInterptoConstant (Variables|Default|GetPort) (select (and (>= (Class|BPZemMenuSC|GetRT (Variables|Default|GetMenu)) 1.2) (or (<= _p 2) (== _p 5))) 1.0 0.0) Dt (select (and (>= (Class|BPZemMenuSC|GetRT (Variables|Default|GetMenu)) 1.2) (or (<= _p 2) (== _p 5))) 0.42 1.2)))\n  (Variables|Default|SetFig (Math|Interpolation|FInterptoConstant (Variables|Default|GetFig) (select (== _p 4) 1.0 0.0) Dt (select (== _p 4) 1.1 1.8)))\n  (Variables|Default|SetEnEs (select (== _p 2) (or (> (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu))) 0.1) (and (<= (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu))) 0.1) (>= (Math|Float|Fraction (/ (Class|BPZemMenuSC|GetPT (Variables|Default|GetMenu)) 12.0)) 0.5))) (and (or (> _p 2) (< _p 0)) (Class|BPDemoVoiceSC|GetLangES (Class|BPZemMenuSC|GetVoice (Variables|Default|GetMenu))))))\n  (Variables|Default|SetIdi (Math|Interpolation|FInterptoConstant (Variables|Default|GetIdi) (select (Variables|Default|GetEnEs) 1.0 0.0) Dt (select (Variables|Default|GetEnEs) 3.0 3.0)))\n  (CallFunction|ZArtEsconde)\n  (CallFunction|ZArtTurno :Dt Dt)\n  (Variables|Default|SetAbre (Math|Interpolation|FInterptoConstant (Variables|Default|GetAbre) (select (and (Variables|Default|GetLugar) (< _p 10)) 1.0 0.0) Dt (select (and (Variables|Default|GetLugar) (< _p 10)) 0.33 0.8)))\n  (Variables|Default|SetLuz (Math|Interpolation|FInterptoConstant (Variables|Default|GetLuz) (select (>= _p 6) 1.0 0.0) Dt (select (>= _p 6) 1.1 4.0)))\n  (CallFunction|ZArtPinta)\n  (CallFunction|ZArtPiedras)\n  (CallFunction|ZArtLugar))",
+   [
+    [
+     "Dt",
+     "float"
+    ]
+   ]
+  ],
+  [
+   "ZArtAhorro",
+   "(fn ZArtAhorro ()\n  (if (>= (Variables|Default|GetAhorro) 1)\n    (Rendering|Material|SetMaterial (Variables|Default|GetHaz) 0 \"/Game/Zemdaris/Materials/M_ZemHazEco_SC.M_ZemHazEco_SC\")))",
+   []
+  ],
+  [
+   "ZArtPiedras",
+   "(fn ZArtPiedras ()\n  (bind _k (Math|Float|Max(Float) (Variables|Default|GetKA) (Math|Float|Max(Float) (Variables|Default|GetKB) (Variables|Default|GetKC))))\n  (bind _c0 (Variables|Default|GetPiedraA))\n  (bind _e0 (and (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6) (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 1)))\n  (bind _d0 (select _e0 (Math|Float|Clamp(Float) (/ (- (Variables|Default|GetLuz) 0.35) 0.65) 0.0 1.0) 0.0))\n  (bind _s0 (* (+ 1.0 (* 0.08 (Variables|Default|GetKA))) (- 1.0 (* _d0 _d0))))\n  (Rendering|SetVisibility _c0 (and (> (select _e0 1.0 (Variables|Default|GetFig)) 0.004) (> _s0 0.01)))\n  (Transformation|SetRelativeLocation _c0 (Math|Vector|MakeVector (* (- 260.0 (* 10.0 (Variables|Default|GetKA))) 0.98902) (* (- 260.0 (* 10.0 (Variables|Default|GetKA))) -0.14781) -120.0) false true)\n  (Transformation|SetRelativeScale3D _c0 (Math|Vector|MakeVector _s0 _s0 _s0))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c0 \"K\" (Variables|Default|GetKA))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c0 \"Ver\" (select _e0 1.0 (Variables|Default|GetFig)))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c0 \"Baja\" (- _k (Variables|Default|GetKA)))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c0 \"Todo\" (select _e0 (Math|Float|Clamp(Float) (/ (Variables|Default|GetLuz) 0.45) 0.0 1.0) 0.0))\n  (bind _c1 (Variables|Default|GetPiedraC))\n  (bind _e1 (and (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6) (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 3)))\n  (bind _d1 (select _e1 (Math|Float|Clamp(Float) (/ (- (Variables|Default|GetLuz) 0.35) 0.65) 0.0 1.0) 0.0))\n  (bind _s1 (* (+ 1.0 (* 0.08 (Variables|Default|GetKC))) (- 1.0 (* _d1 _d1))))\n  (Rendering|SetVisibility _c1 (and (> (select _e1 1.0 (Variables|Default|GetFig)) 0.004) (> _s1 0.01)))\n  (Transformation|SetRelativeLocation _c1 (Math|Vector|MakeVector (* (- 260.0 (* 10.0 (Variables|Default|GetKC))) 0.98902) (* (- 260.0 (* 10.0 (Variables|Default|GetKC))) 0.14781) -120.0) false true)\n  (Transformation|SetRelativeScale3D _c1 (Math|Vector|MakeVector _s1 _s1 _s1))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c1 \"K\" (Variables|Default|GetKC))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c1 \"Ver\" (select _e1 1.0 (Variables|Default|GetFig)))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c1 \"Baja\" (- _k (Variables|Default|GetKC)))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c1 \"Todo\" (select _e1 (Math|Float|Clamp(Float) (/ (Variables|Default|GetLuz) 0.45) 0.0 1.0) 0.0))\n  (bind _c2 (Variables|Default|GetPiedraB))\n  (bind _e2 (and (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6) (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 2)))\n  (bind _d2 (select _e2 (Math|Float|Clamp(Float) (/ (- (Variables|Default|GetLuz) 0.35) 0.65) 0.0 1.0) 0.0))\n  (bind _s2 (* (+ 1.0 (* 0.08 (Variables|Default|GetKB))) (- 1.0 (* _d2 _d2))))\n  (Rendering|SetVisibility _c2 (and (> (select _e2 1.0 (Variables|Default|GetFig)) 0.004) (> _s2 0.01)))\n  (Transformation|SetRelativeLocation _c2 (Math|Vector|MakeVector (* (- 260.0 (* 10.0 (Variables|Default|GetKB))) 0.90259) (* (- 260.0 (* 10.0 (Variables|Default|GetKB))) 0.43051) -120.0) false true)\n  (Transformation|SetRelativeScale3D _c2 (Math|Vector|MakeVector _s2 _s2 _s2))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c2 \"K\" (Variables|Default|GetKB))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c2 \"Ver\" (select _e2 1.0 (Variables|Default|GetFig)))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c2 \"Baja\" (- _k (Variables|Default|GetKB)))\n  (Rendering|Material|SetScalarParameterValueonMaterials _c2 \"Todo\" (select _e2 (Math|Float|Clamp(Float) (/ (Variables|Default|GetLuz) 0.45) 0.0 1.0) 0.0)))",
+   []
+  ],
+  [
+   "ZArtLugar",
+   "(fn ZArtLugar ()\n  (Rendering|SetVisibility (Variables|Default|GetVentana) (> (Variables|Default|GetAbre) 0.001))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetVentana) \"Abre\" (Variables|Default|GetAbre))\n  (Rendering|SetVisibility (Variables|Default|GetSuelo) (> (Variables|Default|GetAbre) 0.001))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetSuelo) \"Abre\" (Variables|Default|GetAbre))\n  (Rendering|SetVisibility (Variables|Default|GetHaz) (> (Variables|Default|GetAbre) 0.001))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetHaz) \"Abre\" (Variables|Default|GetAbre))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetSuelo) \"Figs\" (Variables|Default|GetFig))\n  (Rendering|Material|SetVectorParameterValueonMaterials (Variables|Default|GetSuelo) \"Ks\" (Math|Vector|MakeVector (Variables|Default|GetKA) (Variables|Default|GetKC) (Variables|Default|GetKB))))",
+   []
+  ],
+  [
+   "ZArtTurno",
+   "(fn ZArtTurno (Dt)\n  (bind _hay (or (Class|BPZemMenuSC|GetHovA (Variables|Default|GetMenu)) (or (Class|BPZemMenuSC|GetHovB (Variables|Default|GetMenu)) (Class|BPZemMenuSC|GetHovC (Variables|Default|GetMenu)))))\n  (bind _solo (and (not _hay) (and (== (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 4) (> (Variables|Default|GetQuieto) 5.0))))\n  (bind _f (Math|Float|Fraction (/ (- (Variables|Default|GetQuieto) 5.0) 12.0)))\n  (bind _el (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6))\n  (Variables|Default|SetQuieto (select (or _hay (!= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 4)) 0.0 (+ (Variables|Default|GetQuieto) Dt)))\n  (Variables|Default|SetKA (Math|Interpolation|FInterptoConstant (Variables|Default|GetKA) (select (or (and _el (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 1)) (and (not _el) (or (Class|BPZemMenuSC|GetHovA (Variables|Default|GetMenu)) (and _solo (and (>= _f 0.0) (< _f 0.27)))))) 1.0 0.0) Dt (select (or (and _el (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 1)) (and (not _el) (or (Class|BPZemMenuSC|GetHovA (Variables|Default|GetMenu)) (and _solo (and (>= _f 0.0) (< _f 0.27)))))) 4.0 2.9)))\n  (Variables|Default|SetKC (Math|Interpolation|FInterptoConstant (Variables|Default|GetKC) (select (or (and _el (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 3)) (and (not _el) (or (Class|BPZemMenuSC|GetHovC (Variables|Default|GetMenu)) (and _solo (and (>= _f 0.333) (< _f 0.6)))))) 1.0 0.0) Dt (select (or (and _el (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 3)) (and (not _el) (or (Class|BPZemMenuSC|GetHovC (Variables|Default|GetMenu)) (and _solo (and (>= _f 0.333) (< _f 0.6)))))) 4.0 2.9)))\n  (Variables|Default|SetKB (Math|Interpolation|FInterptoConstant (Variables|Default|GetKB) (select (or (and _el (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 2)) (and (not _el) (or (Class|BPZemMenuSC|GetHovB (Variables|Default|GetMenu)) (and _solo (and (>= _f 0.667) (< _f 0.94)))))) 1.0 0.0) Dt (select (or (and _el (== (Class|BPZemMenuSC|GetChoice (Variables|Default|GetMenu)) 2)) (and (not _el) (or (Class|BPZemMenuSC|GetHovB (Variables|Default|GetMenu)) (and _solo (and (>= _f 0.667) (< _f 0.94)))))) 4.0 2.9))))",
+   [
+    [
+     "Dt",
+     "float"
+    ]
+   ]
+  ],
+  [
+   "ZArtPinta",
+   "(fn ZArtPinta ()\n  (bind _a (Variables|Default|GetPortada))\n  (bind _t (Variables|Default|GetTextos))\n  (bind _n (Variables|Default|GetNombres))\n  (bind _k (Math|Float|Max(Float) (Variables|Default|GetKA) (Math|Float|Max(Float) (Variables|Default|GetKB) (Variables|Default|GetKC))))\n  (Rendering|SetVisibility _a (or (> (Variables|Default|GetPort) 0.001) (== (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 3)))\n  (Rendering|SetVisibility _t (or (> (Variables|Default|GetFig) 0.001) (or (== (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 5) (== (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6))))\n  (Rendering|SetVisibility _n (> (Variables|Default|GetFig) 0.001))\n  (Rendering|Material|SetScalarParameterValueonMaterials _a \"Port\" (Variables|Default|GetPort))\n  (Rendering|Material|SetScalarParameterValueonMaterials _a \"Idi\" (Variables|Default|GetIdi))\n  (Rendering|Material|SetVectorParameterValueonMaterials _a \"PEn\" (Math|Vector|MakeVector (Class|BPCAppearLuzSC|GetAppearT (Class|BPShareButtonSC|GetAppearLuz (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu)))) (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu))) (Class|BPShareButtonSC|GetPressK (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu)))))\n  (Rendering|Material|SetVectorParameterValueonMaterials _a \"PEs\" (Math|Vector|MakeVector (Class|BPCAppearLuzSC|GetAppearT (Class|BPShareButtonSC|GetAppearLuz (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu)))) (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu))) (Class|BPShareButtonSC|GetPressK (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu)))))\n  (Rendering|Material|SetVectorParameterValueonMaterials _a \"PHL\" (Math|Vector|MakeVector (Class|BPCAppearLuzSC|GetAppearT (Class|BPShareButtonSC|GetAppearLuz (Variables|Default|GetHandL))) (Class|BPShareButtonSC|GetHoverK (Variables|Default|GetHandL)) (Class|BPShareButtonSC|GetPressK (Variables|Default|GetHandL))))\n  (Rendering|Material|SetVectorParameterValueonMaterials _a \"PHR\" (Math|Vector|MakeVector (Class|BPCAppearLuzSC|GetAppearT (Class|BPShareButtonSC|GetAppearLuz (Variables|Default|GetHandR))) (Class|BPShareButtonSC|GetHoverK (Variables|Default|GetHandR)) (Class|BPShareButtonSC|GetPressK (Variables|Default|GetHandR))))\n  (Rendering|Material|SetScalarParameterValueonMaterials _t \"Fig\" (Variables|Default|GetFig))\n  (Rendering|Material|SetScalarParameterValueonMaterials _t \"Idi\" (Variables|Default|GetIdi))\n  (Rendering|Material|SetVectorParameterValueonMaterials _t \"PB\" (Math|Vector|MakeVector (Class|BPCAppearLuzSC|GetAppearT (Class|BPShareButtonSC|GetAppearLuz (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu)))) (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu))) (Class|BPShareButtonSC|GetPressK (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu)))))\n  (Rendering|Material|SetVectorParameterValueonMaterials _t \"Lin\" (Math|Vector|MakeVector (Variables|Default|GetKA) (Variables|Default|GetKC) (Variables|Default|GetKB)))\n  (Rendering|Material|SetVectorParameterValueonMaterials _n \"Nom\" (Math|Vector|MakeVector (* (Variables|Default|GetFig) (- (+ 0.9 (* 0.1 (Variables|Default|GetKA))) (* 0.42 (- _k (Variables|Default|GetKA))))) (* (Variables|Default|GetFig) (- (+ 0.9 (* 0.1 (Variables|Default|GetKC))) (* 0.42 (- _k (Variables|Default|GetKC))))) (* (Variables|Default|GetFig) (- (+ 0.9 (* 0.1 (Variables|Default|GetKB))) (* 0.42 (- _k (Variables|Default|GetKB))))))))",
+   []
+  ],
+  [
+   "ZArtTick",
+   "(fn ZArtTick (Dt)\n  (Utilities|IsValid (Variables|Default|GetMenu)\n    (:\"Is Valid\"\n      (if (!= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 0)\n        (CallFunction|ZArtPrimera)\n        (CallFunction|ZArtPaso :Dt (Math|Float|Min(Float) Dt 0.0333))))))",
+   [
+    [
+     "Dt",
+     "float"
+    ]
+   ]
+  ],
+  [
+   "ZArtPrimera",
+   "(fn ZArtPrimera ()\n  (if (not (Variables|Default|GetLista))\n    (CallFunction|ZArtColoca)\n    (elif (== (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) -2)\n      (CallFunction|ZArtMano)\n      (elif (== (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6)\n        (Transformation|AttachActorToActor :self self :ParentActor (Game|GetPlayerPawn 0) :LocationRule \"KeepWorld\" :RotationRule \"KeepWorld\" :ScaleRule \"KeepWorld\" :bWeldSimulatedBodies false)))))",
+   []
+  ],
+  [
+   "ZArtArranca",
+   "(fn ZArtArranca ()\n  (Collision|SetActorEnableCollision self false)\n  (Variables|Default|SetMenu (Actor|GetActorOfClass \"/Game/Zemdaris/Blueprints/BP_ZemMenu_SC.BP_ZemMenu_SC_C\"))\n  (Variables|Default|SetHandL (Utilities|Array|Get(acopy) (Actor|GetAllActorsOfClasswithTag \"/Game/SoulCharger/Shared/Results/Blueprints/BP_ShareButton_SC.BP_ShareButton_SC_C\" \"demo_hand_l\") 0))\n  (Variables|Default|SetHandR (Utilities|Array|Get(acopy) (Actor|GetAllActorsOfClasswithTag \"/Game/SoulCharger/Shared/Results/Blueprints/BP_ShareButton_SC.BP_ShareButton_SC_C\" \"demo_hand_r\") 0))\n  (Rendering|SetVisibility (Variables|Default|GetPortada) false)\n  (Rendering|SetVisibility (Variables|Default|GetTextos) false)\n  (Rendering|SetVisibility (Variables|Default|GetNombres) false)\n  (Rendering|SetVisibility (Variables|Default|GetPiedraA) false)\n  (Rendering|SetVisibility (Variables|Default|GetPiedraB) false)\n  (Rendering|SetVisibility (Variables|Default|GetPiedraC) false)\n  (Rendering|SetVisibility (Variables|Default|GetVentana) false)\n  (Rendering|SetVisibility (Variables|Default|GetSuelo) false)\n  (Rendering|SetVisibility (Variables|Default|GetHaz) false))",
+   []
+  ]
+ ],
+ "vars": [
+  [
+   "bLista",
+   "bool"
+  ],
+  [
+   "bEnEs",
+   "bool"
+  ],
+  [
+   "Port",
+   "float"
+  ],
+  [
+   "Idi",
+   "float"
+  ],
+  [
+   "Fig",
+   "float"
+  ],
+  [
+   "Quieto",
+   "float"
+  ],
+  [
+   "KA",
+   "float"
+  ],
+  [
+   "KB",
+   "float"
+  ],
+  [
+   "KC",
+   "float"
+  ],
+  [
+   "Giro",
+   "float"
+  ],
+  [
+   "Abre",
+   "float"
+  ],
+  [
+   "Luz",
+   "float"
+  ],
+  [
+   "bLugar",
+   "bool"
+  ],
+  [
+   "Ahorro",
+   "int"
+  ]
+ ],
+ "objs": [
+  [
+   "Menu",
+   "/Game/Zemdaris/Blueprints/BP_ZemMenu_SC.BP_ZemMenu_SC_C",
+   ""
+  ],
+  [
+   "HandL",
+   "/Game/SoulCharger/Shared/Results/Blueprints/BP_ShareButton_SC.BP_ShareButton_SC_C",
+   ""
+  ],
+  [
+   "HandR",
+   "/Game/SoulCharger/Shared/Results/Blueprints/BP_ShareButton_SC.BP_ShareButton_SC_C",
+   ""
+  ]
+ ],
+ "editables": [
+  "Giro",
+  "bLugar",
+  "Ahorro"
+ ],
+ "cdo": [
+  {
+   "Giro": 0.0
+  },
+  {
+   "bLugar": true
+  }
+ ],
+ "comps": [
+  {
+   "n": "Raiz",
+   "cls": "/Script/Engine.SceneComponent",
+   "props": [
+    {
+     "RelativeLocation": "(X=0.0,Y=0.0,Z=0.0)"
+    }
+   ]
+  },
+  {
+   "n": "Portada",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Engine/BasicShapes/Plane.Plane"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/M_ZemMenu_SC.M_ZemMenu_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=145.000000,Y=33.800000,Z=1.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=90.000000,Roll=90.000000)"
+    },
+    {
+     "RelativeScale3D": "(X=1.280000,Y=0.640000,Z=1.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 20
+    }
+   ]
+  },
+  {
+   "n": "Textos",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Engine/BasicShapes/Plane.Plane"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/M_ZemMenuFig_SC.M_ZemMenuFig_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=143.407300,Y=21.432365,Z=3.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=98.500000,Roll=90.000000)"
+    },
+    {
+     "RelativeScale3D": "(X=1.280000,Y=0.640000,Z=1.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 20
+    }
+   ]
+  },
+  {
+   "n": "Nombres",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Engine/BasicShapes/Plane.Plane"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/M_ZemMenuNom_SC.M_ZemMenuNom_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=242.308887,Y=36.213306,Z=-2.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=98.500000,Roll=90.000000)"
+    },
+    {
+     "RelativeScale3D": "(X=2.240000,Y=0.280000,Z=1.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 19
+    }
+   ]
+  },
+  {
+   "n": "PiedraA",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Game/Zemdaris/Meshes/SM_ZemPiedraEntering.SM_ZemPiedraEntering"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/MI_ZemPiedraEntering_SC.MI_ZemPiedraEntering_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=257.144124,Y=-38.430447,Z=-120.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=-8.500000,Roll=0.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 0
+    }
+   ]
+  },
+  {
+   "n": "PiedraC",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Game/Zemdaris/Meshes/SM_ZemPiedraRecognizing.SM_ZemPiedraRecognizing"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/MI_ZemPiedraRecognizing_SC.MI_ZemPiedraRecognizing_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=257.144124,Y=38.430447,Z=-120.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=8.500000,Roll=0.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 0
+    }
+   ]
+  },
+  {
+   "n": "PiedraB",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Game/Zemdaris/Meshes/SM_ZemPiedraSurrounding.SM_ZemPiedraSurrounding"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/MI_ZemPiedraSurrounding_SC.MI_ZemPiedraSurrounding_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=234.672174,Y=111.932885,Z=-120.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=25.500000,Roll=0.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 0
+    }
+   ]
+  },
+  {
+   "n": "Ventana",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Game/Zemdaris/Meshes/SM_ZemMenuVentana.SM_ZemMenuVentana"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/M_ZemVentana_SC.M_ZemVentana_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 0
+    }
+   ]
+  },
+  {
+   "n": "Suelo",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Game/Zemdaris/Meshes/SM_ZemMenuSuelo.SM_ZemMenuSuelo"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/M_ZemSuelo_SC.M_ZemSuelo_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 0
+    }
+   ]
+  },
+  {
+   "n": "Haz",
+   "cls": "/Script/Engine.StaticMeshComponent",
+   "props": [
+    {
+     "StaticMesh": {
+      "refPath": "/Game/Zemdaris/Meshes/SM_ZemMenuHaz.SM_ZemMenuHaz"
+     }
+    },
+    {
+     "overrideMaterials": [
+      {
+       "refPath": "/Game/Zemdaris/Materials/M_ZemHaz_SC.M_ZemHaz_SC"
+      }
+     ]
+    },
+    {
+     "RelativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)"
+    },
+    {
+     "RelativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)"
+    },
+    {
+     "CastShadow": false
+    },
+    {
+     "BodyInstance": {
+      "collisionEnabled": "NoCollision",
+      "collisionProfileName": "NoCollision"
+     }
+    },
+    {
+     "TranslucencySortPriority": 5
+    }
+   ]
+  }
+ ]
+}

@@ -42,3 +42,9 @@
   - Prueba `draw/turno2`: color, pincel, tamaño, borrador y salir del borrador responden; fases 0 1 2 3 5 6 17 y 0 errores de Blueprint. Detalle: `draw/out/teclas.json`.
   - `BP_ZemDibujo` aparece con cambios sin guardar, pero sus funciones son iguales a las guardadas a las 03:46: al cerrar Unreal, no hace falta guardarlo.
   - Dentro de un `execute_tool_script` el juego SÍ avanza mientras se llaman herramientas (con `time.sleep` no). `set_actor_transform` sobre la paleta en PIE no recrea componentes.
+- 2026-12-08 08:10 **PC de la casa, notas de Beltrán en las gafas (menú).**
+  - Láser: los botones de la mano estaban en el mismo sitio que los de idioma y, ocultos, atrapaban el rayo (reproducido: apuntando a ESPAÑOL pegaba en `demo_hand_r`). `ZArtEsconde` enciende la colisión de cada botón solo en su fase: idioma 2, mano -1, piedras y BACK 4. `LastPressN`, `LastPressN2`, `ZR1`, `ZR2` son editables en la instancia: ponerlos en 7 en PIE simula el gatillo.
+  - Apertura: ventana y haz giran `GV` (30°) hacia la persona (`tools/zemdaris/menu/piedras.py`); el charco del suelo se recalcula en `SueloPS`. Mallas `SM_ZemMenu*Frente`; `Fuerza` del haz 0,60 → 0,36. Volver: las mallas sin `Frente` y los materiales del commit 1241439 (van juntos).
+  - Manos: `BP_ZemManos_SC` (copia de `BP_ManosV7_SC`) en los 4 niveles: `SKM_ICMano8_R/L` + `MI_Hand_SC`, escala 0,9. El pawn no se toca. Crédito pendiente: PolyOne Studio, CC-BY 4.0.
+  - 🔴 No cerrar el editor con `QUIT_EDITOR` desde un PIE: sale con fallo. No leer grafos de los originales: los marca sucios y el cierre pregunta.
+  - Mezcla de voz: al final (Beltrán). `BP_ZemMezcla_SC` corregido, sin medir, en `VR_Test/Saved/ClaudeScripts/Zemdaris/audio/pendiente/`. `mezcla_ue.json` y `ue_5_duck.py` llevan el nodo equivocado.

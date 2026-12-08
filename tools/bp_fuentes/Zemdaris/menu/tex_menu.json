@@ -1,0 +1,136 @@
+[
+ {
+  "n": "T_ZemMenuEN",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuEN.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_VectorDisplacementmap"
+   },
+   {
+    "MipGenSettings": "TMGS_Sharpen2"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuES",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuES.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_VectorDisplacementmap"
+   },
+   {
+    "MipGenSettings": "TMGS_Sharpen2"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuFigEN",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuFigEN.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_VectorDisplacementmap"
+   },
+   {
+    "MipGenSettings": "TMGS_Sharpen2"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuFigES",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuFigES.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_VectorDisplacementmap"
+   },
+   {
+    "MipGenSettings": "TMGS_Sharpen2"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuNom",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuNom.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_Grayscale"
+   },
+   {
+    "MipGenSettings": "TMGS_Sharpen2"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuSombra",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuSombra.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_VectorDisplacementmap"
+   },
+   {
+    "MipGenSettings": "TMGS_Sharpen2"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuLuz",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuLuz.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": true
+   },
+   {
+    "CompressionSettings": "TC_Default"
+   },
+   {
+    "AddressX": "TA_Clamp"
+   },
+   {
+    "AddressY": "TA_Clamp"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemMenuPiso",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/menu/tex/T_ZemMenuPiso.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": true
+   },
+   {
+    "CompressionSettings": "TC_Default"
+   },
+   {
+    "AddressX": "TA_Wrap"
+   },
+   {
+    "AddressY": "TA_Wrap"
+   }
+  ]
+ }
+]
