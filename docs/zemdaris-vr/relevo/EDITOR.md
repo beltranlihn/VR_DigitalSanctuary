@@ -70,3 +70,5 @@
   - Volver: borrar `Instr_Panel` de cada nivel, o los códigos `base` de `enganche.json`.
   - Español en PIE: abrir el editor con `-ini:Engine:[/Script/UnrealEd.UnrealEdEngine]:InEditorGameURLOptions=?Lang=es?Hand=r`.
   - 🔴 Varios `execute_tool_script` largos durante un PIE tiraron el editor al detenerlo (`PlayLevel.cpp:553`, el historial de deshacer retiene `BP_SoulState`). Sin script largo se detuvo bien. Para fotos: `CaptureEditorImage` suelto.
+- 2026-12-08 09:34 **PC de la casa, bloque 4, parte 1 (ventana de frente y avance).** Respaldo: `respaldo/casa_0923_b4/`. Fuente y explicación: `tools/bp_fuentes/Zemdaris/avance/`.
+  - Visto en PIE con ENTERING y RECOGNIZING, de la elección a que abre el nivel. `L_Zem_Menu` (40 actores): `VoBreath`, `VoHeart` y `VoDraw` pasan a `VO_Z02b/h/d`.

@@ -1,0 +1,82 @@
+{
+ "bp": "/Game/Zemdaris/Blueprints/BP_ZemMenuArte_SC.BP_ZemMenuArte_SC",
+ "vars": [
+  [
+   "AvT",
+   "float"
+  ],
+  [
+   "AvV",
+   "float"
+  ],
+  [
+   "AvA",
+   "float"
+  ],
+  [
+   "AvObj",
+   "float"
+  ],
+  [
+   "AvTope",
+   "float"
+  ],
+  [
+   "AvX",
+   "float"
+  ],
+  [
+   "AvY",
+   "float"
+  ],
+  [
+   "AvZ",
+   "float"
+  ],
+  [
+   "AvPos",
+   "bool"
+  ],
+  [
+   "AvCal",
+   "bool"
+  ]
+ ],
+ "editables": [
+  "AvTope"
+ ],
+ "funcs": [
+  [
+   "ZArtDeFrente",
+   []
+  ],
+  [
+   "ZArtMueve",
+   [
+    [
+     "Dt",
+     "float"
+    ]
+   ]
+  ],
+  [
+   "ZArtAvance",
+   [
+    [
+     "Dt",
+     "float"
+    ]
+   ]
+  ]
+ ],
+ "cdo": {
+  "AvObj": 17.0,
+  "AvTope": 470.0
+ },
+ "codes": {
+  "ZArtDeFrente": "(fn ZArtDeFrente ()\n  (Variables|Default|SetAvX (- (.x (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (.x (Transformation|GetActorLocation (Game|GetPlayerPawn 0)))))\n  (Variables|Default|SetAvY (- (.y (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (.y (Transformation|GetActorLocation (Game|GetPlayerPawn 0)))))\n  (Variables|Default|SetAvZ (- (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (.z (Transformation|GetActorLocation (Game|GetPlayerPawn 0)))))\n  (Transformation|SetActorLocationAndRotation self (+ (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|MakeVector 0.0 0.0 -65.0)) (Math|Rotator|MakeRotator 0.0 0.0 (+ 28.17 (+ (.yaw (Transformation|GetActorRotation (Actor|GetActorOfClass \"/Script/Engine.PlayerStart\"))) (Variables|Default|GetGiro)))) false true)\n  (Variables|Default|SetAvPos true)\n  (Development|PrintString \"ZEMARTE: la ventana queda de frente\" :bPrintToScreen false))\n",
+  "ZArtMueve": "(fn ZArtMueve (Dt)\n  (if (and (not (Variables|Default|GetAvCal)) (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 8))\n    (Variables|Default|SetAvCal true)\n    (Variables|Default|SetAvObj (/ (- 562.4 (Variables|Default|GetAvA)) (select (Class|BPDemoVoiceSC|GetLangES (Class|BPZemMenuSC|GetVoice (Variables|Default|GetMenu))) 19.96 17.13))))\n  (Variables|Default|SetAvV (Math|Interpolation|FInterptoConstant (Variables|Default|GetAvV) (select (< (Variables|Default|GetAvT) 3.0) 0.0 (Variables|Default|GetAvObj)) Dt 7.0))\n  (Variables|Default|SetAvA (Math|Float|Min(Float) (+ (Variables|Default|GetAvA) (* (Variables|Default|GetAvV) Dt)) (Variables|Default|GetAvTope)))\n  (Transformation|SetActorRelativeLocation self (Math|Vector|MakeVector (- (Variables|Default|GetAvX) (Variables|Default|GetAvA)) (Variables|Default|GetAvY) (- (Variables|Default|GetAvZ) 65.0)) false true))\n",
+  "ZArtAvance": "(fn ZArtAvance (Dt)\n  (if (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 6)\n    (Variables|Default|SetAvT (+ (Variables|Default|GetAvT) Dt))\n    (if (Variables|Default|GetAvPos)\n      (CallFunction|ZArtMueve :Dt Dt)\n      (elif (and (>= (Variables|Default|GetAvT) 1.45) (<= (Variables|Default|GetAbre) 0.001))\n        (CallFunction|ZArtDeFrente)))))\n",
+  "ZArtPaso": "(fn ZArtPaso (Dt)\n  (bind _p (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)))\n  (Variables|Default|SetPort (Math|Interpolation|FInterptoConstant (Variables|Default|GetPort) (select (and (>= (Class|BPZemMenuSC|GetRT (Variables|Default|GetMenu)) 1.2) (or (<= _p 2) (== _p 5))) 1.0 0.0) Dt (select (and (>= (Class|BPZemMenuSC|GetRT (Variables|Default|GetMenu)) 1.2) (or (<= _p 2) (== _p 5))) 0.42 1.2)))\n  (Variables|Default|SetFig (Math|Interpolation|FInterptoConstant (Variables|Default|GetFig) (select (== _p 4) 1.0 0.0) Dt (select (== _p 4) 1.1 1.8)))\n  (Variables|Default|SetEnEs (select (== _p 2) (or (> (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnEs (Variables|Default|GetMenu))) 0.1) (and (<= (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnEn (Variables|Default|GetMenu))) 0.1) (>= (Math|Float|Fraction (/ (Class|BPZemMenuSC|GetPT (Variables|Default|GetMenu)) 12.0)) 0.5))) (and (or (> _p 2) (< _p 0)) (Class|BPDemoVoiceSC|GetLangES (Class|BPZemMenuSC|GetVoice (Variables|Default|GetMenu))))))\n  (Variables|Default|SetIdi (Math|Interpolation|FInterptoConstant (Variables|Default|GetIdi) (select (Variables|Default|GetEnEs) 1.0 0.0) Dt (select (Variables|Default|GetEnEs) 3.0 3.0)))\n  (CallFunction|ZArtEsconde)\n  (CallFunction|ZArtTurno :Dt Dt)\n  (Variables|Default|SetAbre (Math|Interpolation|FInterptoConstant (Variables|Default|GetAbre) (select (and (Variables|Default|GetLugar) (and (< _p 12) (or (< (Variables|Default|GetAvT) 1.45) (Variables|Default|GetAvPos)))) 1.0 0.0) Dt (select (and (Variables|Default|GetLugar) (and (< _p 12) (or (< (Variables|Default|GetAvT) 1.45) (Variables|Default|GetAvPos)))) (select (Variables|Default|GetAvPos) 1.3 0.33) (select (< (Variables|Default|GetAvT) 0.01) 0.8 1.7))))\n  (Variables|Default|SetLuz (Math|Interpolation|FInterptoConstant (Variables|Default|GetLuz) (select (>= _p 6) 1.0 0.0) Dt (select (>= _p 6) 1.1 4.0)))\n  (CallFunction|ZArtAvance :Dt Dt)\n  (CallFunction|ZArtPinta)\n  (CallFunction|ZArtPiedras)\n  (CallFunction|ZArtLugar))\n"
+ }
+}
