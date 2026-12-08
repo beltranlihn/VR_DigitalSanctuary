@@ -17,6 +17,7 @@ Variantes:
   inclina      con el menu abierto baja la cabeza 30 cm un momento y vuelve: el menu NO se tiene que mover
   sentado      todo el menu con la cabeza 45 cm mas abajo: el laser tiene que dar donde se ven los botones
   chico        en la experiencia la cabeza esta 35 cm mas abajo (persona baja, o silla baja): nada se tiene que cortar con el suelo o el mar
+  cabeza       corre la cabeza con las figuras a la vista (los dos ojos, a 6,3 cm) y en la calibracion (20 cm a cada lado, 15 arriba); imprime la hora de cada postura
   alto         en la experiencia la cabeza esta 20 cm mas arriba (1,40 m)
   dosfig       las dos manos apuntan a figuras distintas antes de elegir
   nadie        en la experiencia no hace nada
@@ -59,6 +60,7 @@ class Persona:
         self.act = {}
         self.gat = {"l": 0.0, "r": 0.0}
         self.aga = {"l": 0.0, "r": 0.0}
+        self.t8 = 0.0
         self.fn = None                              # movimiento continuo: fn(t) -> None, corre en el hilo de envio
         self.t0 = time.time()
         self.vivo = True
@@ -257,6 +259,15 @@ def menu(p, L, exp, idi, mano, var):
             L.leer()
             if vio(sigue):
                 falla("menu: apretar fuera de %s lo eligio igual" % que)
+        if fase == 4 and "cabeza" in var:
+            p.apuntar(m, punto)
+            o = p.ojo
+            for que2, dy, pit in (("centro", 0.0, 0.0), ("abajo", 0.0, -18.0), ("ojo izquierdo", -3.15, -18.0), ("ojo derecho", 3.15, -18.0)):
+                p.ojo, p.mira = (o[0], o[1] + dy, o[2]), (pit, 0.0)
+                time.sleep(1.6)
+                print("CABEZA figuras %s %s" % (que2, time.strftime("%H%M%S", time.gmtime())), flush=True)
+                time.sleep(0.9)
+            p.ojo, p.mira = o, (0.0, 0.0)
         bien = False
         for intento in range(3):
             p.apuntar(m, punto)
@@ -278,7 +289,13 @@ def menu(p, L, exp, idi, mano, var):
         def fn(_):
             if L.nivel == "L_Zem_Menu":
                 t = time.time() - t7
-                p.ojo = (o[0] + (6.25 * t * t if t < 4 else 100 + 50 * (t - 4)), o[1], o[2])
+                dy = dz = 0.0
+                if "cabeza" in var and p.t8:
+                    q = time.time() - p.t8
+                    for t1, t2, y2, z2 in ((3.4, 4.9, -20.0, 0.0), (4.9, 6.4, 20.0, 0.0), (6.4, 7.9, 0.0, 15.0)):
+                        if t1 <= q < t2:
+                            dy, dz = y2, z2
+                p.ojo = (o[0] + (6.25 * t * t if t < 4 else 100 + 50 * (t - 4)), o[1] + dy, o[2] + dz)
         p.fn = fn
     viaje()
     for f in (7, 8, 10):
@@ -286,6 +303,9 @@ def menu(p, L, exp, idi, mano, var):
         if not L.hasta(lambda: vio(f) or L.nivel == NIVEL[exp], 60, c):
             falla("menu: no llego la fase %d" % f)
             return False
+        if f == 8:
+            p.t8 = time.time()
+            print("CABEZA calibracion empieza %s" % time.strftime("%H%M%S", time.gmtime()), flush=True)
         if f in sm:
             time.sleep(3)
             return salir(p, L, "menu fase %d" % f) and None

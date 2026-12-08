@@ -16,8 +16,8 @@
 - Volver: borrar `Zem_Paso` y `Zem_HUD3` de `L_Zem_Menu` y reponer los tres niveles, `BP_ZemMenuArte_SC` y `M_ZemVentana_SC` del commit f4dfcde.
 
 ## Calibración: las gráficas crecen con la ventana (2026-12-08, 13:20)
-- `ZemPasoPS_body.hlsl`, `ESC`: el tamaño de las gráficas sale de la distancia real a la ventana (`Cen.x`), con 4,5 cm de margen. Nunca las corta el borde.
+- `ZemPasoPS_body.hlsl`: las gráficas miden siempre lo mismo (`ESC` 0,90, unos 36 grados) y la apertura no las corta: la tinta se junta aparte y va encima de la luz. Es oscura sobre lo celeste y clara sobre el muro; el cambio se calcula desde el centro de la cabeza (`Cab`, `PasoCabeza`), igual para los dos ojos.
 - Las cuatro lecturas entran juntas 0,5 s antes de nombrar la primera, a media tinta; cada una toma su tinta y su color al nombrarla. Se van en `UN` (`tiempos.py`), ya empezada la frase Z04. Los tiempos de las voces no cambian.
-- `ZArtRitmo` (`ritmo.dsl`), llamada al final de `ZArtDeFrente`: en inglés la bienvenida avanza 1,28 veces más rápido, porque dura menos. En la instancia de `L_Zem_Menu`: `AvObj` 25, `AvLejos` 390.
+- `ZArtRitmo` (`ritmo.dsl`), llamada al final de `ZArtDeFrente`: en inglés la bienvenida avanza 1,28 veces más rápido, porque dura menos. En la instancia de `L_Zem_Menu`: `AvObj` 25, `AvLejos` 110 (la ventana empieza la calibración a unos 2,75 m: las gráficas quedan enteras sobre lo celeste con la cabeza 20 cm corrida). En `ZArtCruce` el disco del muro retrocede a 1,7 m (392,4).
 - `ZArtApaga` (`apaga.dsl`), última del Tick: el haz y la mancha del piso se apagan juntos entre 0,3 y 2,1 s de la calibración. El haz parte de 0,36, el valor del material: antes saltaba a 0,6 al empezar.
 - Volver: `M_ZemPaso` y `BP_ZemMenuArte_SC` del commit 1472a6a.
