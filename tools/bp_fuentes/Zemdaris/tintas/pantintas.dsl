@@ -1,0 +1,22 @@
+(fn PanTintas ()
+  (Rendering|Material|SetVectorParameterValueonMaterials (Variables|Default|GetPanel) "TinA" (Math|Vector|MakeVector -1.0 -1.0 -1.0))
+  (bind _dib (Actor|GetActorOfClass "/Game/Zemdaris/Blueprints/BP_ZemDibujo.BP_ZemDibujo_C"))
+  (Utilities|IsValid _dib
+    (:"Is Valid"
+      (Variables|Default|SetTinA (Math|Vector|VectorZero))
+      (Variables|Default|SetTinB (Math|Vector|VectorZero))
+      (Variables|Default|SetTinN (Utilities|Array|Length (Class|BPCTBToolNC|GetStrokeHistory (Class|BPZemDibujo|GetZTool _dib))))
+      (for _i (range (Math|Integer|Min(Integer) (Variables|Default|GetTinN) 22))
+        (bind (_ax _ay _az) (Math|Vector|BreakVector (Class|BPTBStroke|GetGradA (Utilities|Array|Get(acopy) (Class|BPCTBToolNC|GetStrokeHistory (Class|BPZemDibujo|GetZTool _dib)) (select (> (Variables|Default|GetTinN) 22) (/ (* _i (Variables|Default|GetTinN)) 22) _i)))))
+        (bind (_bx _by _bz) (Math|Vector|BreakVector (Class|BPTBStroke|GetGradB (Utilities|Array|Get(acopy) (Class|BPCTBToolNC|GetStrokeHistory (Class|BPZemDibujo|GetZTool _dib)) (select (> (Variables|Default|GetTinN) 22) (/ (* _i (Variables|Default|GetTinN)) 22) _i)))))
+        (bind _r (Math|Float|Max(Float) _ax _bx))
+        (Variables|Default|SetTinC (select (> _r 0.58) 0.0 (select (> _r 0.33) 1.0 (select (> _r 0.14) 2.0 3.0))))
+        (Development|PrintString (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append "ZEM tinta=" (Utilities|String|ToString(Float) (Variables|Default|GetTinC))) " rojo=") (Utilities|String|ToString(Float) _r)) :bPrintToScreen false)
+        (Variables|Default|SetTinC (* (Variables|Default|GetTinC) (select (== (Math|Integer|%(Integer) _i 4) 0) 1.0 (select (== (Math|Integer|%(Integer) _i 4) 1) 4.0 (select (== (Math|Integer|%(Integer) _i 4) 2) 16.0 64.0)))))
+        (if (< _i 12)
+          (Variables|Default|SetTinA (+ (Variables|Default|GetTinA) (Math|Vector|MakeVector (select (< _i 4) (Variables|Default|GetTinC) 0.0) (select (and (>= _i 4) (< _i 8)) (Variables|Default|GetTinC) 0.0) (select (>= _i 8) (Variables|Default|GetTinC) 0.0))))
+          (else
+            (Variables|Default|SetTinB (+ (Variables|Default|GetTinB) (Math|Vector|MakeVector (select (< _i 16) (Variables|Default|GetTinC) 0.0) (select (and (>= _i 16) (< _i 20)) (Variables|Default|GetTinC) 0.0) (select (>= _i 20) (Variables|Default|GetTinC) 0.0)))))))
+      (if (> (Variables|Default|GetTinN) 0)
+        (Rendering|Material|SetVectorParameterValueonMaterials (Variables|Default|GetPanel) "TinA" (Variables|Default|GetTinA))
+        (Rendering|Material|SetVectorParameterValueonMaterials (Variables|Default|GetPanel) "TinB" (Variables|Default|GetTinB))))))
