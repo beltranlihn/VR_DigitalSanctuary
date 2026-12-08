@@ -445,7 +445,7 @@ def experiencia(p, L, exp, mano, var):
         falla("%s: FINISH no respondio al laser (4 intentos)" % exp)
     if intento and L.fase != 17:
         falla("%s: FINISH necesito %d intentos" % (exp, intento + 1))
-    L.hasta(lambda: L.nivel == "L_Zem_Menu", 3.2)                        # el velo tarda 2,5 s en cerrar
+    L.hasta(lambda: L.nivel == "L_Zem_Menu", 6.7)                        # despedida legible 3,5 s y velo de 2,5 s
     p.ojo, p.mira = ojo_menu(SIG), (0.0, 0.0)
     if not L.hasta(lambda: L.nivel == "L_Zem_Menu", 60):
         falla("%s: no volvio al menu" % exp)
