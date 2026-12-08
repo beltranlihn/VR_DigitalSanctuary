@@ -148,7 +148,7 @@
   (Rendering|Material|SetScalarParameterValueonMaterials _t "Fig" (Variables|Default|GetFig))
   (Rendering|Material|SetScalarParameterValueonMaterials _t "Idi" (Variables|Default|GetIdi))
   (Rendering|Material|SetVectorParameterValueonMaterials _t "PB" (Math|Vector|MakeVector (Class|BPCAppearLuzSC|GetAppearT (Class|BPShareButtonSC|GetAppearLuz (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu)))) (Class|BPShareButtonSC|GetHoverK (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu))) (Class|BPShareButtonSC|GetPressK (Class|BPZemMenuSC|GetBtnStart (Variables|Default|GetMenu)))))
-  (Rendering|Material|SetVectorParameterValueonMaterials _t "Lin" (Math|Vector|MakeVector (Variables|Default|GetKA) (Variables|Default|GetKC) (Variables|Default|GetKB)))
+  (Rendering|Material|SetVectorParameterValueonMaterials _t "Lin" (Math|Vector|MakeVector (Math|Float|MapRangeClamped (Variables|Default|GetKA) 0.6 1.0 0.0 1.0) (Math|Float|MapRangeClamped (Variables|Default|GetKC) 0.6 1.0 0.0 1.0) (Math|Float|MapRangeClamped (Variables|Default|GetKB) 0.6 1.0 0.0 1.0)))
   (Rendering|Material|SetVectorParameterValueonMaterials _n "Nom" (Math|Vector|MakeVector (* (Variables|Default|GetFig) (- (+ 0.9 (* 0.1 (Variables|Default|GetKA))) (* 0.42 (- _k (Variables|Default|GetKA))))) (* (Variables|Default|GetFig) (- (+ 0.9 (* 0.1 (Variables|Default|GetKC))) (* 0.42 (- _k (Variables|Default|GetKC))))) (* (Variables|Default|GetFig) (- (+ 0.9 (* 0.1 (Variables|Default|GetKB))) (* 0.42 (- _k (Variables|Default|GetKB))))))))
 
 (fn ZArtTick (Dt)
