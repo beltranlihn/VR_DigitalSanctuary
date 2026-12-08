@@ -48,3 +48,8 @@
   - Manos: `BP_ZemManos_SC` (copia de `BP_ManosV7_SC`) en los 4 niveles: `SKM_ICMano8_R/L` + `MI_Hand_SC`, escala 0,9. El pawn no se toca. Crédito pendiente: PolyOne Studio, CC-BY 4.0.
   - 🔴 No cerrar el editor con `QUIT_EDITOR` desde un PIE: sale con fallo. No leer grafos de los originales: los marca sucios y el cierre pregunta.
   - Mezcla de voz: al final (Beltrán). `BP_ZemMezcla_SC` corregido, sin medir, en `VR_Test/Saved/ClaudeScripts/Zemdaris/audio/pendiente/`. `mezcla_ue.json` y `ue_5_duck.py` llevan el nodo equivocado.
+- 2026-12-08 08:33 **PC de la casa, bloque 2 (ENTERING).** Respaldo: `respaldo/casa_0824_b2/`.
+  - Terreno de z -5 a -30 (`L_Zem_Breath`, 44 actores). Los aros abiertos quedan enteros sobre el suelo.
+  - Metaball: en `BreathTick` fase 0, `GetActorOfClass(BP_BreathBlob_SC)` -> `SetEnvT 0.6`, puesto por cirugía de dos nodos después de `SetRigActive`, sin reescribir el grafo. En PIE: `BLOB: salida terminada` a los 1,9 s, nace normal a los 66 s, tres ciclos. Falta medir en las gafas si el tirón al nacer bajó.
+  - `R_tick.py` LEER daba `igual` false solo por nombres: con otras clases cargadas el lector muestra `StageIntro` de `BPBreathStageSC` como `BPHeartManagerSC`. Por eso no se usó ESCRIBIR. Para volver: borrar esos dos nodos y unir `SetRigActive` con el `Branch` siguiente.
+  - La "H" oscura que se ve en el suelo en PIE ya estaba antes y no sale en las capturas de las gafas.
