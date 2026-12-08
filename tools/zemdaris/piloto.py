@@ -13,6 +13,10 @@ Variantes:
   gatillazo    aprieta el gatillo una vez por segundo en las transiciones
   salir@N      mantiene los dos agarres al entrar en la fase N de la EXPERIENCIA (tiene que volver al menu)
   salirm@N     lo mismo en la fase N del MENU
+  bajo         el menu se abre con la cabeza 45 cm mas abajo (gafas en la mesa) y la persona sube: el menu tiene que acomodarse
+  inclina      con el menu abierto baja la cabeza 30 cm un momento y vuelve: el menu NO se tiene que mover
+  sentado      todo el menu con la cabeza 45 cm mas abajo: el laser tiene que dar donde se ven los botones
+  dosfig       las dos manos apuntan a figuras distintas antes de elegir
   nadie        en la experiencia no hace nada
   sintrazo     (draw) no dibuja; trazos@N dibuja N trazos (por defecto 3); paleta: toca todas las teclas (solo derecha); borrador: con paleta, borra
 Los segundos del informe salen del log de la app, no de este reloj.
@@ -29,6 +33,15 @@ IDIOMA = {"en": B(145, 17.2, -23), "es": B(145, 45.7, -23)}
 MANO = {"l": B(145, 18.3, -23), "r": B(145, 47.9, -23)}
 FIGURA = {"breath": B(212.6, -31.8, -50), "heart": B(212.6, 31.8, -50), "draw": B(194, 92.6, -50)}
 BACK, FUERA = B(150.6, -27, 26), B(145, -110, 70)
+SIG = []                                            # variantes de la sesion que viene: dicen a que altura esta la cabeza cuando se abre el menu
+BAJO = 45.0
+
+
+def ojo_menu(var):
+    x, y, z = OJOS["L_Zem_Menu"]
+    return (x, y, z - (BAJO if "bajo" in var or "sentado" in var else 0.0))
+
+
 NIVEL = {"breath": "L_Zem_Breath", "heart": "L_Zem_Heart", "draw": "L_Zem_Draw"}
 RE_FASE = re.compile(r"\[(\d{4})\.(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d):(\d{3})\].*ZEM nivel=(\w+) fase=(-?\d+) t=([\d.\-]+)")
 
@@ -37,7 +50,7 @@ class Persona:
     def __init__(self, ip, port):
         self.s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.dst = (ip, port)
-        self.ojo = OJOS["L_Zem_Menu"]
+        self.ojo = ojo_menu(SIG)
         self.mira = (0.0, 0.0)                      # pitch, yaw de la cabeza
         self.manos = {"l": None, "r": None}         # posicion en el mundo (None = descanso junto al cuerpo)
         self.rot = {"l": (0.0, 0.0, 0.0), "r": (0.0, 0.0, 0.0)}
@@ -149,7 +162,7 @@ def salir(p, L, donde):
     d = len(L.lineas)
     p.aga["l"] = p.aga["r"] = 1.0
     n0 = len(L.hist)
-    p.fn, p.ojo, p.mira = None, OJOS["L_Zem_Menu"], (0.0, 0.0)      # la cabeza ya en la altura del menu: este la toma 0,2 s despues de abrir
+    p.fn, p.ojo, p.mira = None, ojo_menu(SIG), (0.0, 0.0)      # la cabeza ya en la altura del menu: este la toma 0,2 s despues de abrir
     ok = L.hasta(lambda: any(h[1] == "L_Zem_Menu" and h[2] in (0, 1) for h in L.hist[n0:]), 8)
     p.aga["l"] = p.aga["r"] = 0.0
     print("  salida con los dos agarres en %s: %s" % (donde, "vuelve al menu" if ok else "NO VUELVE"), flush=True)
@@ -160,10 +173,44 @@ def salir(p, L, donde):
     return ok
 
 
+def mover_cabeza(p, z1, tarda):
+    x, y, z0 = p.ojo
+    n = int(tarda * 60)
+    for k in range(1, n + 1):
+        u = k / n
+        p.ojo = (x, y, z0 + (z1 - z0) * u * u * (3 - 2 * u))
+        time.sleep(1 / 60)
+
+
+def altura(p, L, var):
+    """el menu se acomoda si la cabeza cambia de altura y se queda; no si se inclina un momento"""
+    AV = "el menu se acomoda"
+    z = OJOS["L_Zem_Menu"][2]
+    L.leer()
+    d = len(L.lineas)
+    if "inclina" in var:
+        mover_cabeza(p, z - 30, 0.4)
+        time.sleep(0.5)
+        mover_cabeza(p, z, 0.4)
+        time.sleep(2.5)
+        L.leer()
+        print("  inclinarse un momento: el menu %s" % ("SE MOVIO" if L.dijo(AV, d) else "queda quieto"), flush=True)
+        if L.dijo(AV, d):
+            falla("menu: inclinarse un momento lo movio")
+    if "bajo" in var:
+        time.sleep(2.0)
+        mover_cabeza(p, z, 1.2)
+        ok = L.hasta(lambda: L.dijo(AV, d), 4)
+        print("  subir %d cm: el menu %s" % (BAJO, "se acomoda" if ok else "NO SE ACOMODA"), flush=True)
+        if not ok:
+            falla("menu: no se acomodo al subir la cabeza")
+        time.sleep(2.0)
+
+
 def menu(p, L, exp, idi, mano, var):
     """del menu a que abre la experiencia, apuntando y apretando de verdad. True si abrio"""
     p.fn = None
-    p.ojo, p.mira = OJOS["L_Zem_Menu"], (0.0, 0.0)
+    p.ojo, p.mira = ojo_menu(var), (0.0, 0.0)
     p.manos = {"l": None, "r": None}
     sm = {int(v.split("@")[1]) for v in var if v.startswith("salirm@")}
     n0 = len(L.hist)
@@ -191,6 +238,16 @@ def menu(p, L, exp, idi, mano, var):
         if fase in sm:
             return salir(p, L, "menu fase %d" % fase) and None
         time.sleep(2.0)
+        if fase == 2 and ("bajo" in var or "inclina" in var):
+            altura(p, L, var)
+        if "sentado" in var:
+            punto = (punto[0], punto[1], punto[2] - BAJO)
+        if fase == 4 and "dosfig" in var:
+            otra = {"breath": "heart", "heart": "draw", "draw": "breath"}[exp]
+            p.apuntar("l" if m == "r" else "r", FIGURA[otra])
+            time.sleep(2.5)
+            p.apuntar(m, punto)
+            time.sleep(2.5)
         if "fuera" in var:
             p.apuntar(m, FUERA)
             p.gatillo(m)
@@ -215,7 +272,7 @@ def menu(p, L, exp, idi, mano, var):
     def viaje():
         if not L.hasta(lambda: vio(7), 10):
             return
-        t7, o = time.time(), OJOS["L_Zem_Menu"]
+        t7, o = time.time(), p.ojo
         def fn(_):
             if L.nivel == "L_Zem_Menu":
                 t = time.time() - t7
@@ -389,7 +446,7 @@ def experiencia(p, L, exp, mano, var):
     if intento and L.fase != 17:
         falla("%s: FINISH necesito %d intentos" % (exp, intento + 1))
     L.hasta(lambda: L.nivel == "L_Zem_Menu", 3.2)                        # el velo tarda 2,5 s en cerrar
-    p.ojo, p.mira = OJOS["L_Zem_Menu"], (0.0, 0.0)
+    p.ojo, p.mira = ojo_menu(SIG), (0.0, 0.0)
     if not L.hasta(lambda: L.nivel == "L_Zem_Menu", 60):
         falla("%s: no volvio al menu" % exp)
         return False
@@ -404,8 +461,11 @@ def main():
     ap.add_argument("--port", type=int, default=9000)
     a = ap.parse_args()
     L = Log(a.log)
+    ses = a.sesiones.split(",")
+    SIG[:] = ses[0].split(":")[3:]
     p = Persona(a.ip, a.port)
-    for s in a.sesiones.split(","):
+    for i, s in enumerate(ses):
+        SIG[:] = ses[i + 1].split(":")[3:] if i + 1 < len(ses) else []
         exp, idi, mano, *var = s.split(":")
         print("== %s" % s, flush=True)
         n0 = len(L.hist)

@@ -1,0 +1,5 @@
+(fn ZVeloAlt ()
+  (if (> (Variables|Default|GetZVelo) 0.0)
+    (Transformation|SetWorldLocation (Variables|Default|GetVeil) (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)))
+    (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetVeil) "Amount" (Variables|Default|GetZVelo))
+    (Rendering|SetVisibility (Variables|Default|GetVeil) true)))
