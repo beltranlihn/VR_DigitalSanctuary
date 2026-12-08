@@ -80,8 +80,8 @@ if (Cal > 0.5 && T < tEN + 1.3 && d.x > 0.5 && abs(p.x) < 0.75 && abs(p.y) < 1.1
     float4 rh = Idioma > 0.5 ? R_HAR1 : R_HAR0;
     c = lerp(c, INK, saturate((T - tNO) / 0.4) * (1.0 - f) * R.tt(Atlas, AtlasSampler, P, 0.0, -0.105, 0.044, rh, 0.5));
   }
-  float4 rd = Idioma > 0.5 ? R_DEM1 : R_DEM0;   // el rotulo viaja con el indice: nunca hay un dato sin el
-  c = lerp(c, INK, R.tt(Atlas, AtlasSampler, P, 0.0, 0.525, 0.044, rd, 0.5) * saturate((T - tZ04 - 0.5) / 0.5) * sale);
+  float4 rd = Idioma > 0.5 ? R_DEM1 : R_DEM0;   // el rotulo viaja con el indice: nunca hay un dato sin el. Va arriba del anillo: abajo estan los subtitulos
+  c = lerp(c, INK, R.tt(Atlas, AtlasSampler, P, 0.0, -0.455, 0.044, rd, 0.5) * saturate((T - tZ04 - 0.5) / 0.5) * sale);
   R.dx = dx0; R.dy = dy0; R.px = px0;
   // las cuatro lecturas: aparecen al nombrarlas y despues van al centro
   float un = R.sm((T - tZ04) / 1.1);

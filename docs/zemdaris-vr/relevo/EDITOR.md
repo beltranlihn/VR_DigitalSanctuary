@@ -77,3 +77,9 @@
   - Visto en PIE: ENTERING y RECOGNIZING en inglés, SURROUNDING en español con `bZemAuto` (vuelta 5), de la bienvenida a que abre el nivel. Y por separado, cada experiencia desde el blanco hasta su panel.
   - Sin ver: gafas (cruce con los dos ojos, lectura, cuadros por segundo de la esfera), y el espejo del robot con mensajes reales. En el PC sin visor, la experiencia espera en un blanco algo más gris que el del título.
   - `Class|Actor|GetTags` no existe en 5.8: `PasoFin` usa `Variables|Actor|GetTags`.
+- 2026-12-08 10:12 **PC de la casa, cuatro puntos de Virtual Director sobre P10.**
+  - Índice: "DEMO DATA" va encima del anillo (antes debajo, y pisaba el subtítulo al bajar). `PasoHud` sube a 60 el orden translúcido de la `Pieza` de `BP_ZemHud3_SC`: la esfera de luz (40) la tapaba, y con ella el "DEMO" de su ventana. Visto en PIE en el menú.
+  - Panel de instrucciones de ENTERING y RECOGNIZING: cuerpo más oscuro, sensor con el mismo color (`InstrPS` en `M_ZemInstr_SC`). Visto en PIE en ENTERING; RECOGNIZING falta.
+  - La "H" negra: es `Body` de `BP_UserToolV7_SC` (el cuerpo del sensor) visto por dentro. Sin visor la mano queda a 4 cm de los ojos. Comprobado ocultándolo y volviéndolo a mostrar en PIE. No se cambia nada.
+  - Blanco gris al abrir el nivel: solo pasa dentro del editor, cuando el menú abre la experiencia en PIE. En el Windows empaquetado (P10, ENTERING) el hueso mide (239, 236, 229) antes y después del cambio de nivel, y queda vacío unos 1,8 s.
+  - Para juzgar color entre niveles, usar el empaquetado: `-MirrorRole=1 -ZemAuto -nohmd -nosound`. Recorre solo, también fuera del editor.

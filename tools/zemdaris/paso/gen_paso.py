@@ -44,7 +44,8 @@ f['PasoPrepara'] = FN('PasoPrepara', 'Dt', W('Prep', '(- %s Dt)' % G('Prep')), '
 f['PasoBuscaV'] = FN('PasoBuscaV', '', W('Voz', '(Actor|GetActorOfClass "%s")' % rc(VOZ)), VAL(G('Voz'), si=[W('EnEsp', '(Class|BPDemoVoiceSC|GetLangES %s)' % G('Voz')), '(Rendering|SetTranslucentSortPriority (Class|BPDemoVoiceSC|GetSub %s) 200)' % G('Voz')]))
 # los subtitulos se pintan despues de la esfera. La voz es la del nivel: ya sabe el idioma y cambia sola al par en espanol.
 f['PasoVoz'] = FN('PasoVoz', '', VAL(G('Voz'), si=['(Class|BPDemoVoiceSC|Say :self %s :Clip (select (== %s 3) %s (select (== %s 4) %s %s)))' % (G('Voz'), G('Cual'), G('Vo3'), G('Cual'), G('Vo4'), G('Vo5'))]))
-f['PasoHud'] = FN('PasoHud', '', W('Kit', '(Actor|GetActorOfClass "%s")' % rc(KIT)), VAL(G('Kit'), si=['(Class|BPDemoHudKitSC|HudInstall %s)' % G('Kit')]))
+f['PasoHud'] = FN('PasoHud', '', W('Kit', '(Actor|GetActorOfClass "%s")' % rc(KIT)), VAL(G('Kit'), si=['(Class|BPDemoHudKitSC|HudInstall %s)' % G('Kit'),
+    '(for _h (Actor|GetAllActorsOfClass "%s")\n    (Rendering|SetTranslucentSortPriority (Class|BPZemHud3SC|GetPieza _h) 60))' % rc(Z + 'Blueprints/BP_ZemHud3_SC')]))   # la ventana del HUD (con su DEMO) se pinta despues de la esfera
 # centro = los ojos al empezar, de frente al asiento; colgado del pawn: avanza con el viaje y la cabeza se mueve libre adentro
 f['PasoColoca'] = FN('PasoColoca', '', '(bind _yaw (.yaw (Transformation|GetActorRotation (Actor|GetActorOfClass "/Script/Engine.PlayerStart"))))',
     '(Transformation|SetActorLocationAndRotation :NewLocation (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) :NewRotation (Math|Rotator|MakeRotator 0.0 0.0 _yaw) :bSweep false :bTeleport true)',
