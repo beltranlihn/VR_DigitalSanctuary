@@ -4,3 +4,13 @@
 - Desde 3 s el lugar viene hacia la persona (el pawn no se toca): `AvObj` cm/s, arranque de 7 cm/s². En la fase 8 la velocidad se calcula para cruzar el plano de luz 2,5 s después de empezar el portal.
 - `AvTope` (cm, en la instancia): hasta dónde avanza. Sin el portal, 470.
 - Volver: `BP_ZemMenuArte_SC` del commit 251ec13.
+
+## Parte 2 y 3: gráficas, cruce y blanco
+`avance_2.json` = lo que se agrega a `BP_ZemMenuArte_SC`: `ZArtCruce`, `ZArtCen`, `Paso`, `AvLejos`, y cambian `ZArtDeFrente` y `ZArtMueve`. El shader, los tiempos y el Blueprint `BP_ZemPaso_SC` salen de `tools/zemdaris/paso/`.
+- Una sola ventana: la esfera del Paso se recorta con el disco de luz real del muro, visto desde cada ojo. `ZArtCen` le pasa el centro (`Cen`) en cada cuadro. Arranca con el mismo color de la ventana y aclara en 3 s; el haz se apaga a la vez.
+- A menos de 2,5 m el disco opaco del muro se corre 15 m hacia atrás (`Fondo`, en `M_ZemVentana_SC`): si no, taparía la esfera al acercarse.
+- El plano de luz se cruza 2,5 s después de empezar el portal. 1,3 s más tarde el lugar se esconde (ya todo es luz).
+- Perillas en la instancia de `BP_ZemMenuArte_SC`: `AvObj` = velocidad durante la bienvenida (cm/s, 17); `AvLejos` = cuánto más lejos empieza la ventana (cm, 0). Desde las gráficas la velocidad se calcula sola para cruzar a tiempo: para ir más rápido, subir `AvLejos`.
+- Perillas en `BP_ZemPaso_SC`: `DestinoX` y `DestinoY` = dónde aterriza el índice (m, sobre un plano a 1,5 m); `ConCalibracion`, `ConTitulo`.
+- `BP_ZemFlow_SC` de los tres niveles: velo color hueso, sin título propio, abre a los 0,5 s (Draw 1,2). Valores de antes en `tools/zemdaris/paso/ue_titulo.py`.
+- Volver: borrar `Zem_Paso` y `Zem_HUD3` de `L_Zem_Menu` y reponer los tres niveles, `BP_ZemMenuArte_SC` y `M_ZemVentana_SC` del commit f4dfcde.

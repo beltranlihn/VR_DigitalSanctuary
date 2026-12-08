@@ -72,3 +72,8 @@
   - 🔴 Varios `execute_tool_script` largos durante un PIE tiraron el editor al detenerlo (`PlayLevel.cpp:553`, el historial de deshacer retiene `BP_SoulState`). Sin script largo se detuvo bien. Para fotos: `CaptureEditorImage` suelto.
 - 2026-12-08 09:34 **PC de la casa, bloque 4, parte 1 (ventana de frente y avance).** Respaldo: `respaldo/casa_0923_b4/`. Fuente y explicación: `tools/bp_fuentes/Zemdaris/avance/`.
   - Visto en PIE con ENTERING y RECOGNIZING, de la elección a que abre el nivel. `L_Zem_Menu` (40 actores): `VoBreath`, `VoHeart` y `VoDraw` pasan a `VO_Z02b/h/d`.
+- 2026-12-08 09:55 **PC de la casa, bloque 4, partes 2 y 3 (gráficas, cruce de la ventana, blanco y título).** Respaldo: `respaldo/casa_0923_b4/` y el commit f4dfcde. Explicación y perillas: `tools/bp_fuentes/Zemdaris/avance/LEEME.md`.
+  - Nuevos: `BP_ZemPaso_SC`, `M_ZemPaso`, `T_ZemPasoAtlas`. `L_Zem_Menu` queda en 42 actores (`Zem_Paso` y `Zem_HUD3`). Los tres niveles abren desde el hueso, con el título ya dicho en el menú.
+  - Visto en PIE: ENTERING y RECOGNIZING en inglés, SURROUNDING en español con `bZemAuto` (vuelta 5), de la bienvenida a que abre el nivel. Y por separado, cada experiencia desde el blanco hasta su panel.
+  - Sin ver: gafas (cruce con los dos ojos, lectura, cuadros por segundo de la esfera), y el espejo del robot con mensajes reales. En el PC sin visor, la experiencia espera en un blanco algo más gris que el del título.
+  - `Class|Actor|GetTags` no existe en 5.8: `PasoFin` usa `Variables|Actor|GetTags`.

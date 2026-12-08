@@ -1,0 +1,37 @@
+{
+ "bp": "/Game/Zemdaris/Blueprints/BP_ZemMenuArte_SC.BP_ZemMenuArte_SC",
+ "vars": [
+  [
+   "AvLejos",
+   "float"
+  ],
+  [
+   "Paso",
+   "obj:/Game/Zemdaris/Blueprints/BP_ZemPaso_SC.BP_ZemPaso_SC_C"
+  ]
+ ],
+ "editables": [
+  "AvLejos",
+  "AvObj"
+ ],
+ "funcs": [
+  [
+   "ZArtCruce",
+   []
+  ],
+  [
+   "ZArtCen",
+   []
+  ]
+ ],
+ "cdo": {
+  "AvTope": 2000.0,
+  "AvLejos": 0.0
+ },
+ "codes": {
+  "ZArtCen": "(fn ZArtCen ()\n  (Utilities|IsValid (Variables|Default|GetPaso)\n    (:\"Is Valid\"\n      (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetHaz) \"Fuerza\" (Math|Float|MapRangeClamped (Class|BPZemPasoSC|GetT (Variables|Default|GetPaso)) 0.0 3.0 0.6 0.0))\n      (Rendering|Material|SetVectorParameterValueonMaterials (Class|BPZemPasoSC|GetEsfera (Variables|Default|GetPaso)) \"Cen\" (- (+ (Transformation|GetActorLocation (Game|GetPlayerPawn 0)) (Math|Vector|MakeVector (+ (Variables|Default|GetAvX) (- 562.4 (Variables|Default|GetAvA))) (Variables|Default|GetAvY) (Variables|Default|GetAvZ))) (Transformation|GetActorLocation (Variables|Default|GetPaso)))))))\n",
+  "ZArtCruce": "(fn ZArtCruce ()\n  (CallFunction|ZArtCen)\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetVentana) \"Fondo\" (select (> (Variables|Default|GetAvA) 312.4) 1500.0 0.0))\n  (if (> (Variables|Default|GetAvA) (+ 562.4 (* 1.3 (Variables|Default|GetAvObj))))\n    (Variables|Default|SetLugar false)\n    (Variables|Default|SetAbre 0.0)))\n",
+  "ZArtDeFrente": "(fn ZArtDeFrente ()\n  (Variables|Default|SetAvX (- (.x (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (.x (Transformation|GetActorLocation (Game|GetPlayerPawn 0)))))\n  (Variables|Default|SetAvY (- (.y (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (.y (Transformation|GetActorLocation (Game|GetPlayerPawn 0)))))\n  (Variables|Default|SetAvZ (- (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (.z (Transformation|GetActorLocation (Game|GetPlayerPawn 0)))))\n  (Transformation|SetActorLocationAndRotation self (+ (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|MakeVector 0.0 0.0 -65.0)) (Math|Rotator|MakeRotator 0.0 0.0 (+ 28.17 (+ (.yaw (Transformation|GetActorRotation (Actor|GetActorOfClass \"/Script/Engine.PlayerStart\"))) (Variables|Default|GetGiro)))) false true)\n  (Variables|Default|SetAvA (- 0.0 (Variables|Default|GetAvLejos)))\n  (Variables|Default|SetAvPos true)\n  (Development|PrintString \"ZEMARTE: la ventana queda de frente\" :bPrintToScreen false))\n",
+  "ZArtMueve": "(fn ZArtMueve (Dt)\n  (if (and (not (Variables|Default|GetAvCal)) (>= (Class|BPZemMenuSC|GetPhase (Variables|Default|GetMenu)) 8))\n    (Variables|Default|SetAvCal true)\n    (Variables|Default|SetPaso (Actor|GetActorOfClass \"/Game/Zemdaris/Blueprints/BP_ZemPaso_SC.BP_ZemPaso_SC_C\"))\n    (Variables|Default|SetAvObj (/ (- 562.4 (Variables|Default|GetAvA)) (select (Class|BPDemoVoiceSC|GetLangES (Class|BPZemMenuSC|GetVoice (Variables|Default|GetMenu))) 19.96 17.13))))\n  (Variables|Default|SetAvV (Math|Interpolation|FInterptoConstant (Variables|Default|GetAvV) (select (< (Variables|Default|GetAvT) 3.0) 0.0 (Variables|Default|GetAvObj)) Dt 7.0))\n  (Variables|Default|SetAvA (Math|Float|Min(Float) (+ (Variables|Default|GetAvA) (* (Variables|Default|GetAvV) Dt)) (Variables|Default|GetAvTope)))\n  (Transformation|SetActorRelativeLocation self (Math|Vector|MakeVector (- (Variables|Default|GetAvX) (Variables|Default|GetAvA)) (Variables|Default|GetAvY) (- (Variables|Default|GetAvZ) 65.0)) false true)\n  (if (Variables|Default|GetAvCal)\n    (CallFunction|ZArtCruce)))\n"
+ }
+}
