@@ -41,6 +41,7 @@ UPROJECT = os.path.join(ROOT, "VR_Test", "VR_Test.uproject")
 ENGINE = os.environ.get("UE_ROOT", r"C:\Program Files\Epic Games\UE_5.8")
 INI = os.path.join(ROOT, "VR_Test", "Config", "DefaultEngine.ini")
 INI_ANDROID = os.path.join(ROOT, "VR_Test", "Config", "Android", "AndroidEngine.ini")
+RES_ANDROID = os.path.join(ROOT, "VR_Test", "Build", "Android", "res")
 USERINI = os.path.join(ROOT, "VR_Test", "Saved", "Config", "WindowsEditor", "EditorPerProjectUserSettings.ini")
 MAPS = ["/Game/SoulCharger/Obra/L_SoulCharger_Obra", "/Game/SoulCharger/Mechanics/Breath/Maps/Test_Breath", "/Game/SoulCharger/Mechanics/Heart/Maps/Test_Heart", "/Game/SoulCharger/Mechanics/Mind/Maps/Test_Mind",
         "/Game/SoulCharger/Mechanics/Sequencer/Maps/Test_Sequencer", "/Game/SoulCharger/Mechanics/Draw/Maps/Test_Draw", "/Game/SoulCharger/Hall/Maps/Test_Hall"]
@@ -124,7 +125,8 @@ VARIANTES["v7mind"] = dict(pkg="com.almadigital.v7mind", nombre="V7 Mind", carpe
 Z = "/Game/Zemdaris/Maps/"
 VARIANTES["zemdaris"] = dict(pkg="com.almadigital.zemdaris", nombre="ZEMDARIS", carpeta="Android_Zemdaris",
                              maps=[Z + "L_Zem_Menu", Z + "L_Zem_Breath", Z + "L_Zem_Heart", Z + "L_Zem_Draw"],
-                             mapa_inicio=Z + "L_Zem_Menu.L_Zem_Menu", quest=True, sin_pso=True, copia=os.path.join("Packagings", "ZEMDARIS", "Android"))
+                             mapa_inicio=Z + "L_Zem_Menu.L_Zem_Menu", quest=True, sin_pso=True, copia=os.path.join("Packagings", "ZEMDARIS", "Android"),
+                             res=os.path.join("tools", "zemdaris", "android_res"))      # imagen de arranque e icono propios (sin esto, los de Unreal)
 
 PICO_SEC = "[/Script/PICOOpenXRRuntimeSettings.PICOOpenXRRuntimeSettings]"
 
@@ -258,10 +260,17 @@ def main():
             ini_respaldo.escribir_temporal(INI, ini)
         if andr != and0:
             ini_respaldo.escribir_temporal(INI_ANDROID, andr)
+        if v.get("res"):      # VR_Test/Build/Android/res es de todas las apps: se pone solo mientras cocina esta
+            shutil.copytree(os.path.join(ROOT, v["res"]), RES_ANDROID, dirs_exist_ok=True)
         with open(log, "w", encoding="utf-8", errors="ignore") as f:
             rc = subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=ROOT)
     finally:
         ini_respaldo.restaurar(INI, ini0)
+        if v.get("res"):
+            for r, _, fs in os.walk(os.path.join(ROOT, v["res"])):
+                for n in fs:
+                    q = os.path.join(RES_ANDROID, os.path.relpath(os.path.join(r, n), os.path.join(ROOT, v["res"])))
+                    if os.path.exists(q): os.remove(q)
         if andr != and0:
             ini_respaldo.restaurar(INI_ANDROID, and0)
         fix_mcp_autostart()

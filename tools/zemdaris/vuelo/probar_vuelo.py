@@ -30,8 +30,8 @@ def compila2(code, ent):
     c = code.replace('AtlasH, AtlasHSampler', 'Atlas, AtlasSampler'); P_c(c, ent)
 print('-- ZemVueloPS'); compila2(cv, EV); fv = glsl(cv, EV)
 EP = [('UV', 'float2'), ('Px', 'float2')] + [(n, F) for n in ('T', 'Exp', 'Idioma', 'Cal', 'Tit', 'Indice', 'DestinoY', 'DestinoX')]
-cab = 'float3 LP = normalize(float3(1.5, (UV.x - 0.5) * 1.47610, -((UV.y - 0.5) * 1.47610 - 0.1243))) * 50.0; float3 Cen = float3(70.0, 0.0, 0.0); float3 Cab = float3(0.0, 0.0, 0.0); float3 Vw = LP * 3.0;\n' + rd('paso', 'atlas_rects.hlsl') + X.hlsl()
-viejo = rd('paso', 'ZemPasoPS_body.hlsl'); nuevo = viejo
+cab = 'float3 LP = normalize(float3(1.5, (UV.x - 0.5) * 1.47610, -((UV.y - 0.5) * 1.47610 - 0.1243))) * 50.0; float3 Cen = float3(70.0, 0.0, 0.0); float3 Cab = float3(0.0, 0.0, 0.0); float3 Vw = LP * 3.0;\n'
+import codigo as K; viejo = K.juntos; nuevo = viejo
 print('-- ZemPasoPS de hoy'); P_c(cab + viejo, EP); print('-- ZemPasoPS parcheado'); P_c(cab + nuevo, EP); fp, fn = glsl(cab + viejo, EP), glsl(cab + nuevo, EP)
 W = 780; mal = 0
 for l in (0, 1):

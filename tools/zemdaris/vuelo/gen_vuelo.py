@@ -93,7 +93,7 @@ def genera():
     dec = {v[0] for v in VARS} | {'T', 'Prep', 'N', 'E', 'Cual', 'EnEsp', 'Kit', 'ConCalibracion', 'ConTitulo', 'Voz', 'Esfera', 'Vuelo', 'Mezcla'}; us = {x for s in f.values() for x in re.findall(r'\(Variables\|Default\|[GS]et(\w+)', s)}; assert us <= dec, us - dec
     for n, s in f.items(): open(os.path.join(A, 'dsl', n + '.dsl'), 'w', encoding='utf-8', newline='\n').write(s)
     open(os.path.join(A, 'ZemVueloPS_custom.hlsl'), 'w', encoding='utf-8', newline='\n').write(PS)
-    open(os.path.join(A, 'ZemPasoPS_body_nuevo.hlsl'), 'w', encoding='utf-8', newline='\n').write(parche(rd(Z, 'paso', 'ZemPasoPS_body.hlsl')))
+    # el parche de la calibracion ya esta dentro de paso/paso_tinta.hlsl (12-09)
     # v1: el material
     sc = lambda n, d: {'name': n, 'kind': 'scalar', 'default': d, 'group': '1 - Vuelo'}; tx = lambda n, t: {'name': n, 'kind': 'texobj', 'default': t, 'group': '2 - Atlas', 'sampler': 'SAMPLERTYPE_LinearGrayscale'}
     nod = lambda d, p='': {'kind': 'node', 'desc': d, 'pin': p}; par = lambda n: {'name': n, 'src': {'kind': 'param', 'param': n, 'pin': ''}}; cu = lambda d, p='': {'kind': 'custom', 'desc': d, 'pin': p}

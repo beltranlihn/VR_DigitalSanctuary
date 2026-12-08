@@ -3129,3 +3129,12 @@ Dos texturas importadas con `TextureTools.import_file` mientras PIE seguía abie
 `exists` = false), aunque `find_assets` las listaba. Era el PIE: después de `StopPIE` el mismo `save_assets` guardó. Además, reimportar sobre
 un nombre que ya existe devuelve *"produced no assets"*. Regla: **StopPIE antes de importar o guardar**, y una textura que cambia se importa
 con un nombre nuevo (o se copia el PNG a `Content/` para el auto-import, gotcha 434, que tampoco guarda con PIE abierto).
+
+### 650. Quest: un shader a pantalla completa paga TODAS sus ramas; separarlo en dos mallas (2026-12-09, ZEMDARIS)
+`M_ZemPaso` dibujaba la luz y las gráficas de la calibración en una sola esfera alrededor de la persona (unas 1300 instrucciones, con `if` por zona). En el Quest 3 bajaba a 56 fps **también donde no había gráficas**. Se separó en una esfera con la luz (136 instrucciones, con salida temprana) y un recorte al frente con las gráficas: 72 fps fijos, 140 → 8-10 cuadros repetidos. Las ondas, además, pasaron de calcularse en cada píxel a leerse de una tira horneada.
+- Sin tocar el Blueprint: una sola malla con **dos ranuras**. `SetScalarParameterValueonMaterials` / `SetVectorParameterValueonMaterials` ponen el parámetro en todas, y en translúcidos las secciones se dibujan en orden.
+- `StaticMeshTools.import_file` con un `.obj`: Unreal **da vuelta la Y**, y sin un `.mtl` junta todas las partes en una ranura (`defaultMat`).
+- `xr.OpenXRFBFoveationLevel` cambiado en vivo (2 y 3) no movió ni un ms: no contar con él como arreglo rápido.
+
+### 651. Medir una app en el Quest sin ponerse las gafas (2026-12-09)
+`tools/zemdaris/gafas/pasada.sh` corre la app en las gafas por USB con una persona simulada (`piloto.py`), sin sonido, y `tools/zemdaris/medir_parse.py` reparte el registro de VrApi por nivel y fase: fps, ms de GPU (`App`) y tirones. La cámara se suelta del visor con `am broadcast -a android.intent.action.RUN -e cmd "set CameraComponent bLockToHmd False"` después de cada carga de nivel. Capturas solo con la app en primer plano: si no, se ve la habitación. Al terminar hay que restaurar las gafas (`restaurar.sh`).

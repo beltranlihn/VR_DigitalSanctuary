@@ -20,7 +20,7 @@ El índice ya no se encoge dentro del dibujo de la esfera hacia un punto fijo. E
 5. `v5_grafos.py`: escribe 9 funciones nuevas y 4 que cambian. Vacía cada grafo antes de escribir. Si devuelve `faltan`, correr otra vez con esas en `FUNCS`.
 6. `v6_esfera.py`: **al final**, cambia tres líneas del nodo `ZemPasoPS` en `M_ZemPaso`. Para si el código vivo no es el esperado.
 7. Guardar `M_ZemVuelo`, `BP_ZemPaso_SC`, `M_ZemPaso`. El nivel `L_Zem_Menu` no hace falta tocarlo.
-8. En el repo: copiar `ZemPasoPS_body_nuevo.hlsl` sobre `tools/zemdaris/paso/ZemPasoPS_body.hlsl`. `gen_paso.py` no conoce estas funciones: no volver a correr su `p5_grafos.py`. (`probar_vuelo.py` compara con el cuerpo viejo: después de copiarlo, su asserción salta.)
+8. (Hecho; desde el 12-09 ese cuerpo son `paso_comun`, `paso_luz` y `paso_tinta.hlsl`, que arma `paso/codigo.py`.) En el repo: copiar `ZemPasoPS_body_nuevo.hlsl` sobre `tools/zemdaris/paso/ZemPasoPS_body.hlsl`. `gen_paso.py` no conoce estas funciones: no volver a correr su `p5_grafos.py`. (`probar_vuelo.py` compara con el cuerpo viejo: después de copiarlo, su asserción salta.)
 
 ## Material `M_ZemVuelo` (unlit, translúcido, dos caras)
 - Nodo `ZemVueloPS` (`ZemVueloPS_custom.hlsl`, salida Float3 + `Alpha`): `UV`, `Fl` 0, `Idioma` 0, `Indice` 61, `Atlas` = `T_ZemPasoAtlasB`, `AtlasH` = `T_ZemHudAtlas` (objetos de textura, LinearGrayscale).

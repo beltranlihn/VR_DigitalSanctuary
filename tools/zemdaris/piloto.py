@@ -460,7 +460,7 @@ def experiencia(p, L, exp, mano, var):
         return False
     p.fn = None
     p.manos = {"l": None, "r": None}
-    time.sleep(7.0 if "apurado" not in var else 0.3)
+    time.sleep(22.0 if "mirar" in var else 7.0 if "apurado" not in var else 0.3)                   # mirar: deja el panel completo a la vista (fotos)
     if se:
         return salir(p, L, "%s resultados" % exp) and None
     x, y, z = p.ojo

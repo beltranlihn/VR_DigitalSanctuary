@@ -15,7 +15,7 @@ KIT, VOZ = ['/Game/SoulCharger/Demo/Blueprints/' + n for n in ('BP_DemoHudKit_SC
 def S(n, d): return {'name': n, 'kind': 'scalar', 'default': d, 'group': '1 - Paso'}
 P = [S('T', 0.0), S('Exp', 0.0), S('Idioma', 0.0), S('Cal', 1.0), S('Tit', 1.0), S('Indice', 61.0), S('DestinoY', 0.77), S('DestinoX', 0.20), {'name': 'Cen', 'kind': 'vector', 'default': [300.0, 0.0, 0.0, 0.0], 'group': '1 - Paso'}, {'name': 'Atlas', 'kind': 'texobj', 'default': TX, 'group': '2 - Atlas', 'sampler': 'SAMPLERTYPE_LinearGrayscale'}]
 nod = lambda d, pin='': {'kind': 'node', 'desc': d, 'pin': pin}; cus = lambda pin='': {'kind': 'custom', 'desc': 'ZemPasoPS', 'pin': pin}
-code = rd(A, 'atlas_rects.hlsl') + X.hlsl() + rd(A, 'ZemPasoPS_body.hlsl')
+code = __import__('codigo').juntos  # desde el 12-09 el material vivo son DOS (luz y tinta, ver codigo.py y poner_2026_12_09.py): no volver a correr p2_material
 wj('plan_paso.json', {'materials': [{'material': M, 'params': P, 'textures': [], 'links': [{'to': 'RESTA', 'pin': 'A', 'from': nod('WP')}, {'to': 'RESTA', 'pin': 'B', 'from': nod('CP')}],
     'flags': {'shadingModel': 'MSM_Unlit', 'blendMode': 'BLEND_Translucent', 'twoSided': True, 'floatPrecisionMode': 'MFPM_Full_MaterialExpressionOnly', 'bUseTranslucencyVertexFog': False},
     'nodes': [{'desc': 'LP', 'cls': 'MaterialExpressionLocalPosition', 'props': {}}, {'desc': 'PXP', 'cls': 'MaterialExpressionScreenPosition', 'props': {}},

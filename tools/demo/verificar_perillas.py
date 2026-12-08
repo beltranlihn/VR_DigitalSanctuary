@@ -21,7 +21,10 @@ MAPS = os.path.join(ROOT, "VR_Test", "Content", "SoulCharger", "Demo", "Maps")
 # MirrorRole 0 = el enlace decide solo (con visor emite, sin visor recibe); 2 guardado dejaria al Quest esperando una pose que nadie manda
 # bFakeSignal (20-10 noche, pedido de Beltran tras el APK Demo_BDW: "no tenia la data simulada, se veia todo plano"): la demo va con
 # la senal SIMULADA del Muse en el BioHub de los 4 niveles. Si se conecta un Muse real, las dos entran por el mismo Ingest y se mezclan.
-COMUN = {"bFakeSignal": ("exigir", True), "Every": ("igual", 0.0), "MirrorRole": ("igual", 0), "bLevelSync": ("igual", True)}
+# bZemAuto / ZLap (ZEMDARIS, 2026-12-08): perillas de prueba del recorrido sin persona (menu y director). Guardadas en un nivel,
+# el publico veria el menu elegir solo. Se prueban en PIE sobre la instancia SIN guardar; el recorrido de feria va con -ZemAuto.
+COMUN = {"bFakeSignal": ("exigir", True), "Every": ("igual", 0.0), "MirrorRole": ("igual", 0), "bLevelSync": ("igual", True),
+         "bZemAuto": ("igual", False), "ZLap": ("igual", 0)}
 PUBLICO = {
     # DrawShowTime = el reloj que muestra el HUD del menu al elegir Draw (tiene que coincidir con DrawTime de L_Demo_Draw)
     "L_Demo_Menu": dict(COMUN, DebugPick=("igual", -1), DrawShowTime=("igual", 150.0)),

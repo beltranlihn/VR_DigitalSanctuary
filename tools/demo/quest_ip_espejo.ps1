@@ -27,10 +27,13 @@ $tmp = Join-Path $env:TEMP "UECommandLine.txt"
 [IO.File]::WriteAllText($tmp, $linea + "`n")
 foreach ($r in $rutas) {
     adb shell mkdir -p "$r" | Out-Null
-    adb push $tmp "$r/UECommandLine.txt" | Out-Null
+    # 12-08: adb push directo a Android/data falla en algunos visores ("remote fchown failed") y borra el archivo: se sube a tmp y se copia con cat
+    adb push $tmp /data/local/tmp/UECommandLine.txt | Out-Null
+    adb shell "cat /data/local/tmp/UECommandLine.txt > $r/UECommandLine.txt"
     # 12-07: en un visor donde la app nunca se abrio, la carpeta queda a nombre de adb y la app no puede entrar (manda a 127.0.0.1)
     adb shell "chmod 777 ${r}/.. $r; chmod 666 $r/UECommandLine.txt" 2>$null | Out-Null
-    Write-Host "escrito: $r/UECommandLine.txt -> $linea"
+    $leido = "$(adb shell cat "$r/UECommandLine.txt" 2>$null)".Trim()
+    if ($leido -eq $linea) { Write-Host "escrito y leido: $r/UECommandLine.txt -> $linea" } else { Write-Host "ERROR: no quedo escrito en $r" }
 }
 if ($Lanzar) {
     adb shell am force-stop $pkg | Out-Null
