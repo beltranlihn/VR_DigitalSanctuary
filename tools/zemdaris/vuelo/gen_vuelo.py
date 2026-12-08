@@ -16,6 +16,7 @@ CAMBIOS = [('if (Cal > 0.5 && T < tEN + 1.3 && d.x > 0.5', 'if (Cal > 0.5 && T <
      '  float f = 0.0; float es = 1.0; float2 P = p;   // en tVI el indice pasa al plano que viaja al numero del HUD (ZemVueloPS)\n'),
     ('  float sale = 1.0 - saturate((T - tEN - 0.8) / 0.45);\n', '  float sale = 1.0;\n')]
 def parche(s):
+    if all(b in s for a, b in CAMBIOS[1:]): return s     # el cuerpo del repo ya trae el cambio
     for a, b in CAMBIOS: assert s.count(a) == 1, a; s = s.replace(a, b)
     return s
 # ---- nombres
@@ -38,14 +39,14 @@ f['VueloEmpieza'] = fn('VueloEmpieza', W('Pegado', 'false'), W('Llego', 'false')
 f['VueloAvance'] = fn('VueloAvance', W('Fl', '(Math|Float|MapRangeClamped %s %s %s 0.0 1.0)' % (G('T'), TM('VI'), TM('VI', DUR))),
     W('Fl', '(* (* %s %s) (- 3.0 (* 2.0 %s)))' % ((G('Fl'),) * 3)))
 # de donde sale (el lugar exacto en la esfera, 150 cm adelante y 2,7 cm abajo) y a donde va (la cuna derecha del HUD AHORA), vistos desde los ojos
-f['VueloPuntas'] = fn('VueloPuntas', W('Va', '(- (Math|Transform|TransformLocation (Transformation|GetActorTransform) (Math|Vector|MakeVector 150.0 0.0 -2.7)) %s)' % CAM), W('Vb', '(- %s %s)' % (LOC(CUN), CAM)))
+f['VueloPuntas'] = fn('VueloPuntas', W('Va', '(- (Math|Transform|TransformLocation (Transformation|GetActorTransform) (Math|Vector|MakeVector 150.0 0.0 12.43)) %s)' % CAM), W('Vb', '(- %s %s)' % (LOC(CUN), CAM)))
 # la direccion gira de una a otra, la distancia y el tamano se achican en proporcion (geometrico): se lee como un solo movimiento. Con Fl = 1 es el transform de la cuna
 f['VueloPone'] = fn('VueloPone', '(CallFunction|VueloAvance)', '(CallFunction|VueloPuntas)',
     W('Lejos', '(* (Math|Float|Power (Math|Vector|VectorLength %s) (- 1.0 %s)) (Math|Float|Power (Math|Vector|VectorLength %s) %s))' % (G('Va'), G('Fl'), G('Vb'), G('Fl'))),
     '(bind _dir (Math|Vector|Normalize (Math|Vector|Lerp(Vector) (Math|Vector|Normalize %s) (Math|Vector|Normalize %s) %s)))' % (G('Va'), G('Vb'), G('Fl')),
     '(bind _z (Math|Vector|Lerp(Vector) (* (Transformation|GetActorForwardVector) -1.0) (Transformation|GetUpVector %s) %s))' % (CUN, G('Fl')),
     '(bind _y (Math|Vector|Lerp(Vector) (Math|Vector|MakeVector 0.0 0.0 -1.0) (Transformation|GetRightVector %s) %s))' % (CUN, G('Fl')),
-    '(bind _s (* (Math|Float|Power 0.94957 (- 1.0 %s)) (Math|Float|Power (.x (Transformation|GetWorldScale %s)) %s)))' % (G('Fl'), CUN, G('Fl')),
+    '(bind _s (* (Math|Float|Power 1.47610 (- 1.0 %s)) (Math|Float|Power (.x (Transformation|GetWorldScale %s)) %s)))' % (G('Fl'), CUN, G('Fl')),
     '(Transformation|SetWorldLocationAndRotation %s (+ %s (* _dir %s)) (Math|Rotator|MakeRotfromZY _z _y) :bSweep false :bTeleport true)' % (G('Vuelo'), CAM, G('Lejos')),
     '(Transformation|SetWorldScale3D %s (Math|Vector|MakeVector _s _s _s))' % G('Vuelo'),
     SC('Fl', G('Fl')), SC('Cerca', '(/ (* %.2f (Math|Vector|VectorLength %s)) %s)' % (CERCA, G('Vb'), G('Lejos'))),
@@ -96,7 +97,7 @@ def genera():
     # v1: el material
     sc = lambda n, d: {'name': n, 'kind': 'scalar', 'default': d, 'group': '1 - Vuelo'}; tx = lambda n, t: {'name': n, 'kind': 'texobj', 'default': t, 'group': '2 - Atlas', 'sampler': 'SAMPLERTYPE_LinearGrayscale'}
     nod = lambda d, p='': {'kind': 'node', 'desc': d, 'pin': p}; par = lambda n: {'name': n, 'src': {'kind': 'param', 'param': n, 'pin': ''}}; cu = lambda d, p='': {'kind': 'custom', 'desc': d, 'pin': p}
-    wj('plan_vuelo.json', {'materials': [{'material': MV, 'params': [sc('Fl', 0.0), sc('Idioma', 0.0), sc('Indice', 61.0), sc('Cerca', 0.093), tx('Atlas', ZG + 'Textures/T_ZemPasoAtlas'), tx('AtlasH', ZG + 'Textures/T_ZemHudAtlas')], 'textures': [], 'links': [],
+    wj('plan_vuelo.json', {'materials': [{'material': MV, 'params': [sc('Fl', 0.0), sc('Idioma', 0.0), sc('Indice', 61.0), sc('Cerca', 0.093), tx('Atlas', ZG + 'Textures/T_ZemPasoAtlasB'), tx('AtlasH', ZG + 'Textures/T_ZemHudAtlas')], 'textures': [], 'links': [],
         'flags': {'shadingModel': 'MSM_Unlit', 'blendMode': 'BLEND_Translucent', 'twoSided': True, 'floatPrecisionMode': 'MFPM_Full_MaterialExpressionOnly', 'bUseTranslucencyVertexFog': False},
         'nodes': [{'desc': 'UV0', 'cls': 'MaterialExpressionTextureCoordinate', 'props': {'CoordinateIndex': 0}}, {'desc': 'WPN', 'cls': 'MaterialExpressionWorldPosition', 'props': {'worldPositionShaderOffset': 'WPT_CameraRelativeNoOffsets'}}],
         'customs': [{'desc': 'ZemVueloPS', 'outputType': 'CMOT_Float3', 'additionalOutputs': [{'outputName': 'Alpha', 'outputType': 'CMOT_Float1'}], 'code': PS, 'inputs': [{'name': 'UV', 'src': nod('UV0')}] + [par(n) for n in ('Fl', 'Idioma', 'Indice', 'Atlas', 'AtlasH')]},
@@ -110,7 +111,7 @@ def genera():
     sc2('v2_compila.py', 'compila.py', CUAL=MV)
     # v3: variables, funciones vacias y el plano
     wj('spec_vuelo.json', {'bps': [{'path': BP, 'vars': VARS, 'funcs': [(n, []) for n in NUEVAS], 'cdo': {'Fl': 0.0}, 'comps': [{'name': 'Vuelo', 'class': '/Script/Engine.StaticMeshComponent',
-        'props': {'staticMesh': ref('/Engine/BasicShapes/Plane'), 'overrideMaterials': [ref(MV)], 'translucencySortPriority': 64}, 'xf': [[150, 0, -2.7], [0, 0, 0], [0.94957] * 3]}]}]})
+        'props': {'staticMesh': ref('/Engine/BasicShapes/Plane'), 'overrideMaterials': [ref(MV)], 'translucencySortPriority': 64}, 'xf': [[150, 0, 12.43], [0, 0, 0], [1.47610] * 3]}]}]})
     sc2('v3_estructura.py', 'estructura.py', [("        elif t.endswith('[]')", "        elif t == 'vec': n += T(BT + 'add_struct_variable', {'blueprint': Bo, 'name': v, 'struct_type': ref('/Script/CoreUObject.Vector')})[0]\n        elif t.endswith('[]')")], SPEC='spec_vuelo.json')
     IDS = sorted({i for s in f.values() for i in re.findall(r'\(((?:Class|Math|Transformation|Rendering|Utilities|Camera|Actor)\|[^\s]+)', s)}); IDS = [i.rstrip(')') if i.count('(') < i.count(')') else i for i in IDS]
     sc2('v4_ids.py', 'ids.py', [("i not in s", "i.lower() not in [z.lower() for z in s]")], IDS=IDS, GRAFO=r(BP) + ':VueloPone')

@@ -23,7 +23,7 @@ El índice ya no se encoge dentro del dibujo de la esfera hacia un punto fijo. E
 8. En el repo: copiar `ZemPasoPS_body_nuevo.hlsl` sobre `tools/zemdaris/paso/ZemPasoPS_body.hlsl`. `gen_paso.py` no conoce estas funciones: no volver a correr su `p5_grafos.py`. (`probar_vuelo.py` compara con el cuerpo viejo: después de copiarlo, su asserción salta.)
 
 ## Material `M_ZemVuelo` (unlit, translúcido, dos caras)
-- Nodo `ZemVueloPS` (`ZemVueloPS_custom.hlsl`, salida Float3 + `Alpha`): `UV`, `Fl` 0, `Idioma` 0, `Indice` 61, `Atlas` = `T_ZemPasoAtlas`, `AtlasH` = `T_ZemHudAtlas` (objetos de textura, LinearGrayscale).
+- Nodo `ZemVueloPS` (`ZemVueloPS_custom.hlsl`, salida Float3 + `Alpha`): `UV`, `Fl` 0, `Idioma` 0, `Indice` 61, `Atlas` = `T_ZemPasoAtlasB`, `AtlasH` = `T_ZemHudAtlas` (objetos de textura, LinearGrayscale).
 - Nodo `ZemVueloVS` a World Position Offset: `P` (WorldPosition, CameraRelativeNoOffsets), `Cerca` 0,093.
 
 ## Blueprint
@@ -41,7 +41,7 @@ Variables: `Fl`, `Lejos` (float) · `Va`, `Vb` (Vector) · `Pegado`, `Llego` (bo
 - Los dos shaders compilan como HLSL. Vuelo: 321 instrucciones. La esfera baja de 753 a 721.
 - **Inicio contra la esfera** (EN y ES, 60 y 61, 780 px): la caja de la tinta difiere en 1 px como mucho; la diferencia media en la tinta es 0,003 (de 1).
 - **Llegada contra `ZemHudCunaPS`**: al tamaño de las gafas (48 px) es idéntico; a 400 px, 0,008 como mucho (un nivel de 8 bits).
-- El camino: sale de 150 cm y 35,1°, llega a 33,5 cm y 3,9°. El error calculado al llegar es 0,00 cm, con la cabeza quieta y girando a 30°/s.
+- El camino sale del anillo de la calibración (lámina a 150 cm; plano a escala 1,47610 y 12,43 cm más arriba) y llega a 33,5 cm y 3,9°. Las medidas las escribe `gen_vuelo.py`.
 - Al pasar de la esfera curva al plano, el borde del anillo salta 0,04° por ojo con la cabeza centrada, 0,12° con la cabeza 10 cm corrida y 0,24° con 20 cm.
 
 ## Sin comprobar

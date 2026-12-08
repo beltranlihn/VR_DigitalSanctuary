@@ -30,14 +30,14 @@ def compila2(code, ent):
     c = code.replace('AtlasH, AtlasHSampler', 'Atlas, AtlasSampler'); P_c(c, ent)
 print('-- ZemVueloPS'); compila2(cv, EV); fv = glsl(cv, EV)
 EP = [('UV', 'float2'), ('Px', 'float2')] + [(n, F) for n in ('T', 'Exp', 'Idioma', 'Cal', 'Tit', 'Indice', 'DestinoY', 'DestinoX')]
-cab = 'float3 LP = normalize(float3(1.5, (UV.x - 0.5) * 0.94957, -((UV.y - 0.5) * 0.94957 + 0.027))) * 50.0; float3 Cen = float3(70.0, 0.0, 0.0); float3 Cab = float3(0.0, 0.0, 0.0); float3 Vw = LP * 3.0;\n' + rd('paso', 'atlas_rects.hlsl') + X.hlsl()
-viejo = rd('paso', 'ZemPasoPS_body.hlsl'); nuevo = G.parche(viejo)
+cab = 'float3 LP = normalize(float3(1.5, (UV.x - 0.5) * 1.47610, -((UV.y - 0.5) * 1.47610 - 0.1243))) * 50.0; float3 Cen = float3(70.0, 0.0, 0.0); float3 Cab = float3(0.0, 0.0, 0.0); float3 Vw = LP * 3.0;\n' + rd('paso', 'atlas_rects.hlsl') + X.hlsl()
+viejo = rd('paso', 'ZemPasoPS_body.hlsl'); nuevo = viejo
 print('-- ZemPasoPS de hoy'); P_c(cab + viejo, EP); print('-- ZemPasoPS parcheado'); P_c(cab + nuevo, EP); fp, fn = glsl(cab + viejo, EP), glsl(cab + nuevo, EP)
 W = 780; mal = 0
 for l in (0, 1):
     for e, idx in ((0, 61), (1, 60)):
         tv = X.t['VI'][l]; va = lambda t: dict(T=t, Exp=e, Idioma=l, Cal=1, Tit=1, Indice=idx, DestinoY=0.77, DestinoX=0.20, Fondo=[0.02, 0.02, 0.03]); k = '%s_%d' % ('es' if l else 'en', idx)
-        hoy = pinta('esfera_' + k, fp, [PASO], W, va(tv)); ant = pinta('esfera_nueva_antes_' + k, fn, [PASO], W, va(tv - 0.01)); sin = pinta('esfera_nueva_sin_' + k, fn, [PASO], W, va(tv + 0.001))
+        hoy = pinta('esfera_' + k, fp, [PASO], W, va(tv - 0.001)); ant = pinta('esfera_nueva_antes_' + k, fn, [PASO], W, va(tv - 0.01)); sin = pinta('esfera_nueva_sin_' + k, fn, [PASO], W, va(tv + 0.001))
         o = dict(Fl=0.0, Idioma=l, Indice=idx); ne = pinta('v0n', fv, [PASO, HUD], W, dict(o, Fondo=[0, 0, 0])); bl = pinta('v0b', fv, [PASO, HUD], W, dict(o, Fondo=[1, 1, 1]))
         comp = ne + sin * (bl - ne); guarda('vuelo_f0_' + k, comp); dif = np.abs(comp - hoy).max(2); tin = np.abs(hoy - sin).max(2) > 0.05
         print('Fl 0 %s: diferencia media en la tinta %.4f, maxima %.3f; px de tinta %d, px con dif > 0,10: %d; parche antes del vuelo contra hoy: max %.4f' % (k, dif[tin].mean(), dif.max(), tin.sum(), (dif > 0.10).sum(), np.abs(ant - hoy).max()))

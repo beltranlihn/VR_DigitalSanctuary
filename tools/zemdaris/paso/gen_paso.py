@@ -8,7 +8,7 @@ CS = os.path.join(ROOT, 'VR_Test', 'Saved', 'ClaudeScripts'); OUT = os.path.join
 rd = lambda *p: open(os.path.join(*p), encoding='utf-8').read()
 def wj(n, o): json.dump(o, open(os.path.join(OUT, n), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 Z = '/Game/Zemdaris/'; r = lambda p: p + '.' + p.rsplit('/', 1)[1]; rc = lambda p: r(p) + '_C'; ref = lambda a: {'refPath': r(a)}
-M, TX, B = Z + 'Materials/Paso/M_ZemPaso', Z + 'Textures/T_ZemPasoAtlas', Z + 'Blueprints/BP_ZemPaso_SC'
+M, TX, B = Z + 'Materials/Paso/M_ZemPaso', Z + 'Textures/T_ZemPasoAtlasB', Z + 'Blueprints/BP_ZemPaso_SC'
 MENUBP = Z + 'Blueprints/BP_ZemMenu_SC'
 KIT, VOZ = ['/Game/SoulCharger/Demo/Blueprints/' + n for n in ('BP_DemoHudKit_SC', 'BP_DemoVoice_SC')]
 # ---- material
@@ -92,7 +92,7 @@ def sc(n, t, cambios=(), **k):
     s = CAB + ''.join('%s = %r\n' % x for x in k.items()) + s; compile(s, n, 'exec'); open(os.path.join(OUT, n), 'w', encoding='utf-8').write(s)
 MENU = [("any(x in niv for x in ('L_Zem_Breath', 'L_Zem_Heart', 'L_Zem_Draw'))", "'L_Zem_Menu' in niv"), ("'abrir un L_Zem_* de experiencia'", "'abrir L_Zem_Menu'"), ("['Nuevo', 'Dist']", "['ConCalibracion', 'ConTitulo', 'Orden', 'DestinoY', 'Tags']"),
         ("o['res'] = len(hay('BP_DemoResults_SC')) + len(hay('BP_ZemRes_SC'))", "o['voz'] = len(hay('BP_DemoVoice_SC')) + len(hay('BP_ZemVoz_SC'))")]
-sc('p1_texturas.py', 'texturas.py', CUALES=['T_ZemPasoAtlas']); open(os.path.join(OUT, 'p2_material.py'), 'w', encoding='utf-8').write(ap.replace("PKG = 'sensor'", "PKG = 'paso'")); sc('p3_compila.py', 'compila.py', CUAL=M)
+sc('p1_texturas.py', 'texturas.py', CUALES=['T_ZemPasoAtlasB']); open(os.path.join(OUT, 'p2_material.py'), 'w', encoding='utf-8').write(ap.replace("PKG = 'sensor'", "PKG = 'paso'")); sc('p3_compila.py', 'compila.py', CUAL=M)
 sc('p4_estructura.py', 'estructura.py', [("if t.startswith('obj:') and not EX", "if t.startswith('obj:/Game') and not EX")], SPEC='spec_paso.json')
 IDS = sorted({i for s in list(f.values()) + [FIN_B] for i in re.findall(r'\((Class\|[^\s()]+)', s)} | {'Variables|Actor|GetTags', 'Utilities|Array|AddUnique', 'Actor|GetAllActorsWithTag'})
 sc('p4b_ids.py', 'ids.py', IDS=IDS, GRAFO=r(B) + ':PasoFin')
