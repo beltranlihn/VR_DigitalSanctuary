@@ -179,4 +179,5 @@
   (Rendering|SetVisibility (Variables|Default|GetPiedraC) false)
   (Rendering|SetVisibility (Variables|Default|GetVentana) false)
   (Rendering|SetVisibility (Variables|Default|GetSuelo) false)
-  (Rendering|SetVisibility (Variables|Default|GetHaz) false))
+  (Rendering|SetVisibility (Variables|Default|GetHaz) false)
+  (Rendering|SetActorHiddenInGame (Actor|GetActorOfClass "/Game/SoulCharger/Mechanics/Mind/Blueprints/BP_FluidMedium_SC.BP_FluidMedium_SC_C") (Variables|Default|GetLugar)))
