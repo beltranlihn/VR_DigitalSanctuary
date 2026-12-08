@@ -59,3 +59,7 @@
   - Probado en PIE, en inglés, con etapas acortadas: las tres llegan a resultados sin errores de Blueprint nuevos; ENTERING vuelve al menú solo.
   - Sin probar: apretar FINISH con el gatillo, TERMINAR y los textos en español, el agradecimiento en pantalla, mano izquierda, fps, gafas. Con un solo trazo el panel dice "1 TRAZOS".
   - Volver: `n9_quitar_hud.py`, `n9_quitar_res.py`, `n9b_volver_res.py`, `r6_boton_volver.py`.
+- 2026-12-08 09:04 **PC de la casa, canto del menú y singular (notas de Beltrán).** Respaldo: `respaldo/casa_0900_canto/`.
+  - `M_ZemVentana_SC`: el grano se proyectaba de frente y en el canto interior se estiraba en rayas. Ahora avanza con el recorrido del canto (`s`), sin costura con el muro. Visto en PIE de cerca y de costado: sin rayas.
+  - `M_ZemResultados`: con un solo trazo recorta la S ("1 TRAZO" / "1 STROKE"). Compila; sin ver en pantalla todavía.
+  - 🔴 Para juzgar colores, la vista previa del editor tiene que decir "Android Generic XR" abajo a la derecha. Se había perdido (se repuso en `EditorPerProjectUserSettings.ini`): sin ella, el menú sale mucho más blanco.
