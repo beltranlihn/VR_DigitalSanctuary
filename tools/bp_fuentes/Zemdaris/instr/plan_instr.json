@@ -1,0 +1,367 @@
+{
+ "materials": [
+  {
+   "material": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "flags": {
+    "shadingModel": "MSM_Unlit",
+    "blendMode": "BLEND_Translucent",
+    "twoSided": false,
+    "floatPrecisionMode": "MFPM_Full_MaterialExpressionOnly",
+    "bUseTranslucencyVertexFog": false,
+    "bUsedWithSkeletalMesh": true,
+    "bUsedWithMorphTargets": true
+   },
+   "params": [
+    {
+     "name": "Color",
+     "kind": "vector",
+     "default": [
+      0.930111,
+      0.921582,
+      0.896269,
+      1.0
+     ],
+     "group": "1 - Lamina"
+    },
+    {
+     "name": "Tinta",
+     "kind": "vector",
+     "default": [
+      0.068478,
+      0.06301,
+      0.057805,
+      1.0
+     ],
+     "group": "1 - Lamina"
+    },
+    {
+     "name": "Brillo",
+     "kind": "scalar",
+     "default": 0.92,
+     "group": "1 - Lamina"
+    },
+    {
+     "name": "Opacity",
+     "kind": "scalar",
+     "default": 0.5,
+     "group": "1 - Lamina"
+    },
+    {
+     "name": "Dither",
+     "kind": "scalar",
+     "default": 1.0,
+     "group": "1 - Lamina"
+    },
+    {
+     "name": "T",
+     "kind": "scalar",
+     "default": -10.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Sale",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Exp",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Idi",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Mano",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Senal",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Zona",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "2 - Reloj y estado"
+    },
+    {
+     "name": "Img",
+     "kind": "texobj",
+     "default": "/Game/Zemdaris/Textures/T_ZemInstrFig",
+     "sampler": "SAMPLERTYPE_Color",
+     "group": "3 - Texturas"
+    },
+    {
+     "name": "Txt",
+     "kind": "texobj",
+     "default": "/Game/Zemdaris/Textures/T_ZemInstrTxtEN",
+     "sampler": "SAMPLERTYPE_LinearColor",
+     "group": "3 - Texturas"
+    }
+   ],
+   "textures": [],
+   "nodes": [
+    {
+     "desc": "UV0",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    {
+     "desc": "PXP",
+     "cls": "MaterialExpressionScreenPosition",
+     "props": {}
+    }
+   ],
+   "customs": [
+    {
+     "desc": "InstrPS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [
+      {
+       "outputName": "Alpha",
+       "outputType": "CMOT_Float1"
+      }
+     ],
+     "code": "// InstrPS - M_ZemInstr_SC (unlit, TRANSLUCIDO): la lamina del panel de instrucciones de ZEMDARIS con su contenido animado.\n// Contenido = laminas del lab aprobado (render_laminas.py). Aqui: que celda se ve en cada segundo, las ondas, el circulo y el texto.\n// UV0 = la ventana armada, 0..1, (0,0) arriba a la izquierda, 131 x 69 cm. Se trabaja en METROS de la ventana (m; y hacia arriba).\n// Entradas: UV, T (s del lab: Abrir + 0,4), Sale (0..1: el contenido se desvanece), Exp (0 Breath 1 Heart 2 Draw), Idi (0 EN 1 ES),\n//   Mano (0 der 1 izq), Senal (0..1: circulo de la respiracion / pulso del latido), Zona (0..1: sensor apoyado), Img, Txt (TextureObject),\n//   Px, Color, Brillo, Opacity, Tinta, Dither. Salida = color; Alpha (salida extra) = opacidad.\n#define TR(x, a, b) smoothstep(a, b, x)\n#define BANDA(d, r, w) exp(-((d) - (r)) * ((d) - (r)) / ((w) * (w)))\n#define PASO(i, s) if (t >= s) { n = i; ts = s; }\nfloat2 m = float2((UV.x - 0.5) * 1.31, (0.5 - UV.y) * 0.69);\nfloat3 P = Color * Brillo * Opacity; float A = Opacity;                  // premultiplicado: lamina, imagen, luz, texto\nfloat queda = 1.0 - saturate(Sale), esD = step(1.5, Exp), esH = step(0.5, Exp) * (1.0 - esD);\nfloat t = T; if (esD > 0.5 && T > 15.7) t = 2.0 + frac((T - 15.7) / 13.7) * 13.7;         // Draw: el bucle vuelve a la primera frase\nfloat dx = Idi * (1.0 - esD) * lerp(0.0375, 0.03, esH);                  // en espanol el bloque va corrido (centrado optico del lab)\nfloat p = frac(max(T - 3.8, 0.0) / 4.8) * 4.8;                           // Breath y Heart: el bucle de la espera\nfloat zs = TR(Zona, 0.0, 0.3);\n// centros de la luz: el sensor de frente y el contacto de perfil\nfloat2 CF = lerp(lerp(float2(-0.3901, -0.1117), float2(-0.4056, -0.1117), Mano), lerp(float2(-0.3828, -0.0420), float2(-0.3801, -0.0420), Mano), esH) + float2(dx, 0.0);\nfloat2 CP = lerp(float2(-0.1291, -0.1114), lerp(float2(-0.1528, -0.0441), float2(-0.1373, -0.0442), Mano), esH) + float2(dx, 0.0);\nfloat2 eF = m - CF, eP = m - CP; float dF = length(eF), dP = length(eP);\n// ---- la imagen: dos celdas de 3 x 3 que se funden ----\nfloat4 win = lerp(float4(-0.53 + dx, 0.19, 0.57, 0.57), float4(-0.575 - 0.05 * Mano, 0.32, 0.68, 0.68), esD);\nfloat c0 = esH * 4.0 + Mano * 2.0, c1 = c0 + 1.0;\nfloat k = max(TR(p, 0.3, 1.5) * (1.0 - TR(p, 3.4, 4.2)), zs);            // el sensor llega a la mano; apoyado, queda\nfloat rr = TR(T, 1.8, 3.4) * 0.55, ve = 1.0 - TR(min(dF, dP), rr - 0.08, rr);       // la figura aparece desde el sensor\nif (esD > 0.5) {\n  float n = 0.0, ts = -9.0;\n  PASO(1.0, 2.9) PASO(2.0, 3.8) PASO(3.0, 5.2) PASO(4.0, 6.5) PASO(5.0, 9.1) PASO(6.0, 10.4) PASO(7.0, 11.6) PASO(8.0, 12.2) PASO(9.0, 14.4)\n  c0 = max(n - 1.0, 0.0); c1 = n > 8.5 ? 0.0 : n; k = TR(t, ts, ts + 0.22); ve = TR(T, 1.8, 2.5);\n}\nfloat2 q = float2((m.x - win.x) / win.z, (win.y - m.y) / win.w), b = 1.0 - smoothstep(float2(0.472, 0.49), float2(0.498, 0.498), abs(q - 0.5));      // el borde de la celda se funde (la sombra de la paleta)\nfloat2 u0 = (float2(c0 - 3.0 * floor(c0 / 3.0), floor(c0 / 3.0)) + clamp(q, 0.002, 0.998)) / 3.0;\nfloat2 u1 = (float2(c1 - 3.0 * floor(c1 / 3.0), floor(c1 / 3.0)) + clamp(q, 0.002, 0.998)) / 3.0;\nfloat4 i0 = Img.Sample(ImgSampler, u0), i1 = Img.Sample(ImgSampler, u1);\nfloat v = ve * queda * b.x * b.y, ai = lerp(i0.a, i1.a, k) * v; float3 ci = lerp(i0.rgb * i0.a, i1.rgb * i1.a, k) * v;\nP = ci + P * (1.0 - ai); A = ai + A * (1.0 - ai);\n// ---- la luz (Breath, Heart): esperando, dos ondas que entran; apoyado, el circulo que respira o que late ----\nif (esD < 0.5) {\n  float s1 = saturate((p - 1.5) / 1.15), s2 = saturate((p - 2.12) / 1.15), w1 = TR(s1, 0.0, 1.0), w2 = TR(s2, 0.0, 1.0);\n  float a1 = 0.85 * pow(max(sin(3.14159 * s1), 0.0001), 0.7) * (1.0 - zs), a2 = 0.85 * pow(max(sin(3.14159 * s2), 0.0001), 0.7) * (1.0 - zs);\n  float LF = BANDA(dF, lerp(0.12, 0.036, w1), 0.004) * a1 + BANDA(dF, lerp(0.12, 0.036, w2), 0.004) * a2;\n  float LP = BANDA(dP, lerp(0.018, 0.105, w1), 0.004) * a1 + BANDA(dP, lerp(0.018, 0.105, w2), 0.004) * a2;\n  float S = saturate(Senal), r = lerp(lerp(0.042, 0.115, S), 0.045 + 0.006 * S, esH);\n  float giro = frac(atan2(eF.x, eF.y) / 6.28318 + 1.0), barre = 1.0 - TR(giro, Zona * 1.03 - 0.012, Zona * 1.03);      // el aro se completa desde arriba\n  LF += BANDA(dF, r, 0.0045) * (0.95 * barre + 0.22 * (1.0 - step(0.999, Zona))) * zs;\n  LF += (1.0 - TR(dF, r - 0.05, r)) * lerp(0.16 + 0.16 * S, 0.12 + 0.3 * S, esH) * zs;\n  LF += esH * zs * BANDA(dF, lerp(0.095, 0.045, S), lerp(0.012, 0.0045, S)) * 0.9 * sqrt(S);      // cada latido: una onda que sale y se apaga\n  float rp = lerp(lerp(0.04, 0.1, S), 0.095 - 0.055 * S, esH);\n  LP += (BANDA(dP, rp, 0.0045) + 0.6 * BANDA(dP, 0.55 * rp, 0.004)) * 0.9 * lerp(1.0, min(1.0, 0.25 + S), esH) * zs;\n  LP *= TR(-eP.x / max(dP, 0.0001), 0.362, 0.702);                       // de perfil, solo hacia adentro del cuerpo\n  float med = -0.29 + dx; LF *= 1.0 - TR(m.x, med - 0.03, med + 0.02); LP *= TR(m.x, med - 0.02, med + 0.02);\n  float L = saturate(LF + LP) * queda * TR(T, 2.6, 3.4); float3 cl = lerp(float3(0.306, 0.265, 0.879), float3(0.889, 0.164, 0.258), esH);\n  P = cl * L + P * (1.0 - L); A = L + A * (1.0 - L);\n}\n// ---- el texto: sube y aparece de arriba abajo; en Draw, tres frases con la voz (ZD1 a 0, ZD2 a 4,1 y ZD3 a 8,2 s de Abrir) ----\nfloat ct = esH, f0 = 2.2, f1 = 9999.0;\nif (esD > 0.5) { ct = 2.0; f0 = 2.0; f1 = 4.5; if (t >= 4.5) { ct = 3.0; f0 = 4.5; f1 = 8.6; } if (t >= 8.6) { ct = 4.0; f0 = 8.6; f1 = 15.7; } }\nfloat kt = 1.0 - saturate((t - f0 - (0.2 - m.y) * 1.2) / 0.7); kt = 1.0 - kt * kt * kt;\nfloat2 g = float2((m.x - 0.03) / 0.69, (0.22 - m.y - (1.0 - kt) * 0.03) / 0.46), h = step(abs(g - 0.5), float2(0.498, 0.498));\nfloat2 ut = (float2(ct - 2.0 * floor(ct / 2.0), floor(ct / 2.0)) + clamp(g, 0.002, 0.998)) * float2(0.5, 1.0 / 3.0);\nfloat at = Txt.Sample(TxtSampler, ut).r * kt * (1.0 - TR(t, f1 - 0.4, f1)) * queda * h.x * h.y;\nP = Tinta * at + P * (1.0 - at); A = at + A * (1.0 - at);\nfloat3 col = P / max(A, 0.001);\ncol += (frac(dot(Px, float2(0.7548776662, 0.5698402910))) - 0.5) * Dither / 255.0;\nAlpha = A;\n#undef TR\n#undef BANDA\n#undef PASO\nreturn col;\n",
+     "inputs": [
+      {
+       "name": "UV",
+       "src": {
+        "kind": "node",
+        "desc": "UV0",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Px",
+       "src": {
+        "kind": "node",
+        "desc": "PXP",
+        "pin": "PixelPosition"
+       }
+      },
+      {
+       "name": "Color",
+       "src": {
+        "kind": "param",
+        "param": "Color",
+        "pin": "RGB"
+       }
+      },
+      {
+       "name": "Tinta",
+       "src": {
+        "kind": "param",
+        "param": "Tinta",
+        "pin": "RGB"
+       }
+      },
+      {
+       "name": "Brillo",
+       "src": {
+        "kind": "param",
+        "param": "Brillo",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Opacity",
+       "src": {
+        "kind": "param",
+        "param": "Opacity",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Dither",
+       "src": {
+        "kind": "param",
+        "param": "Dither",
+        "pin": ""
+       }
+      },
+      {
+       "name": "T",
+       "src": {
+        "kind": "param",
+        "param": "T",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Sale",
+       "src": {
+        "kind": "param",
+        "param": "Sale",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Exp",
+       "src": {
+        "kind": "param",
+        "param": "Exp",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Idi",
+       "src": {
+        "kind": "param",
+        "param": "Idi",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Mano",
+       "src": {
+        "kind": "param",
+        "param": "Mano",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Senal",
+       "src": {
+        "kind": "param",
+        "param": "Senal",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Zona",
+       "src": {
+        "kind": "param",
+        "param": "Zona",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Img",
+       "src": {
+        "kind": "param",
+        "param": "Img",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Txt",
+       "src": {
+        "kind": "param",
+        "param": "Txt",
+        "pin": ""
+       }
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "outputs": [
+    {
+     "prop": "MP_EmissiveColor",
+     "from": {
+      "kind": "custom",
+      "desc": "InstrPS",
+      "pin": "return"
+     }
+    },
+    {
+     "prop": "MP_Opacity",
+     "from": {
+      "kind": "custom",
+      "desc": "InstrPS",
+      "pin": "Alpha"
+     }
+    }
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "path": "/Game/Zemdaris/Materials/MI_ZemInstr_Fig_EN_SC",
+   "parent": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "scalars": {
+    "Opacity": 0.5
+   },
+   "vectors": {},
+   "textures": {
+    "Img": "/Game/Zemdaris/Textures/T_ZemInstrFig",
+    "Txt": "/Game/Zemdaris/Textures/T_ZemInstrTxtEN"
+   }
+  },
+  {
+   "path": "/Game/Zemdaris/Materials/MI_ZemInstr_Fig_ES_SC",
+   "parent": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "scalars": {
+    "Opacity": 0.5
+   },
+   "vectors": {},
+   "textures": {
+    "Img": "/Game/Zemdaris/Textures/T_ZemInstrFig",
+    "Txt": "/Game/Zemdaris/Textures/T_ZemInstrTxtES"
+   }
+  },
+  {
+   "path": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawR_EN_SC",
+   "parent": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "scalars": {
+    "Opacity": 0.62
+   },
+   "vectors": {},
+   "textures": {
+    "Img": "/Game/Zemdaris/Textures/T_ZemInstrDrawR",
+    "Txt": "/Game/Zemdaris/Textures/T_ZemInstrTxtEN"
+   }
+  },
+  {
+   "path": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawR_ES_SC",
+   "parent": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "scalars": {
+    "Opacity": 0.62
+   },
+   "vectors": {},
+   "textures": {
+    "Img": "/Game/Zemdaris/Textures/T_ZemInstrDrawR",
+    "Txt": "/Game/Zemdaris/Textures/T_ZemInstrTxtES"
+   }
+  },
+  {
+   "path": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawL_EN_SC",
+   "parent": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "scalars": {
+    "Opacity": 0.62
+   },
+   "vectors": {},
+   "textures": {
+    "Img": "/Game/Zemdaris/Textures/T_ZemInstrDrawL",
+    "Txt": "/Game/Zemdaris/Textures/T_ZemInstrTxtEN"
+   }
+  },
+  {
+   "path": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawL_ES_SC",
+   "parent": "/Game/Zemdaris/Materials/M_ZemInstr_SC",
+   "scalars": {
+    "Opacity": 0.62
+   },
+   "vectors": {},
+   "textures": {
+    "Img": "/Game/Zemdaris/Textures/T_ZemInstrDrawL",
+    "Txt": "/Game/Zemdaris/Textures/T_ZemInstrTxtES"
+   }
+  }
+ ],
+ "assign": {},
+ "mpcs": []
+}

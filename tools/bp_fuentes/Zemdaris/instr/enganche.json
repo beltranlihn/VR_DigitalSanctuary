@@ -1,0 +1,27 @@
+{
+ "var": "PanelN",
+ "clase": "/Script/Engine.Actor",
+ "nuevas": [
+  "PanelAbre",
+  "PanelFrase"
+ ],
+ "orden": [
+  "PanelAbre",
+  "PanelFrase",
+  "HidePanel",
+  "ShowPanel",
+  "SayPage"
+ ],
+ "nuevo": {
+  "PanelAbre": "(fn PanelAbre ()\n  (Utilities|IsValid (Variables|Default|GetPanelN)\n    (:\"Is Valid\"\n      (Utilities|Time|SetTimerbyFunctionName (Variables|Default|GetPanelN) \"ZInsAbre\" 0.01)\n      (Development|PrintString \"ZEMFLOW: abre el panel nuevo\" :bPrintToScreen false))\n    (:\"Is Not Valid\"\n      (Class|BPShareButtonSC|Appear (Variables|Default|GetCard))\n      (Development|PrintString \"ZEMFLOW: abre la tarjeta (no hay BP_ZemInstr)\" :bPrintToScreen false))))\n",
+  "PanelFrase": "(fn PanelFrase ()\n  (Utilities|IsValid (Variables|Default|GetPanelN)\n    (:\"Is Valid\"\n      (Utilities|Time|SetTimerbyFunctionName (Variables|Default|GetPanelN) \"ZInsFrase\" 0.01))))\n",
+  "HidePanel": "(fn HidePanel ()\n  (Development|PrintString \"ZEMFLOW: se va el panel\" :bPrintToScreen false)\n  (Utilities|IsValid (Variables|Default|GetPanelN)\n    (:\"Is Valid\"\n      (Utilities|Time|SetTimerbyFunctionName (Variables|Default|GetPanelN) \"ZInsDoCerrar\" 0.01))\n    (:\"Is Not Valid\"\n      (Class|BPShareButtonSC|Vanish (Variables|Default|GetCard)))))\n",
+  "ShowPanel": "(fn ShowPanel ()\n  (bind _dz (- (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (+ (.z (Variables|Default|GetPStart)) (Variables|Default|GetEyeRef))))\n  (Transformation|SetActorLocation (Variables|Default|GetCard) (+ (Transformation|GetActorLocation (Variables|Default|GetCard)) (Math|Vector|MakeVector 0.0 0.0 _dz)) false true)\n  (CallFunction|GoAdjust)\n  (Variables|Default|SetPage 1)\n  (Variables|Default|SetEval false)\n  (Variables|Default|SetNudged false)\n  (Variables|Default|SetNudgeT 0.0)\n  (CallFunction|FPanel)\n  (Variables|Default|SetPanelN (Actor|GetActorOfClass \"/Game/Zemdaris/Blueprints/BP_ZemInstr_SC.BP_ZemInstr_SC_C\"))\n  (Development|PrintString \"ZEMFLOW: panel de la accion\" :bPrintToScreen false)\n  (CallFunction|PanelAbre))\n",
+  "SayPage": "(fn SayPage ()\n  (CallFunction|PanelFrase)\n  (if (> (Utilities|Array|Length (Variables|Default|GetPageVo)) (Variables|Default|GetPage))\n    (Class|BPDemoVoiceSC|Say :self (Variables|Default|GetVoice) :Clip (Utilities|Array|Get(acopy) (Variables|Default|GetPageVo) (Variables|Default|GetPage)))))\n"
+ },
+ "base": {
+  "ShowPanel": "(fn ShowPanel ()\n  (bind _dz (- (.z (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))) (+ (.z (Variables|Default|GetPStart)) (Variables|Default|GetEyeRef))))\n  (Transformation|SetActorLocation (Variables|Default|GetCard) (+ (Transformation|GetActorLocation (Variables|Default|GetCard)) (Math|Vector|MakeVector 0.0 0.0 _dz)) false true)\n  (CallFunction|GoAdjust)\n  (Variables|Default|SetPage 1)\n  (Variables|Default|SetEval false)\n  (Variables|Default|SetNudged false)\n  (Variables|Default|SetNudgeT 0.0)\n  (CallFunction|FPanel)\n  (Class|BPShareButtonSC|Appear (Variables|Default|GetCard))\n  (Development|PrintString \"ZEMFLOW: panel de la accion\" :bPrintToScreen false))\n",
+  "HidePanel": "(fn HidePanel ()\n  (Class|BPShareButtonSC|Vanish (Variables|Default|GetCard))\n  (Development|PrintString \"ZEMFLOW: se va el panel\" :bPrintToScreen false))\n",
+  "SayPage": "(fn SayPage ()\n  (if (> (Utilities|Array|Length (Variables|Default|GetPageVo)) (Variables|Default|GetPage))\n    (Class|BPDemoVoiceSC|Say :self (Variables|Default|GetVoice) :Clip (Utilities|Array|Get(acopy) (Variables|Default|GetPageVo) (Variables|Default|GetPage)))))\n"
+ }
+}

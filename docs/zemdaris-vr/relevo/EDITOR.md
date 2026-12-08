@@ -63,3 +63,10 @@
   - `M_ZemVentana_SC`: el grano se proyectaba de frente y en el canto interior se estiraba en rayas. Ahora avanza con el recorrido del canto (`s`), sin costura con el muro. Visto en PIE de cerca y de costado: sin rayas.
   - `M_ZemResultados`: con un solo trazo recorta la S ("1 TRAZO" / "1 STROKE"). Compila; sin ver en pantalla todavía.
   - 🔴 Para juzgar colores, la vista previa del editor tiene que decir "Android Generic XR" abajo a la derecha. Se había perdido (se repuso en `EditorPerProjectUserSettings.ini`): sin ella, el menú sale mucho más blanco.
+- 2026-12-08 09:22 **PC de la casa, bloque 5 (instrucciones nuevas).** Respaldo: `respaldo/casa_0900_canto/`. Scripts: `tools/bp_fuentes/Zemdaris/instr/`.
+  - `BP_ZemInstr_SC` (`Instr_Panel`) en Breath (47 actores), Heart (36) y Draw (42). `BP_ZemFlow_SC`: `PanelN`, `PanelAbre`, `PanelFrase`, y cambian `ShowPanel`, `HidePanel` y `SayPage`. Sin el actor en el nivel vuelve la tarjeta vieja.
+  - Visto en PIE: los tres paneles en español, RECOGNIZING en inglés, y en ENTERING el ciclo entero (abre, espera el sensor, se cierra, empieza). Sin errores de Blueprint nuevos.
+  - Sin ver: mano izquierda, SURROUNDING en inglés, gafas (tamaño, distancia y lectura).
+  - Volver: borrar `Instr_Panel` de cada nivel, o los códigos `base` de `enganche.json`.
+  - Español en PIE: abrir el editor con `-ini:Engine:[/Script/UnrealEd.UnrealEdEngine]:InEditorGameURLOptions=?Lang=es?Hand=r`.
+  - 🔴 Varios `execute_tool_script` largos durante un PIE tiraron el editor al detenerlo (`PlayLevel.cpp:553`, el historial de deshacer retiene `BP_SoulState`). Sin script largo se detuvo bien. Para fotos: `CaptureEditorImage` suelto.

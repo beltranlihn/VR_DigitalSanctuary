@@ -1,0 +1,67 @@
+[
+ {
+  "n": "T_ZemInstrFig",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/instr/tex/T_ZemInstrFig.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": true
+   },
+   {
+    "CompressionSettings": "TC_BC7"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemInstrDrawR",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/instr/tex/T_ZemInstrDrawR.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": true
+   },
+   {
+    "CompressionSettings": "TC_BC7"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemInstrDrawL",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/instr/tex/T_ZemInstrDrawL.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": true
+   },
+   {
+    "CompressionSettings": "TC_BC7"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemInstrTxtEN",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/instr/tex/T_ZemInstrTxtEN.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_Default"
+   }
+  ]
+ },
+ {
+  "n": "T_ZemInstrTxtES",
+  "png": "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/instr/tex/T_ZemInstrTxtES.png",
+  "carpeta": "/Game/Zemdaris/Textures",
+  "props": [
+   {
+    "SRGB": false
+   },
+   {
+    "CompressionSettings": "TC_Default"
+   }
+  ]
+ }
+]

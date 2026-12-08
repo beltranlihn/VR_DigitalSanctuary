@@ -1,0 +1,295 @@
+{
+ "nombre": "BP_ZemInstr_SC",
+ "carpeta": "/Game/Zemdaris/Blueprints",
+ "funcs": [
+  [
+   "ZInsInit",
+   "(fn ZInsInit ()\n  (Variables|Default|SetAbierto false)\n  (Variables|Default|SetCerrando false)\n  (Variables|Default|SetDesarma false)\n  (Variables|Default|SetTA 0.0)\n  (Variables|Default|SetTS 0.0)\n  (Variables|Default|SetZona 0.0)\n  (Variables|Default|SetZonaObj 0.0)\n  (Variables|Default|SetSenal 0.0)\n  (Rendering|SetActorHiddenInGame self true)\n  (Actor|Tick|SetActorTickEnabled self false))",
+   []
+  ],
+  [
+   "ZInsUbicar",
+   "(fn ZInsUbicar ()\n  (bind _yaw (.yaw (Transformation|GetActorRotation (Game|GetPlayerPawn 0))))\n  (if (Variables|Default|GetUbicar)\n    (Transformation|SetActorLocationAndRotation self (+ (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (Math|Vector|MakeVector (* (Math|Trig|Cos(Degrees) _yaw) (Variables|Default|GetDist)) (* (Math|Trig|Sin(Degrees) _yaw) (Variables|Default|GetDist)) (Variables|Default|GetAlto))) (Math|Rotator|MakeRotator 0.0 0.0 (+ _yaw 90.0)) false true)))",
+   []
+  ],
+  [
+   "ZInsDoAbrir",
+   "(fn ZInsDoAbrir (Exp Idioma Mano)\n  (CallFunction|ZInsInit)\n  (Variables|Default|SetExpI Exp)\n  (Variables|Default|SetIdiI Idioma)\n  (Variables|Default|SetManoI Mano)\n  (Variables|Default|SetAbierto true)\n  (CallFunction|ZInsUbicar)\n  (Rendering|Material|SetMaterial (Variables|Default|GetPanel) 1 (Utilities|Array|Get(acopy) (Variables|Default|GetPieles) (+ Idioma (select (>= Exp 2) (+ 2 (* Mano 2)) 0))))\n  (Rendering|SetActorHiddenInGame self false)\n  (Actor|Tick|SetActorTickEnabled self true)\n  (Components|Animation|PlayAnimation (Variables|Default|GetPanel) (Variables|Default|GetAnimArmar) false)\n  (Development|PrintString \"ZEMINSTR: abre\" :bPrintToScreen false))",
+   [
+    [
+     "Exp",
+     "int"
+    ],
+    [
+     "Idioma",
+     "int"
+    ],
+    [
+     "Mano",
+     "int"
+    ]
+   ]
+  ],
+  [
+   "ZInsDoCerrar",
+   "(fn ZInsDoCerrar ()\n  (if (Variables|Default|GetAbierto)\n    (Variables|Default|SetCerrando true)\n    (Variables|Default|SetAbierto false)\n    (Development|PrintString \"ZEMINSTR: cierra\" :bPrintToScreen false)))",
+   []
+  ],
+  [
+   "ZInsDoAppear",
+   "(fn ZInsDoAppear (Exp)\n  (bind _o (Class|GameModeBase|GetOptionsString (Game|GetGameMode)))\n  (CallFunction|ZInsDoAbrir :Exp Exp :Idioma (select (Utilities|String|Contains (GameOptions|ParseOption _o \"Lang\") \"es\") 1 0) :Mano (select (Utilities|String|Contains (GameOptions|ParseOption _o \"Hand\") \"l\") 1 0)))",
+   [
+    [
+     "Exp",
+     "int"
+    ]
+   ]
+  ],
+  [
+   "ZInsDoVanish",
+   "(fn ZInsDoVanish ()\n  (CallFunction|ZInsDoCerrar))",
+   []
+  ],
+  [
+   "ZInsDoSetSignal",
+   "(fn ZInsDoSetSignal (V)\n  (Variables|Default|SetSenal V))",
+   [
+    [
+     "V",
+     "float"
+    ]
+   ]
+  ],
+  [
+   "ZInsDoSetZone",
+   "(fn ZInsDoSetZone (In)\n  (Variables|Default|SetZonaObj (select In 1.0 0.0)))",
+   [
+    [
+     "In",
+     "bool"
+    ]
+   ]
+  ],
+  [
+   "ZInsDoFrase",
+   "(fn ZInsDoFrase (N)\n  (if (and (Variables|Default|GetAbierto) (and (== (Variables|Default|GetExpI) 2) (> (Variables|Default|GetTA) 2.0)))\n    (Variables|Default|SetTA (select (<= N 1) 15.3 (select (== N 2) 4.1 8.2)))))",
+   [
+    [
+     "N",
+     "int"
+    ]
+   ]
+  ],
+  [
+   "ZInsFin",
+   "(fn ZInsFin ()\n  (if (and (Variables|Default|GetCerrando) (and (not (Variables|Default|GetDesarma)) (>= (Variables|Default|GetTS) 0.7)))\n    (Variables|Default|SetDesarma true)\n    (Components|Animation|PlayAnimation (Variables|Default|GetPanel) (Variables|Default|GetAnimDesarmar) false)\n    (elif (>= (Variables|Default|GetTS) 1.95)\n      (CallFunction|ZInsInit)\n      (Development|PrintString \"ZEMINSTR: cerrado\" :bPrintToScreen false)\n      (Default|CallCerrado))))",
+   []
+  ],
+  [
+   "ZInsTick",
+   "(fn ZInsTick (Dt)\n  (CallFunction|ZInsSenal)\n  (Variables|Default|SetTA (+ (Variables|Default|GetTA) Dt))\n  (Variables|Default|SetTS (+ (Variables|Default|GetTS) (select (Variables|Default|GetCerrando) Dt 0.0)))\n  (Variables|Default|SetZona (Math|Interpolation|FInterptoConstant (Variables|Default|GetZona) (Variables|Default|GetZonaObj) Dt 1.25))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"T\" (+ (Variables|Default|GetTA) 0.4))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"Sale\" (/ (Variables|Default|GetTS) 0.6))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"Exp\" (Math|Conversions|ToFloat(Integer) (Variables|Default|GetExpI)))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"Idi\" (Math|Conversions|ToFloat(Integer) (Variables|Default|GetIdiI)))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"Mano\" (Math|Conversions|ToFloat(Integer) (Variables|Default|GetManoI)))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"Senal\" (Variables|Default|GetSenal))\n  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetPanel) \"Zona\" (Variables|Default|GetZona))\n  (CallFunction|ZInsFin))",
+   [
+    [
+     "Dt",
+     "float"
+    ]
+   ]
+  ],
+  [
+   "ZInsAbre",
+   "(fn ZInsAbre ()\n  (Variables|Default|SetFlow (Actor|GetActorOfClass \"/Game/Zemdaris/Blueprints/BP_ZemFlow_SC.BP_ZemFlow_SC_C\"))\n  (bind _e (Class|BPZemFlowSC|GetExp (Variables|Default|GetFlow)))\n  (CallFunction|ZInsDoAbrir :Exp (select (== _e 1) 2 (select (== _e 2) 1 0)) :Idioma (select (Class|BPDemoVoiceSC|GetLangES (Class|BPZemFlowSC|GetVoice (Variables|Default|GetFlow))) 1 0) :Mano (select (Class|BPZemFlowSC|GetRight (Variables|Default|GetFlow)) 0 1)))",
+   []
+  ],
+  [
+   "ZInsFrase",
+   "(fn ZInsFrase ()\n  (CallFunction|ZInsDoFrase :N (Class|BPZemFlowSC|GetPage (Variables|Default|GetFlow))))",
+   []
+  ],
+  [
+   "ZInsSenal",
+   "(fn ZInsSenal ()\n  (Utilities|IsValid (Variables|Default|GetFlow)\n    (:\"Is Valid\"\n      (if (== (Variables|Default|GetExpI) 0)\n        (CallFunction|ZInsDoSetSignal :V (* (+ (Class|BPBreathRigSC|GetBreathSigned (Class|BPZemFlowSC|GetBRig (Variables|Default|GetFlow))) 1.0) 0.5))\n        (CallFunction|ZInsDoSetZone :In (Class|BPBreathRigSC|GetZone (Class|BPZemFlowSC|GetBRig (Variables|Default|GetFlow))))\n        (elif (== (Variables|Default|GetExpI) 1)\n          (CallFunction|ZInsDoSetSignal :V (Class|BPHeartManagerSC|GetBeatEnv (Class|BPZemFlowSC|GetHM (Variables|Default|GetFlow))))\n          (CallFunction|ZInsDoSetZone :In (Class|BPHeartManagerSC|GetHeartZone (Class|BPZemFlowSC|GetHM (Variables|Default|GetFlow)))))))))",
+   []
+  ],
+  [
+   "ZInsArranca",
+   "(fn ZInsArranca ()\n  (CallFunction|ZInsInit)\n  (if (>= (Variables|Default|GetAuto) 0)\n    (CallFunction|ZInsDoAbrir :Exp (Variables|Default|GetAuto) :Idioma (Variables|Default|GetAutoIdioma) :Mano (Variables|Default|GetAutoMano))))",
+   []
+  ]
+ ],
+ "vars": [
+  [
+   "bAbierto",
+   "bool"
+  ],
+  [
+   "bCerrando",
+   "bool"
+  ],
+  [
+   "bDesarma",
+   "bool"
+  ],
+  [
+   "bUbicar",
+   "bool"
+  ],
+  [
+   "ExpI",
+   "int"
+  ],
+  [
+   "IdiI",
+   "int"
+  ],
+  [
+   "ManoI",
+   "int"
+  ],
+  [
+   "TA",
+   "float"
+  ],
+  [
+   "TS",
+   "float"
+  ],
+  [
+   "Zona",
+   "float"
+  ],
+  [
+   "ZonaObj",
+   "float"
+  ],
+  [
+   "Senal",
+   "float"
+  ],
+  [
+   "Dist",
+   "float"
+  ],
+  [
+   "Alto",
+   "float"
+  ],
+  [
+   "Auto",
+   "int"
+  ],
+  [
+   "AutoIdioma",
+   "int"
+  ],
+  [
+   "AutoMano",
+   "int"
+  ]
+ ],
+ "objs": [
+  [
+   "AnimArmar",
+   "/Script/Engine.AnimSequence",
+   ""
+  ],
+  [
+   "AnimDesarmar",
+   "/Script/Engine.AnimSequence",
+   ""
+  ],
+  [
+   "Pieles",
+   "/Script/Engine.MaterialInterface",
+   "Array"
+  ],
+  [
+   "Flow",
+   "/Game/Zemdaris/Blueprints/BP_ZemFlow_SC.BP_ZemFlow_SC_C",
+   ""
+  ]
+ ],
+ "editables": [
+  "bUbicar",
+  "Dist",
+  "Alto",
+  "Auto",
+  "AutoIdioma",
+  "AutoMano"
+ ],
+ "evento": "Cerrado",
+ "cdo": [
+  {
+   "bUbicar": true
+  },
+  {
+   "Dist": 150.0
+  },
+  {
+   "Alto": -2.0
+  },
+  {
+   "Auto": -1
+  },
+  {
+   "AnimArmar": {
+    "refPath": "/Game/SoulCharger/ObraV7/Modelos/PanelInstr/A_PanelInstr_Armado_SC.A_PanelInstr_Armado_SC"
+   }
+  },
+  {
+   "AnimDesarmar": {
+    "refPath": "/Game/SoulCharger/ObraV7/Modelos/PanelInstr/A_PanelInstr_Desarmado_SC.A_PanelInstr_Desarmado_SC"
+   }
+  },
+  {
+   "Pieles": [
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_Fig_EN_SC.MI_ZemInstr_Fig_EN_SC"
+    },
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_Fig_ES_SC.MI_ZemInstr_Fig_ES_SC"
+    },
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawR_EN_SC.MI_ZemInstr_DrawR_EN_SC"
+    },
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawR_ES_SC.MI_ZemInstr_DrawR_ES_SC"
+    },
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawL_EN_SC.MI_ZemInstr_DrawL_EN_SC"
+    },
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_DrawL_ES_SC.MI_ZemInstr_DrawL_ES_SC"
+    }
+   ]
+  }
+ ],
+ "panel": [
+  {
+   "skinnedAsset": {
+    "refPath": "/Game/SoulCharger/ObraV7/Modelos/PanelInstr/SK_PanelInstr_SC.SK_PanelInstr_SC"
+   }
+  },
+  {
+   "overrideMaterials": [
+    {
+     "refPath": "/Game/SoulCharger/ObraV7/Materials/PanelInstr/M_PanelInstr_SC.M_PanelInstr_SC"
+    },
+    {
+     "refPath": "/Game/Zemdaris/Materials/MI_ZemInstr_Fig_EN_SC.MI_ZemInstr_Fig_EN_SC"
+    }
+   ]
+  },
+  {
+   "CastShadow": false
+  },
+  {
+   "CollisionProfileName": "NoCollision"
+  },
+  {
+   "BoundsScale": 1.5
+  },
+  {
+   "TranslucencySortPriority": 5
+  }
+ ]
+}
