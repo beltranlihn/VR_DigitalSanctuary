@@ -60,11 +60,10 @@ sl = max(sl, max(1.0 - Cal, R.sm((u - 0.5) / 0.25))); sl = 1.0 - (1.0 - sl) * (1
 float2 pT = p; float2 dxT = R.dx; float2 dyT = R.dy; float pxT = R.px;
 // ---- la calibracion
 p /= ESC; R.dx /= ESC; R.dy /= ESC; R.px /= ESC;   // las graficas caben dentro de la ventana
-if (Cal > 0.5 && T < tEN + 1.3 && d.x > 0.5 && abs(p.x) < 0.75 && abs(p.y) < 1.15) {
-  // el indice baja y se encoge hacia el HUD
-  float f = R.sm((T - tVI) / (tEN - tVI)); float es = lerp(1.0, 0.14 / ESC, f); float2 P = (p - float2(DestinoX / ESC * f, (DestinoY / ESC - 0.03 * es) * f)) / es;   // llega justo al numero del HUD
+if (Cal > 0.5 && T < tVI && d.x > 0.5 && abs(p.x) < 0.75 && abs(p.y) < 1.15) {
+  float f = 0.0; float es = 1.0; float2 P = p;   // en tVI el indice pasa al plano que viaja al numero del HUD (ZemVueloPS)
   float2 dx0 = R.dx; float2 dy0 = R.dy; float px0 = R.px; R.dx /= es; R.dy /= es; R.px /= es;
-  float sale = 1.0 - saturate((T - tEN - 0.8) / 0.45);
+  float sale = 1.0;
   // la linea: se dibuja, se ordena, y se curva hasta cerrar el arco (k = curvatura; s = largo recorrido sobre ella)
   float km = R.sm((T - tAN) / (tAF - tAN)); float k = lerp(0.02, 2.38095, km); float y0 = lerp(-0.20, -0.39, km);
   float dib = R.sm((T - 0.3) / 2.2); float s0 = lerp(-0.53, 0.0, km); float s1 = lerp(lerp(-0.53, 0.53, dib), Indice * 0.026389, km * km);

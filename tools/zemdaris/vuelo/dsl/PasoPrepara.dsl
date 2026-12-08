@@ -1,0 +1,8 @@
+(fn PasoPrepara (Dt)
+  (Variables|Default|SetPrep (- (Variables|Default|GetPrep) Dt))
+  (Transformation|SetActorLocation :NewLocation (+ (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (* (Math|Vector|GetForwardVector (Camera|GetCameraRotation (Game|GetPlayerCameraManager 0))) 100.0)) :bSweep false :bTeleport true)
+  (if (<= (Variables|Default|GetPrep) 0.0)
+    (Rendering|SetActorHiddenInGame :bNewHidden true)
+    (Transformation|SetActorScale3D :NewScale3D (Math|Vector|MakeVector 1.0 1.0 1.0))
+    (Rendering|SetVisibility (Variables|Default|GetVuelo) false false)
+    (Development|PrintString "ZEMPASO: preparado" :bPrintToScreen false)))

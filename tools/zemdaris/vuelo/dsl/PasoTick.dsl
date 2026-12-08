@@ -1,0 +1,10 @@
+(fn PasoTick (Dt)
+  (Variables|Default|SetT (+ (Variables|Default|GetT) Dt))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetEsfera) "T" (Variables|Default|GetT))
+  (CallFunction|PasoCabeza)
+  (if (< (Variables|Default|GetN) 7)
+    (CallFunction|PasoCal)
+    (else
+      (CallFunction|PasoVolumen)
+      (CallFunction|PasoPortal)
+      (CallFunction|VueloTick))))

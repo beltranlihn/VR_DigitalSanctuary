@@ -1,0 +1,5 @@
+(fn VueloLlega ()
+  (Variables|Default|SetLlego true)
+  (CallFunction|VueloMide)
+  (Rendering|SetVisibility (Class|BPZemHud3SC|GetCunaD (Variables|Default|GetHud)) true false)
+  (Rendering|SetVisibility (Variables|Default|GetVuelo) false false))

@@ -1,0 +1,7 @@
+(fn VueloEmpieza ()
+  (Variables|Default|SetPegado false)
+  (Variables|Default|SetLlego false)
+  (Variables|Default|SetFl 0.0)
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetVuelo) "Idioma" (select (Variables|Default|GetEnEsp) 1.0 0.0))
+  (Rendering|Material|SetScalarParameterValueonMaterials (Variables|Default|GetVuelo) "Indice" (select (== (Variables|Default|GetE) 1) 60.0 61.0))
+  (Rendering|SetVisibility (Variables|Default|GetVuelo) true false))
