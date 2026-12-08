@@ -35,7 +35,7 @@ float2 p = 1.5 * float2(d.y, -d.z) / max(d.x, 0.05);
 R.at = ATS; R.dx = ddx(p); R.dy = ddy(p); R.px = max(max(length(R.dx), length(R.dy)), 0.00005);
 float3 INK = float3(0.069, 0.063, 0.058); float3 AMB = float3(0.539, 0.168, 0.003); float3 HUE = float3(0.86, 0.84, 0.79);
 // ---- la luz
-float u = (T - tPO) / 5.0; float ESC = lerp(0.76, 0.96, R.sm((T - 2.0) / 7.0));
+float u = (T - tPO) / 5.0; float ESC = clamp((168.75 / max(Cen.x, 1.0) - 0.045) / 0.60, 0.30, 0.96);   // las graficas crecen con la ventana: su radio (0,60) entra en el disco visto a 1,5 m, con 4,5 cm de margen para el ojo y la cabeza
 // UNA sola ventana: la mascara es el disco de luz REAL del muro (Cen = su centro, cm desde el centro de la esfera) visto desde cada ojo; al cruzarlo, todo lo de adelante ya es luz
 float3 e = LP * 3.0 - Vw; float3 D = normalize(Vw); float h0 = Cen.x - e.x; float tr = h0 / (abs(D.x) < 0.0001 ? 0.0001 : D.x);
 float2 z0 = (e.yz + D.yz * tr - Cen.yz) * 0.01; float r0 = length(z0); float fw = max(fwidth(r0), 0.0005);
@@ -60,7 +60,7 @@ if (Cal > 0.5 && T < tEN + 1.3 && d.x > 0.5 && abs(p.x) < 0.75 && abs(p.y) < 1.1
   float sale = 1.0 - saturate((T - tEN - 0.8) / 0.45);
   // la linea: se dibuja, se ordena, y se curva hasta cerrar el arco (k = curvatura; s = largo recorrido sobre ella)
   float km = R.sm((T - tAN) / (tAF - tAN)); float k = lerp(0.02, 2.38095, km); float y0 = lerp(-0.20, -0.39, km);
-  float dib = R.sm((T - 0.3) / 2.2); float s0 = lerp(-0.64, 0.0, km); float s1 = lerp(lerp(-0.64, 0.64, dib), Indice * 0.026389, km);
+  float dib = R.sm((T - 0.3) / 2.2); float s0 = lerp(-0.53, 0.0, km); float s1 = lerp(lerp(-0.53, 0.53, dib), Indice * 0.026389, km * km);
   float am = 0.092 * (1.0 - R.sm(km * 1.5)); float o = R.sm((T - tL1) / (tZ04 - tL1));
   float2 v = P - float2(0.0, y0 + 1.0 / k); float ang = atan2(v.x, -v.y); float mid = 0.5 * (s0 + s1);
   float re = ang - mid * k; re -= 6.28319 * floor(re / 6.28319 + 0.5); float s = mid + re / k; float ra = length(v) - 1.0 / k;
@@ -81,26 +81,27 @@ if (Cal > 0.5 && T < tEN + 1.3 && d.x > 0.5 && abs(p.x) < 0.75 && abs(p.y) < 1.1
     c = lerp(c, INK, saturate((T - tNO) / 0.4) * (1.0 - f) * R.tt(Atlas, AtlasSampler, P, 0.0, -0.105, 0.044, rh, 0.5));
   }
   float4 rd = Idioma > 0.5 ? R_DEM1 : R_DEM0;   // el rotulo viaja con el indice: nunca hay un dato sin el. Va arriba del anillo: abajo estan los subtitulos
-  c = lerp(c, INK, R.tt(Atlas, AtlasSampler, P, 0.0, -0.455, 0.044, rd, 0.5) * saturate((T - tZ04 - 0.5) / 0.5) * sale);
+  c = lerp(c, INK, R.tt(Atlas, AtlasSampler, P, 0.0, -0.455, 0.044, rd, 0.5) * saturate((T - tUN - 0.5) / 0.5) * sale);
   R.dx = dx0; R.dy = dy0; R.px = px0;
-  // las cuatro lecturas: aparecen al nombrarlas y despues van al centro
-  float un = R.sm((T - tZ04) / 1.1);
+  // las cuatro lecturas: entran juntas y suaves, cada una toma su color y su tinta al nombrarla, y despues van al centro
+  float un = R.sm((T - tUN) / 1.1);
   if (un < 1.0 && p.y > -0.11 && p.y < 0.24) {
     for (int j = 0; j < 4; j++) {
-      float fj = float(j); float tj = fj < 0.5 ? tL1 : (fj < 1.5 ? tL2 : (fj < 2.5 ? tL3 : tL4)); float ap = R.eo((T - tj) / 0.5);
-      float2 g = p - float2(lerp(-0.64 + 0.325 * fj + (Idioma > 0.5 && fj > 1.5 ? 0.05 : 0.0), -0.08, un), 0.012 * (1.0 - ap) - 0.04 * un); float al = ap * (1.0 - un);
+      float fj = float(j); float tj = fj < 0.5 ? tL1 : (fj < 1.5 ? tL2 : (fj < 2.5 ? tL3 : tL4)); float ap = R.eo((T - tL1 + 0.5 - 0.15 * fj) / 0.6); float no = R.sm((T - tj) / 0.4);
+      float xj = Idioma > 0.5 ? (fj < 0.5 ? -0.525 : (fj < 1.5 ? -0.236 : (fj < 2.5 ? 0.127 : 0.362))) : -0.546 + 0.262 * fj;
+      float2 g = p - float2(lerp(xj, -0.08, un), 0.012 * (1.0 - ap) - 0.04 * un); float al = ap * R.sm(1.0 - un * 3.4);
       if (al > 0.0 && g.x > -0.01 && g.x < 0.32) {
         float3 cf = fj < 0.5 ? float3(0.091, 0.037, 0.539) : (fj < 1.5 ? float3(0.014, 0.195, 0.107) : (fj < 2.5 ? float3(0.050, 0.044, 0.392) : float3(0.539, 0.028, 0.091)));
-        c = lerp(c, cf, al * saturate(0.5 - (abs(g.x - 0.025) - 0.025) / R.px) * saturate(0.5 - (abs(g.y + 0.045) - 0.0030) / R.px));
+        c = lerp(c, cf, al * no * saturate(0.5 - (abs(g.x - 0.025 * no) - 0.025 * no) / R.px) * saturate(0.5 - (abs(g.y + 0.045) - 0.0030) / R.px));
         float4 r0 = fj < 0.5 ? R_FOC0 : (fj < 1.5 ? R_REL0 : (fj < 2.5 ? R_CAL0 : R_PUL0)); float4 r1 = fj < 0.5 ? R_FOC1 : (fj < 1.5 ? R_REL1 : (fj < 2.5 ? R_CAL1 : R_PUL1));
         float4 rr = Idioma > 0.5 ? r1 : r0;
-        float vj = fj < 0.5 ? 47.0 : (fj < 1.5 ? 48.0 : (fj < 2.5 ? 88.0 : 68.0)); vj = floor(vj - 16.0 * (1.0 - R.eo((T - tj) / 1.3)) + 1.1 * sin(T * 0.9 + fj * 2.0) + 0.5);
-        c = lerp(c, INK, al * max(R.tt(Atlas, AtlasSampler, g, 0.0, 0.012, 0.044, rr, 0.0), R.nn(Atlas, AtlasSampler, g, -0.006, 0.150, 0.134, R_D, CW, vj, 0.0)));
+        float vj = fj < 0.5 ? 47.0 : (fj < 1.5 ? 48.0 : (fj < 2.5 ? 88.0 : 68.0)); vj = floor(vj - 16.0 * (1.0 - R.eo((T - tL1 + 0.5 - 0.15 * fj) / 1.6)) + 1.1 * sin(T * 0.9 + fj * 2.0) + 0.5);
+        c = lerp(c, INK, al * lerp(0.62, 1.0, no) * max(R.tt(Atlas, AtlasSampler, g, 0.0, 0.012, 0.044, rr, 0.0), R.nn(Atlas, AtlasSampler, g, -0.006, 0.150, 0.134, R_D, CW, vj, 0.0)));
       }
     }
   }
   // datos de demostracion: siempre que haya un dato a la vista
-  float de = R.tt(Atlas, AtlasSampler, p, -0.64, 0.265, 0.044, rd, 0.0) * saturate((T - 0.6) / 0.5) * (1.0 - un);
+  float de = R.tt(Atlas, AtlasSampler, p, 0.0, 0.265, 0.044, rd, 0.5) * saturate((T - 0.6) / 0.5) * (1.0 - un);
   c = lerp(c, INK, de);
 }
 // ---- el titulo, en tinta sobre el blanco

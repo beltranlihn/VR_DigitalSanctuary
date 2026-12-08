@@ -14,3 +14,10 @@
 - Perillas en `BP_ZemPaso_SC`: `DestinoX` y `DestinoY` = dónde aterriza el índice (m, sobre un plano a 1,5 m); `ConCalibracion`, `ConTitulo`.
 - `BP_ZemFlow_SC` de los tres niveles: velo color hueso, sin título propio, abre a los 0,5 s (Draw 1,2). Valores de antes en `tools/zemdaris/paso/ue_titulo.py`.
 - Volver: borrar `Zem_Paso` y `Zem_HUD3` de `L_Zem_Menu` y reponer los tres niveles, `BP_ZemMenuArte_SC` y `M_ZemVentana_SC` del commit f4dfcde.
+
+## Calibración: las gráficas crecen con la ventana (2026-12-08, 13:20)
+- `ZemPasoPS_body.hlsl`, `ESC`: el tamaño de las gráficas sale de la distancia real a la ventana (`Cen.x`), con 4,5 cm de margen. Nunca las corta el borde.
+- Las cuatro lecturas entran juntas 0,5 s antes de nombrar la primera, a media tinta; cada una toma su tinta y su color al nombrarla. Se van en `UN` (`tiempos.py`), ya empezada la frase Z04. Los tiempos de las voces no cambian.
+- `ZArtRitmo` (`ritmo.dsl`), llamada al final de `ZArtDeFrente`: en inglés la bienvenida avanza 1,28 veces más rápido, porque dura menos. En la instancia de `L_Zem_Menu`: `AvObj` 25, `AvLejos` 390.
+- `ZArtApaga` (`apaga.dsl`), última del Tick: el haz y la mancha del piso se apagan juntos entre 0,3 y 2,1 s de la calibración. El haz parte de 0,36, el valor del material: antes saltaba a 0,6 al empezar.
+- Volver: `M_ZemPaso` y `BP_ZemMenuArte_SC` del commit 1472a6a.
