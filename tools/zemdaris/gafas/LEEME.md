@@ -10,3 +10,7 @@ El relevo lleva los mensajes del piloto por el cable. Se compila una vez y se co
 `aarch64-linux-android29-clang -O2 -static relevo.c -o relevo` (NDK), `adb push relevo /data/local/tmp/` y `adb shell chmod 755 /data/local/tmp/relevo`.
 
 Las medidas limpias se hacen sin fotos y dos veces por versión.
+
+**Volumen:** si las gafas están conectadas a un audífono o parlante Bluetooth, el sonido sale por ahí y `restaurar.sh` no puede subir ese volumen (solo el de los parlantes propios). Subirlo con el botón de las gafas. Se ve con `adb shell dumpsys audio`, en `STREAM_MUSIC`, línea `Devices`.
+
+**Tirones de la primera vez:** ENTERING tiene dos de unos 100 ms (al asentarse el sensor y a los 30 s de respirar) solo la primera vez después de abrir la app. En una feria: abrir la app y hacer una pasada completa de ENTERING antes del público. Cada cambio de nivel congela cerca de 1 s, tapado por el velo.
