@@ -210,6 +210,17 @@ def menu(p, L, exp, idi, mano, var):
             return False
         if intento:
             falla("menu: %s necesito %d intentos" % (que, intento + 1))
+    # el viaje (TravelStep del menu): desde la fase 7 el pawn avanza 1400 cm a 50 cm/s, con 4 s de arranque. La persona va con el.
+    def viaje():
+        if not L.hasta(lambda: vio(7), 10):
+            return
+        t7, o = time.time(), OJOS["L_Zem_Menu"]
+        def fn(_):
+            if L.nivel == "L_Zem_Menu":
+                t = time.time() - t7
+                p.ojo = (o[0] + (6.25 * t * t if t < 4 else 100 + 50 * (t - 4)), o[1], o[2])
+        p.fn = fn
+    viaje()
     for f in (7, 8, 10):
         c = (lambda: (p.gatillo("r"), time.sleep(0.7))) if "gatillazo" in var else None
         if not L.hasta(lambda: vio(f) or L.nivel == NIVEL[exp], 60, c):
@@ -367,7 +378,7 @@ def experiencia(p, L, exp, mano, var):
     x, y, z = p.ojo
     for intento in range(4):
         d1 = len(L.lineas)
-        p.apuntar(mano, (x + 150, y, z - 42 + 3 * intento))
+        p.apuntar(mano, (x + 150, y, z - (63, 66, 60, 69)[intento]))     # medido en la foto del robot: el boton esta a tan 0,42 bajo los ojos
         time.sleep(0.7)
         p.gatillo(mano)
         if L.hasta(lambda: L.fase is not None and L.fase >= 18 or L.nivel == "L_Zem_Menu", 3):
