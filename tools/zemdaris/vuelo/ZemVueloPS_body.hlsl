@@ -35,7 +35,7 @@ PON(AMB, R.aro(p, 2.07, lerp(0.0916, 0.135, w)) * saturate((f - an) * 2.07 / R.p
 PON(float3(0.92, 0.55, 0.20), R.disco(p - 2.07 * float2(sin(f), -cos(f)), 0.25 * g) * g)
 // la cifra: cambia de tamano, de separacion y de peso (600 -> 400: un fundido entre los dos atlas)
 float v = clamp(floor(Indice + 0.5), 0.0, 99.0); float d1 = floor(v / 10.0 + 0.001); float d0 = fmod(v, 10.0);
-float em = lerp(1.6719, 2.1, w); float by = lerp(0.7165, 0.77, w); float xc = lerp(0.5597, 0.66, w); float z0 = 0.0; float z1 = 0.0;
+float em = lerp(1.6719, 2.1, w); float by = lerp(0.7962, 0.77, w); float xc = lerp(0.5597, 0.66, w); float z0 = 0.0; float z1 = 0.0;
 if (w < 1.0) z0 = max(R.gl(Atlas, AtlasSampler, p, -xc, by, em, R_D, CW, d1), R.gl(Atlas, AtlasSampler, p, xc, by, em, R_D, CW, d0));
 R.at = H_ATS;
 if (w > 0.0) z1 = max(R.gl(AtlasH, AtlasHSampler, p, -xc, by, em, H_R_D, H_CW, d1), R.gl(AtlasH, AtlasHSampler, p, xc, by, em, H_R_D, H_CW, d0));
@@ -44,7 +44,7 @@ PON(INK, lerp(z0, z1, w))
 // los rotulos se quedan atras: HARMONY primero; DEMO DATA acompana al numero hasta que llega la piedra
 if (w < 0.6) {
   float4 rh = Idioma > 0.5 ? R_HAR1 : R_HAR0; float4 rd = Idioma > 0.5 ? R_DEM1 : R_DEM0;
-  PON(INK, R.tt(Atlas, AtlasSampler, p, -0.6369, 0.2946, rh) * (1.0 - R.sm(w * 4.0)))
+  PON(INK, R.tt(Atlas, AtlasSampler, p, -0.7563, 0.2946, rh) * (1.0 - R.sm(w * 4.0)))
   PON(INK, R.tt(Atlas, AtlasSampler, p, -2.3287, 0.1752, rd) * (1.0 - R.sm((w - 0.2) / 0.35)))
 }
 #undef PON

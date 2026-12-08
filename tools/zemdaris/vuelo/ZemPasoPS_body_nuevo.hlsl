@@ -84,9 +84,9 @@ if (Cal > 0.5 && T < tVI && d.x > 0.5 && abs(p.x) < 1.05 && abs(p.y) < 1.15) {
   float q1 = saturate((T - tCU) / 0.4) * sale;
   if (q1 > 0.0) {
     float n = clamp(floor(Indice * R.eo((T - tCU) / (tCF - tCU)) + 0.5), 0.0, 99.0);
-    TINTA(INK, CLA, q1 * R.nn(Atlas, AtlasSampler, P, 0.0, 0.070, 0.420, R_D, CW, n, 0.5))
+    TINTA(INK, CLA, q1 * R.nn(Atlas, AtlasSampler, P, 0.0, 0.090, 0.420, R_D, CW, n, 0.5))
     float4 rh = Idioma > 0.5 ? R_HAR1 : R_HAR0;
-    TINTA(INK, CLA, saturate((T - tNO) / 0.4) * (1.0 - f) * R.tt(Atlas, AtlasSampler, P, 0.0, -0.270, 0.074, rh, 0.5))
+    TINTA(INK, CLA, saturate((T - tNO) / 0.4) * (1.0 - f) * R.tt(Atlas, AtlasSampler, P, 0.0, -0.300, 0.074, rh, 0.5))
   }
   float4 rd = Idioma > 0.5 ? R_DEM1 : R_DEM0;   // el rotulo viaja con el indice: nunca hay un dato sin el. Va arriba del anillo: abajo estan los subtitulos
   TINTA(INK, CLA, R.tt(Atlas, AtlasSampler, P, 0.0, -0.695, 0.044, rd, 0.5) * saturate((T - tUN - 0.5) / 0.5) * sale)
