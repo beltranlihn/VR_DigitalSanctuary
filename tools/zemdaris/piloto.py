@@ -16,6 +16,7 @@ Variantes:
   bajo         el menu se abre con la cabeza 45 cm mas abajo (gafas en la mesa) y la persona sube: el menu tiene que acomodarse
   inclina      con el menu abierto baja la cabeza 30 cm un momento y vuelve: el menu NO se tiene que mover
   sentado      todo el menu con la cabeza 45 cm mas abajo: el laser tiene que dar donde se ven los botones
+  chico        en la experiencia la cabeza esta 35 cm mas abajo (persona baja, o silla baja): nada se tiene que cortar con el suelo o el mar
   dosfig       las dos manos apuntan a figuras distintas antes de elegir
   nadie        en la experiencia no hace nada
   sintrazo     (draw) no dibuja; trazos@N dibuja N trazos (por defecto 3); paleta: toca todas las teclas (solo derecha); borrador: con paleta, borra
@@ -393,6 +394,8 @@ def dibujar_paleta(p, L, mano, var):
 def experiencia(p, L, exp, mano, var):
     p.fn = None
     p.ojo, p.mira = OJOS[NIVEL[exp]], (0.0, 0.0)
+    if "chico" in var:
+        p.ojo = (p.ojo[0], p.ojo[1], p.ojo[2] - 35.0)
     p.manos = {"l": None, "r": None}
     p.rot = {"l": (0.0, 0.0, 0.0), "r": (0.0, 0.0, 0.0)}
     d0, n0 = len(L.lineas), len(L.hist)

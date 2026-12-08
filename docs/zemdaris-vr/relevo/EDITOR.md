@@ -91,3 +91,4 @@
   - SURROUNDING: se dibuja desde que aparece el panel. Antes, los trazos hechos durante las instrucciones se perdían.
   - Los resultados de SURROUNDING muestran la cantidad real de trazos, pero su forma y sus colores son fijos (`ZemResultadosPS_body.hlsl`). Queda para la versión siguiente.
   - Despedida (`BP_ZemFlow_SC`, fase 18): el velo cierra de 3,5 a 6,0 s (antes 0 a 2,5) y el menú se abre a los 7,5 s, para que "Thank you for being here." quede unos 2 s legible. `GraciasS` de `BP_ZemPanelRes_SC` pasa a 7. SURROUNDING: el HUD se va cuando empieza la presentación del dibujo, no junto con los resultados.
+  - RECOGNIZING (pedido de Beltrán): el mar y el polvo bajan de z -20 a -60 en `L_Zem_Heart`. Los paneles siguen la altura de la cabeza y el mar está fijo, así que una persona baja los veía cerca del agua.
