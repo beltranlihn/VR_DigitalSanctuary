@@ -1,0 +1,44 @@
+- 02:52 Breath toma el editor (B2). Respaldo previo: Zemdaris/respaldo/0252.
+- 03:03 Breath suelta el editor (B2). Nivel abierto: Test_QuestCtrl. PIE detenido.
+  - `BP_ZemFlow_SC`: variables `bEval`, `bNudged`, `NudgeT`; funciones `NudgeStep`, `HidePanel` (nuevas), `GrabStep`, `ShowPanel`, `BreathTick`. Todo con `BPDemoVoiceSC`. Hasta que Heart y Draw escriban su Tick, sus niveles muestran el panel en la fase 0 y dicen la frase dos veces.
+  - `L_Zem_Breath`: `Entering_Elegante` (0, 0, -5); `Entering_Valle` y `Entering_Vida` ocultos; `Entering_Blob.bMeshMode` true; `Entering_UserTool` = `BP_UserToolV7_SC`; `PageVo[1]` = `VO_ZB1`.
+  - PIE sin visor: hay que poner `MirrorRole` = -1 en `BP_MirrorLink_SC` del nivel (si no, entra como receptor y el reloj del director no avanza) y devolverlo a 0. Para ver el juego, `CaptureEditorImage` (`CaptureViewport` muestra el mundo del editor).
+  - Entorno elegante: `ColFar` y `SkyHorizon` se escriben DESPUES de `bCustomColors` true; en la misma llamada los pisa el Construction Script.
+  - Respaldo anterior: `VR_Test/Saved/ClaudeScripts/Zemdaris/respaldo/0252/`.
+- 03:03 Voces toma el editor. Respaldo previo de los 4 mapas: `VR_Test/Saved/ClaudeScripts/Zemdaris/respaldo/0306/`.
+- 03:09 Voces suelta el editor. Nivel abierto: Test_QuestCtrl. PIE detenido. Nada sin guardar en Zemdaris.
+  - Nuevos: `BP_ZemVoz_SC` (hija de `BP_DemoVoice_SC`, 108 subtítulos y 50 pares EN/ES), `BP_ZemMezcla_SC` (limitador), `BP_ZemGrabar_SC`. En los 4 `L_Zem_*`: uno de cada uno; la voz conserva la etiqueta `DemoVoice`. `BP_ZemVoice_SC` no se usa.
+  - Volumen de `DemoMusic`: Menú 0,85 · Breath 0,62 · Heart 0,38 · Draw 1,6. `SfxVolume` del pacer de Breath: 0,62.
+  - Para probar español en PIE: `LangInit` y `LangES` = true en el CDO de `BP_ZemVoz_SC` (en la instancia no se dejan escribir) y devolverlos a false.
+  - `execute_tool_script`: un error de lectura o escritura de propiedad, aunque el script lo atrape, reemplaza la respuesta; el script igual termina.
+- 03:09 Heart toma el editor (B3). Respaldo previo: Zemdaris/respaldo/0309.
+- 03:20 Heart deja el editor libre, en `Test_QuestCtrl`, sin PIE y guardado.
+  - `BP_ZemFlow_SC`: `HeartTick`, fases 0 a 3 (de la 4 a la 7, iguales). `L_Zem_Heart`: `Heart_UserTool` = `BP_UserToolV7_SC` (32 actores antes y despues) y `PageVo[1]` = `VO_ZH1`.
+  - Mano simulada: `set_parent_component` conserva la posicion en el mundo. Colgar primero la mano y mover despues; al reves la geometria da 0.
+  - En PIE los ojos estan a z 0 y los paneles bajan 120 cm (el mar los corta). Para fotos, subir `BP_VRPawn` a z 120 antes de `PanelAt`.
+- 03:20 Integrador toma el editor (B1). Respaldo previo: `VR_Test/Saved/ClaudeScripts/Zemdaris/respaldo/0318/`. Fuentes: `VR_Test/Saved/ClaudeScripts/Zemdaris/b1/` (`generar_b1.py` escribe los planes; `aplicar_b1.py` y `cirugia_b1.py` son la referencia de lo que se mandó en línea).
+  - Gancho único: `RenderPctStep` (ya corría en cada cuadro) llama a `ZemStep`, en `BP_ZemFlow_SC` y en `BP_ZemMenu_SC`. No se tocó `MenuTick` ni los Tick de las experiencias (solo la conexión de `Options` del OpenLevel de la experiencia, que ahora sale de `ZOpts`).
+  - `-ZemAuto` (línea de comandos) o `bZemAuto` (instancia): el menú elige solo y cada experiencia da por hecha la acción (`AutoHand`, `AutoGo` 4 s, `bTestSynth`, puestos en el juego, no en el nivel). Vuelta `n` por `?ZLap=n`: experiencia = n mod 3 (Breath, Heart, Draw), mano izquierda en las impares, español en las vueltas 3 a 5. En resultados (fase 17) nadie aprieta FINISH: a los 30 s vuelve al menú.
+  - Log en cada cambio de fase: `ZEM nivel=<nivel> fase=<n> t=<s>`. `DisableAllScreenMessages` al primer cuadro.
+  - Puntero: `ZemAim` agranda el `Hit` de todos los `BP_ShareButton_SC` una vez (x3 fondo, x1,12 ancho, x1,6 alto); `ZemAimFin` el de FINISH cuando nace (x1,5 ancho, x2 alto).
+  - Espejo: `BP_ZemMirrorLink_SC`, hija de `BP_MirrorLink_SC`, en los 4 niveles. LEE al menú y al director (`ZStMenu`, `ZStFlow`, `ZUiFlow`, `ZLevelStep` = overrides de `StMenu`, `StFlow`, `UiFlow`, `LevelStep`). Casilla 6 del estado = idioma y mano (1 español, +2 izquierda): el robot abre el nivel con `?Lang=..?Hand=..`. El menú del robot sigue al de las gafas con `ZFollow` (en `BP_ZemMenu_SC`).
+  - Mano: fases `-2` (relevo, 1 s) y `-1` (elige) del menú; en el cable del espejo viajan como 12 y 13. `BtnHandL` / `BtnHandR` en `L_Zem_Menu` (tags `demo_hand_l` / `demo_hand_r`, copias de los de idioma, con su placa de idioma hasta que el arte de Paneles ponga la suya). La mano elegida queda en `bZLeft` y como tag de actor `zem_left` en el menú.
+  - Paso: `ZemPaso` en el menú, por tags (`zem_paso`, `zem_paso_fin`), inerte sin el actor.
+  - Reinicio: `BP_ZemExit_SC`, eventos `IA_Hand_Grasp_Left/Right` (valor >= 0,7 en los dos durante `ZGripHold` = 2 s) -> `OpenLevel(MenuLevel)`. Sin velo. No probado en gafas.
+  - 🔴 Un Blueprint NO ve las variables ni funciones agregadas en esta sesión a OTRA clase (`find_node_types` da lista vacía): leer solo variables que la clase ya tenía, o comunicarse por tags de actor.
+  - 🔴 Una instancia `-game` (UnrealEditor.exe ... -game) bloquea los .umap y .uasset que tiene cargados: `save_assets` devuelve False sin error. No dejar ninguna abierta mientras otro agente guarda.
+  - `execute_tool_script` no tiene `exec`, y los diccionarios que devuelve no aceptan `.get(clave, defecto)`.
+- 03:38 · **Draw toma el editor** (hasta 03:55). Toca: `DrawTick` de `BP_ZemFlow_SC`, `BP_ZemDibujo` (nuevo), `L_Zem_Draw`. Respaldo: `respaldo/0338_draw/`.
+- 07:05 Paneles toma el editor (menú ZEMDARIS). Respaldo previo: Zemdaris/respaldo/0708_menu.
+- 07:06 **Draw, cierre del turno de las 03:38** (la conexión se cayó a las 03:54; el coordinador detuvo el PIE). Guardado: `BP_ZemFlow_SC` (`DrawTick`), `BP_ZemDibujo` (nuevo), `MI_ZemPaleta`, `T_ZemPaleta_BC`, `L_Zem_Draw` (37 actores + `Draw_Dibujo`; `PageVo` ZD1 a ZD3; `ShiftCm` 430). Respaldo: `respaldo/0338_draw/`.
+  - Sin probar: tocar las teclas de la paleta nueva con la punta, trazo con gatillo, mano izquierda, gafas. `Terrazas` = false no está probado: no usarlo. Para volver a la paleta de hoy, quitar `BP_ZemDibujo` del nivel y ZD3 de `PageVo`.
+  - `set_properties` sobre un componente del pawn en PIE recrea sus componentes: `BP_SeqRig_SC` queda con `AimR` inválido y llena el log. No mover los mandos así.
+  - `set_properties` de un arreglo no acepta cambiar elementos y tamaño a la vez: primero agregar, después cambiar.
+- 07:22 Paneles suelta el editor. Nivel abierto: Test_QuestCtrl, sin PIE. Guardados: `BP_ZemMenuArte_SC` (nuevo), `L_Zem_Menu` (actor `Menu_Arte`), 8 M_Zem* y 3 MI_ZemPiedra*, 6 SM_Zem*, 8 T_ZemMenu*. `BP_ZemDibujo` ya estaba sin guardar en memoria antes de este turno: no se toco.
+  - Para volver al menu anterior: quitar `Menu_Arte` de `L_Zem_Menu`. Perillas en la instancia: `Ahorro` 1 (haz mas barato), `bLugar` false (sin ventana, suelo ni haz).
+  - Con Unreal minimizado el PIE no avanza y CaptureEditorImage falla: restaurar la ventana antes.
+- 07:23 **Draw toma el editor** (hasta 07:31). Solo prueba en `L_Zem_Draw` (`draw/turno2`); no se guarda nada salvo la vuelta atrás.
+- 07:26 **Draw suelta el editor: EDITOR LIBRE**, en `Test_QuestCtrl`, sin PIE. No se guardó nada (lo del disco sigue igual).
+  - Prueba `draw/turno2`: color, pincel, tamaño, borrador y salir del borrador responden; fases 0 1 2 3 5 6 17 y 0 errores de Blueprint. Detalle: `draw/out/teclas.json`.
+  - `BP_ZemDibujo` aparece con cambios sin guardar, pero sus funciones son iguales a las guardadas a las 03:46: al cerrar Unreal, no hace falta guardarlo.
+  - Dentro de un `execute_tool_script` el juego SÍ avanza mientras se llaman herramientas (con `time.sleep` no). `set_actor_transform` sobre la paleta en PIE no recrea componentes.
