@@ -83,3 +83,10 @@
   - La "H" negra: es `Body` de `BP_UserToolV7_SC` (el cuerpo del sensor) visto por dentro. Sin visor la mano queda a 4 cm de los ojos. Comprobado ocultándolo y volviéndolo a mostrar en PIE. No se cambia nada.
   - Blanco gris al abrir el nivel: solo pasa dentro del editor, cuando el menú abre la experiencia en PIE. En el Windows empaquetado (P10, ENTERING) el hueso mide (239, 236, 229) antes y después del cambio de nivel, y queda vacío unos 1,8 s.
   - Para juzgar color entre niveles, usar el empaquetado: `-MirrorRole=1 -ZemAuto -nohmd -nosound`. Recorre solo, también fuera del editor.
+- 2026-12-08 12:00 **PC de la casa, persona simulada en el Windows empaquetado y los arreglos que salieron de ahí.** Nada de esto se vio en las gafas.
+  - `tools/zemdaris/piloto.py`: lanza cabeza, manos, láser, gatillos y agarres contra la app abierta con `-MirrorRole=2 -ZemPiloto`. Las variantes están en la cabecera del archivo. Apunta a puntos fijos: si el menú quedó a otra altura, falla el piloto y no la app.
+  - Menú (`BP_ZemMenuArte_SC`): `ZArtAltura` y `ZArtAltPaso` lo acomodan a la altura de la cabeza en las fases 1 y 2 (más de 20 cm, estable 1 s, fundido de 1 s). El dibujo y las zonas del láser se colocan juntos en `ZArtColoca`. `ZArtFoco`: con dos láseres sobre figuras distintas se resalta una, la última a la que entró un láser.
+  - `BP_ZemHud3_SC`: `HudResto*` calcula lo que falta de verdad en RECOGNIZING (`DurVuelta` 90 s más los latidos hasta la vuelta). Si cambia `OrbitTime` del mar, hay que cambiar `DurVuelta`; si cambia la duración de ENTERING, `DurBreath` (149,5).
+  - `VeloParejo` (`BP_ZemFlow_SC` y `BP_ZemMenu_SC`): `Variant` 3 del velo; el 0 oscurece según la dirección y al final se veían pedazos grises.
+  - SURROUNDING: se dibuja desde que aparece el panel. Antes, los trazos hechos durante las instrucciones se perdían.
+  - Los resultados de SURROUNDING muestran la cantidad real de trazos, pero su forma y sus colores son fijos (`ZemResultadosPS_body.hlsl`). Queda para la versión siguiente.
