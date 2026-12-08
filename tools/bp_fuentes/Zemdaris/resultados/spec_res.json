@@ -1,0 +1,196 @@
+{
+ "bps": [
+  {
+   "path": "/Game/Zemdaris/Blueprints/BP_ZemPanelRes_SC",
+   "vars": [
+    [
+     "T",
+     "float",
+     0
+    ],
+    [
+     "Et",
+     "float",
+     0
+    ],
+    [
+     "Prep",
+     "float",
+     0
+    ],
+    [
+     "Flow",
+     "obj:/Game/Zemdaris/Blueprints/BP_ZemFlow_SC.BP_ZemFlow_SC_C",
+     0
+    ],
+    [
+     "Estado",
+     "int",
+     0
+    ],
+    [
+     "Terminado",
+     "bool",
+     0
+    ],
+    [
+     "Visto",
+     "bool",
+     0
+    ],
+    [
+     "Res",
+     "obj:/Game/SoulCharger/Demo/Blueprints/BP_DemoResults_SC.BP_DemoResults_SC_C",
+     0
+    ],
+    [
+     "Nuevo",
+     "bool",
+     1
+    ],
+    [
+     "Idioma",
+     "int",
+     1
+    ],
+    [
+     "Dist",
+     "float",
+     1
+    ],
+    [
+     "Baja",
+     "float",
+     1
+    ],
+    [
+     "ContenidoTras",
+     "float",
+     1
+    ],
+    [
+     "GraciasS",
+     "float",
+     1
+    ]
+   ],
+   "funcs": [
+    [
+     "PanInicio",
+     []
+    ],
+    [
+     "PanBoton",
+     []
+    ],
+    [
+     "PanBotonVe",
+     []
+    ],
+    [
+     "PanPrepara",
+     [
+      [
+       "Dt",
+       "float"
+      ]
+     ]
+    ],
+    [
+     "PanColoca",
+     []
+    ],
+    [
+     "Abrir",
+     [
+      [
+       "Exp",
+       "int"
+      ],
+      [
+       "Datos",
+       "LinearColor"
+      ]
+     ]
+    ],
+    [
+     "Cerrar",
+     []
+    ],
+    [
+     "PanBusca",
+     []
+    ],
+    [
+     "PanVigila",
+     []
+    ],
+    [
+     "PanSigue",
+     [
+      [
+       "Dt",
+       "float"
+      ]
+     ]
+    ],
+    [
+     "PanTick",
+     [
+      [
+       "Dt",
+       "float"
+      ]
+     ]
+    ]
+   ],
+   "comps": [
+    {
+     "name": "Panel",
+     "class": "/Script/Engine.SkeletalMeshComponent",
+     "props": {
+      "skeletalMeshAsset": {
+       "refPath": "/Game/SoulCharger/ObraV7/Modelos/PanelInstr/SK_PanelInstr_SC.SK_PanelInstr_SC"
+      },
+      "overrideMaterials": [
+       {
+        "refPath": "/Game/SoulCharger/ObraV7/Materials/PanelInstr/M_PanelInstr_SC.M_PanelInstr_SC"
+       },
+       {
+        "refPath": "/Game/Zemdaris/Materials/Resultados/M_ZemResultados.M_ZemResultados"
+       }
+      ],
+      "translucencySortPriority": 25
+     },
+     "xf": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1.2,
+       1.2,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "cdo": {
+    "Nuevo": true,
+    "Idioma": -1,
+    "Dist": 150.0,
+    "Baja": 5.0,
+    "ContenidoTras": 1.3,
+    "GraciasS": 3.2,
+    "T": -10.0,
+    "Prep": 0.45
+   }
+  }
+ ]
+}

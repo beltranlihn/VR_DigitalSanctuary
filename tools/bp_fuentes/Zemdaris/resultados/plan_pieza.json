@@ -1,0 +1,422 @@
+{
+ "materials": [
+  {
+   "material": "/Game/Zemdaris/Materials/HUD/M_ZemHud3",
+   "flags": {
+    "shadingModel": "MSM_Unlit",
+    "blendMode": "BLEND_Opaque",
+    "twoSided": true,
+    "floatPrecisionMode": "MFPM_Full_MaterialExpressionOnly",
+    "bUsedWithSkeletalMesh": true,
+    "bUsedWithMorphTargets": true
+   },
+   "params": [
+    {
+     "name": "Carga0",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Carga"
+    },
+    {
+     "name": "Carga1",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Carga"
+    },
+    {
+     "name": "Carga2",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Carga"
+    },
+    {
+     "name": "Carga3",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Carga"
+    },
+    {
+     "name": "Carga4",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Carga"
+    },
+    {
+     "name": "Mostrar",
+     "kind": "scalar",
+     "default": 1.0,
+     "group": "1 - Carga"
+    },
+    {
+     "name": "Curvar",
+     "kind": "scalar",
+     "default": 1.0,
+     "group": "6 - Curva"
+    },
+    {
+     "name": "NormY",
+     "kind": "scalar",
+     "default": 1.0,
+     "group": "7 - Ajuste"
+    },
+    {
+     "name": "PieceOffX",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "6 - Curva",
+     "props": {
+      "bUseCustomPrimitiveData": true,
+      "PrimitiveDataIndex": 0
+     }
+    },
+    {
+     "name": "CurveR",
+     "kind": "scalar",
+     "default": 56.0,
+     "group": "6 - Curva"
+    },
+    {
+     "name": "Tono",
+     "kind": "vector",
+     "default": [
+      0.3,
+      0.27,
+      0.75,
+      1.0
+     ],
+     "group": "1 - Carga"
+    }
+   ],
+   "textures": [],
+   "nodes": [
+    {
+     "desc": "UV1",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 1
+     }
+    },
+    {
+     "desc": "UV2",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 2
+     }
+    },
+    {
+     "desc": "UV3",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 3
+     }
+    },
+    {
+     "desc": "NWS",
+     "cls": "MaterialExpressionVertexNormalWS",
+     "props": {}
+    },
+    {
+     "desc": "NL",
+     "cls": "MaterialExpressionTransform",
+     "props": {
+      "TransformSourceType": "TRANSFORMSOURCE_World",
+      "TransformType": "TRANSFORM_Local"
+     }
+    },
+    {
+     "desc": "LP",
+     "cls": "MaterialExpressionLocalPosition",
+     "props": {}
+    },
+    {
+     "desc": "SGN",
+     "cls": "MaterialExpressionTwoSidedSign",
+     "props": {}
+    },
+    {
+     "desc": "WPO_W",
+     "cls": "MaterialExpressionTransform",
+     "props": {
+      "TransformSourceType": "TRANSFORMSOURCE_Local",
+      "TransformType": "TRANSFORM_World"
+     }
+    }
+   ],
+   "customs": [
+    {
+     "desc": "HUD3PS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [],
+     "code": "// HUD3PS - M_HUD3_SC (unlit, OPACO, DOS caras): el cuerpo del HUD v3 y del contenedor suelto (ParaImportar/HUD3/LEEME.md\n// \"Material del cuerpo\", aprobado en el HUD Lab el 23-11). SIN luz de escena: el volumen sale del color de cada pieza, las\n// juntas finas (fwidth) y el sombreado horneado en los UV (AO + normal en reposo) con una llave suave FIJA AL HUD.\n// Colores lineales del preset de Beltran (piezas.json \"preset\"); etapas: tabla pastel/luz del LEEME.\n// Entradas: U1 (jd cm, pieza), U2 (carga, cinta), U3 (.x = AO), NL (VertexNormalWS -> Transform World->Local), NormY (+-1),\n//   Sgn (TwoSidedSign), Carga0..4, Mostrar.\n// La normal en reposo del LEEME viene en (UV3.y, UV4.x, UV4.y), pero la GPU skin de Unreal admite como mucho 4 juegos de UV\n// (UV0..UV3: \"Too many texture coordinate sets defined on GPUSkin vertex input. Max: 4\") y el SK pierde el UV4. Por eso la\n// normal sale de la normal importada del vertice, llevada al espacio LOCAL (es la misma en reposo: las normales vienen\n// exactas, \"Import Normals and Tangents\"). NormY corrige el espejo de la Y de Unreal si hiciera falta (arriba = +Y local).\nfloat3 cCara = float3(0.8469, 0.8469, 0.8469);     // 0 #EDEDED\nfloat3 cMarco = float3(0.6724, 0.6724, 0.6724);    // 1 #D6D6D6\nfloat3 cCuna = float3(0.8070, 0.8388, 0.8963);     // 2 #E8ECF3\nfloat3 cCanto = float3(0.7682, 0.7379, 0.6939);    // 3 #E3DFD9\nfloat3 cEspalda = float3(0.4851, 0.5972, 0.7913);  // 4 #B9CBE6\nfloat3 cLamina = float3(0.9301, 0.9216, 0.8963);   // 5 #F7F6F3 (va en el slot 1; por si una pieza 5 cae aca)\nfloat3 cAro = float3(0.8796, 0.8714, 0.8469);      // 7 #F1F0ED\nfloat3 cSeg = float3(0.9216, 0.9047, 0.8714);      // 8 #F6F4F0\nfloat3 cPiso = float3(0.3564, 0.5089, 0.8070);     // 9 #A1BDE8\nfloat3 cJunta = float3(0.0685, 0.0630, 0.0578);    // #4A4744\nfloat3 tinte = float3(0.2542, 0.2789, 0.3916);     // #8A90A8\nfloat pz = round(U1.y);\nfloat3 base = cCara;\nbase = (abs(pz - 1.0) < 0.5) ? cMarco : base;\nbase = (abs(pz - 2.0) < 0.5) ? cCuna : base;\nbase = (abs(pz - 3.0) < 0.5) ? cCanto : base;\nbase = (abs(pz - 4.0) < 0.5) ? cEspalda : base;\nbase = (abs(pz - 5.0) < 0.5) ? cLamina : base;\nbase = (abs(pz - 7.0) < 0.5) ? cAro : base;\nbase = (abs(pz - 8.0) < 0.5) ? cSeg : base;\nbase = (abs(pz - 9.0) < 0.5) ? cPiso : base;\nfloat esSeg = (abs(pz - 8.0) < 0.5 && U2.x >= 0.0) ? 1.0 : 0.0;\nfloat kc = floor(max(U2.x, 0.0));\nfloat a = U2.x - kc;\nfloat ck = (kc < 0.5) ? Carga0 : ((kc < 1.5) ? Carga1 : ((kc < 2.5) ? Carga2 : ((kc < 3.5) ? Carga3 : Carga4)));\nfloat3 pas = (kc < 0.5) ? float3(0.716, 0.807, 0.939) : ((kc < 1.5) ? float3(0.905, 0.701, 0.701) : ((kc < 2.5) ? float3(0.761, 0.701, 0.905) :\n             ((kc < 3.5) ? float3(0.930, 0.791, 0.672) : float3(0.672, 0.880, 0.776))));\nfloat3 luz = (kc < 0.5) ? float3(0.078, 0.258, 1.0) : ((kc < 1.5) ? float3(1.0, 0.102, 0.102) : ((kc < 2.5) ? float3(0.287, 0.095, 1.0) :\n             ((kc < 3.5) ? float3(1.0, 0.323, 0.047) : float3(0.028, 0.693, 0.262))));\nfloat lit = esSeg * smoothstep(a - 0.012, a + 0.012, ck * Mostrar);\nfloat3 on = Tono;   // ZEMDARIS: el aro entero es el avance de UNA experiencia, en su color\nbase = lerp(base, on, lit);\nif (Sgn < 0.0) { return base * lerp(tinte, float3(1.0, 1.0, 1.0), 0.72); }   // el interior de las piezas mientras se arma\nfloat3 n = normalize(NL * float3(1.0, NormY, 1.0) + float3(0.0, 0.0, 1e-5));   // normal LOCAL del vertice (ver abajo)\nfloat o = lerp(1.0, pow(saturate(U3.x), 1.6), 0.9);\nfloat hemi = lerp(0.70, 1.0, 0.5 + 0.5 * n.y);\nfloat cara = lerp(0.70, 1.0, saturate(n.z));\nfloat llave = lerp(0.75, 1.0, saturate(0.5 + 0.5 * dot(n, normalize(float3(-0.45, 0.6, 0.65)))));\nfloat k = o * hemi * cara * llave;\nk = (abs(pz - 4.0) < 0.5) ? o * lerp(0.82, 1.0, 0.5 + 0.5 * n.y) : k;          // la espalda, mas calma\nfloat3 c = base * lerp(tinte, float3(1.0, 1.0, 1.0), k);\nfloat aa = max(fwidth(U1.x), 1e-5);\nfloat junta = 1.0 - smoothstep(0.016 - aa, 0.016 + aa, U1.x);\nc = lerp(c, cJunta, junta * 0.63);\nc = lerp(c, lerp(lerp(c, cJunta, 0.38), on, lit), esSeg * saturate(U2.y) * 0.6); // la cinta al pie de los segmentos\nreturn c;\n",
+     "inputs": [
+      {
+       "name": "U1",
+       "src": {
+        "kind": "node",
+        "desc": "UV1",
+        "pin": ""
+       }
+      },
+      {
+       "name": "U2",
+       "src": {
+        "kind": "node",
+        "desc": "UV2",
+        "pin": ""
+       }
+      },
+      {
+       "name": "U3",
+       "src": {
+        "kind": "node",
+        "desc": "UV3",
+        "pin": ""
+       }
+      },
+      {
+       "name": "NL",
+       "src": {
+        "kind": "node",
+        "desc": "NL",
+        "pin": ""
+       }
+      },
+      {
+       "name": "NormY",
+       "src": {
+        "kind": "param",
+        "param": "NormY",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Sgn",
+       "src": {
+        "kind": "node",
+        "desc": "SGN",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga0",
+       "src": {
+        "kind": "param",
+        "param": "Carga0",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga1",
+       "src": {
+        "kind": "param",
+        "param": "Carga1",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga2",
+       "src": {
+        "kind": "param",
+        "param": "Carga2",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga3",
+       "src": {
+        "kind": "param",
+        "param": "Carga3",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga4",
+       "src": {
+        "kind": "param",
+        "param": "Carga4",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Mostrar",
+       "src": {
+        "kind": "param",
+        "param": "Mostrar",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Tono",
+       "src": {
+        "kind": "param",
+        "param": "Tono",
+        "pin": "RGB"
+       }
+      }
+     ]
+    },
+    {
+     "desc": "HUDBendVS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [],
+     "code": "// HUDBendVS v3 - WPO de CURVATURA del HUD 3D (M_SCObjectTrans_SC y M_SCGlass_SC, solo HUD). Perilla: MPC_HUD_SC.CurveR\n// (cm LOCALES, con signo: |R| < 1 plano; R > 0 extremos hacia +Z; R < 0 hacia -Z). Doblez exacto alrededor del Y local:\n// th = x/R, x' = R*sin(th), z' = R*(1 - cos(th)).\n// v3 (bug de Beltran en el visor: \"al girar la cabeza se enrolla como un tubo y se separa del anillo\"): la v1-v2 armaba la\n// posicion con WorldPosition - ActorPositionWS; ActorPositionWS no tiene version del cuadro previo y puede llegar\n// desfasado respecto de la transformada del primitivo (hijo de un ChildActor pegado a la cabeza). Ahora NO depende del\n// actor: P = LocalPosition (sin offsets) y OffX = CustomPrimitiveData[0] = corrimiento X de la pieza respecto del centro de\n// la pildora, en cm locales (0 en borde/marco/lamina; +-10,11 en los nidos, seteado en BP_HUDArt_SC).\n// Entradas: P (LocalPosition), OffX (CustomPrimitiveData 0), R (CurveR). Devuelve el offset LOCAL.\nif (abs(R) < 1.0) return float3(0.0, 0.0, 0.0);\nfloat px = P.x + OffX;\nfloat ar = abs(R);\nfloat x = clamp(px, -ar * 1.5, ar * 1.5);\nfloat th = x / R;\nreturn float3(R * sin(th) - px, 0.0, R * (1.0 - cos(th)));\n",
+     "inputs": [
+      {
+       "name": "P",
+       "src": {
+        "kind": "node",
+        "desc": "LP",
+        "pin": "XYZ"
+       }
+      },
+      {
+       "name": "OffX",
+       "src": {
+        "kind": "param",
+        "param": "PieceOffX",
+        "pin": ""
+       }
+      },
+      {
+       "name": "R",
+       "src": {
+        "kind": "param",
+        "param": "CurveR",
+        "pin": ""
+       }
+      }
+     ]
+    },
+    {
+     "desc": "HUD3VS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [],
+     "code": "// HUD3VS - M_HUD3_SC, WPO LOCAL (cm; va a Transform Local->World): la curva del HUD (la salida de HUDBendVS, el MISMO nodo\n// que en M_HUD2_SC, por Curvar: 1 en el HUD, 0 en el contenedor suelto, que no se curva) + los segmentos cargados que pasan\n// 0,07 cm adelante (LEEME: WPO += (0, 0, 0,07 * smoothstep(0, 1, Carga[k] * Mostrar)) * (pieza == 8)). Sin arreglos (gotcha 399).\n// Entradas: Bend (HUDBendVS), Curvar, U1 (.y = pieza), U2 (.x = carga), Carga0..4, Mostrar.\nfloat3 w = Bend * Curvar;\nfloat pz = round(U1.y);\nif (abs(pz - 8.0) > 0.5 || U2.x < 0.0) { return w; }\nfloat kc = floor(U2.x);\nfloat ck = (kc < 0.5) ? Carga0 : ((kc < 1.5) ? Carga1 : ((kc < 2.5) ? Carga2 : ((kc < 3.5) ? Carga3 : Carga4)));\nreturn w + float3(0.0, 0.0, 0.07 * smoothstep(0.0, 1.0, ck * Mostrar));\n",
+     "inputs": [
+      {
+       "name": "Bend",
+       "src": {
+        "kind": "custom",
+        "desc": "HUDBendVS",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Curvar",
+       "src": {
+        "kind": "param",
+        "param": "Curvar",
+        "pin": ""
+       }
+      },
+      {
+       "name": "U1",
+       "src": {
+        "kind": "node",
+        "desc": "UV1",
+        "pin": ""
+       }
+      },
+      {
+       "name": "U2",
+       "src": {
+        "kind": "node",
+        "desc": "UV2",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga0",
+       "src": {
+        "kind": "param",
+        "param": "Carga0",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga1",
+       "src": {
+        "kind": "param",
+        "param": "Carga1",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga2",
+       "src": {
+        "kind": "param",
+        "param": "Carga2",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga3",
+       "src": {
+        "kind": "param",
+        "param": "Carga3",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Carga4",
+       "src": {
+        "kind": "param",
+        "param": "Carga4",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Mostrar",
+       "src": {
+        "kind": "param",
+        "param": "Mostrar",
+        "pin": ""
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "HUD3VS",
+      "pin": ""
+     },
+     "to": "WPO_W",
+     "pin": "None"
+    },
+    {
+     "from": {
+      "kind": "node",
+      "desc": "NWS",
+      "pin": ""
+     },
+     "to": "NL",
+     "pin": "None"
+    }
+   ],
+   "outputs": [
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "HUD3PS",
+      "pin": ""
+     },
+     "prop": "MP_EmissiveColor"
+    },
+    {
+     "from": {
+      "kind": "node",
+      "desc": "WPO_W",
+      "pin": ""
+     },
+     "prop": "MP_WorldPositionOffset"
+    }
+   ]
+  }
+ ],
+ "instances": [],
+ "assign": {},
+ "mpcs": []
+}

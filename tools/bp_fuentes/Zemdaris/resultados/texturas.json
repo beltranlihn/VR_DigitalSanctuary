@@ -1,0 +1,18 @@
+{
+ "tx": [
+  [
+   "/Game/Zemdaris/Textures/T_ZemResultadosAtlas",
+   "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/resultados/T_ZemResultadosAtlas.png"
+  ],
+  [
+   "/Game/Zemdaris/Textures/T_ZemHudAtlas",
+   "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/hud/T_ZemHudAtlas.png"
+  ],
+  [
+   "/Game/Zemdaris/Textures/T_ZemTerminar_Text",
+   "C:/Users/beltr/Desktop/Alma Digital Studio/Projects/VR Unreal/VR_Test/Saved/ClaudeScripts/Zemdaris/resultados/T_ZemTerminar_Text.png"
+  ]
+ ],
+ "mi_es": "/Game/Zemdaris/Materials/Resultados/MI_ZemBtn_Terminar_ES",
+ "mi_en": "/Game/SoulCharger/Demo/Materials/MI_DemoBtn_PlateTopFinish_SC"
+}

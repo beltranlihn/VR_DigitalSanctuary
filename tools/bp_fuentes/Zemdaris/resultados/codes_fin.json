@@ -1,0 +1,7 @@
+{
+ "bp": "/Game/Zemdaris/Blueprints/BP_ZemFlow_SC.BP_ZemFlow_SC",
+ "codes": {
+  "FinShow": "(fn FinShow ()\n  (CallFunction|FinSpawn)\n  (Rendering|SetActorHiddenInGame (Variables|Default|GetFin) false)\n  (bind _yaw (Variables|Default|GetPsYaw))\n  (bind _fwd (Math|Vector|MakeVector (Math|Trig|Cos(Degrees) _yaw) (Math|Trig|Sin(Degrees) _yaw) 0.0))\n  (Transformation|SetActorLocationAndRotation (Variables|Default|GetFin) (+ (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0)) (+ (* _fwd 150.0) (Math|Vector|MakeVector 0.0 0.0 -62.0))) (Math|Rotator|MakeRotator 0.0 22.0 (+ _yaw 180.0)) false true)\n  (if (Utilities|String|Contains (GameOptions|ParseOption (Class|GameModeBase|GetOptionsString (Game|GetGameMode)) \"Lang\") \"es\")\n    (Rendering|Material|SetMaterial (Class|BPShareButtonSC|GetPlate (Variables|Default|GetFin)) 1 \"/Game/Zemdaris/Materials/Resultados/MI_ZemBtn_Terminar_ES.MI_ZemBtn_Terminar_ES\")\n    (else\n      (Rendering|Material|SetMaterial (Class|BPShareButtonSC|GetPlate (Variables|Default|GetFin)) 1 \"/Game/SoulCharger/Demo/Materials/MI_DemoBtn_PlateTopFinish_SC.MI_DemoBtn_PlateTopFinish_SC\")))\n  (Class|BPShareButtonSC|Appear (Variables|Default|GetFin))\n  (Class|BPSeqRigSC|ResultsBeam (Variables|Default|GetRig) true)\n  (Variables|Default|SetLastPressN (Class|BPSeqRigSC|GetResPressN (Variables|Default|GetRig)))\n  (Variables|Default|SetFinDone false)\n  (Development|PrintString \"DEMOFLOW: aparece FINISH (laser encendido)\" :bPrintToScreen false))\n"
+ },
+ "evg": ""
+}

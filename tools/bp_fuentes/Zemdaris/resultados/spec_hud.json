@@ -1,0 +1,389 @@
+{
+ "bps": [
+  {
+   "path": "/Game/Zemdaris/Blueprints/BP_ZemHud3_SC",
+   "vars": [
+    [
+     "T",
+     "float",
+     0
+    ],
+    [
+     "Et",
+     "float",
+     0
+    ],
+    [
+     "Ver",
+     "float",
+     0
+    ],
+    [
+     "Seg",
+     "float",
+     0
+    ],
+    [
+     "SegMax",
+     "float",
+     0
+    ],
+    [
+     "Avance",
+     "float",
+     0
+    ],
+    [
+     "Idx",
+     "float",
+     0
+    ],
+    [
+     "IdxA",
+     "float",
+     0
+    ],
+    [
+     "IdxB",
+     "float",
+     0
+    ],
+    [
+     "Nivel",
+     "float",
+     0
+    ],
+    [
+     "Golpe",
+     "float",
+     0
+    ],
+    [
+     "HT",
+     "float",
+     0
+    ],
+    [
+     "L0",
+     "float",
+     0
+    ],
+    [
+     "L1",
+     "float",
+     0
+    ],
+    [
+     "L2",
+     "float",
+     0
+    ],
+    [
+     "L3",
+     "float",
+     0
+    ],
+    [
+     "RelojExt",
+     "float",
+     0
+    ],
+    [
+     "Estado",
+     "int",
+     0
+    ],
+    [
+     "UltB",
+     "int",
+     0
+    ],
+    [
+     "UltM",
+     "int",
+     0
+    ],
+    [
+     "Listo",
+     "bool",
+     0
+    ],
+    [
+     "Hist",
+     "float[]",
+     0
+    ],
+    [
+     "Kit",
+     "obj:/Game/SoulCharger/Demo/Blueprints/BP_DemoHudKit_SC.BP_DemoHudKit_SC_C",
+     0
+    ],
+    [
+     "Flow",
+     "obj:/Game/Zemdaris/Blueprints/BP_ZemFlow_SC.BP_ZemFlow_SC_C",
+     0
+    ],
+    [
+     "Tb",
+     "obj:/SC_Draw/Blueprints/BP_TBDirector_NC.BP_TBDirector_NC_C",
+     0
+    ],
+    [
+     "Nuevo",
+     "bool",
+     1
+    ],
+    [
+     "Dist",
+     "float",
+     1
+    ],
+    [
+     "Opaco",
+     "float",
+     1
+    ],
+    [
+     "DurBreath",
+     "float",
+     1
+    ],
+    [
+     "DurHeart",
+     "float",
+     1
+    ]
+   ],
+   "funcs": [
+    [
+     "HudBusca",
+     []
+    ],
+    [
+     "HudBuscaF",
+     []
+    ],
+    [
+     "HudBuscaT",
+     []
+    ],
+    [
+     "HudOculta",
+     []
+    ],
+    [
+     "HudPoner",
+     []
+    ],
+    [
+     "HudExp",
+     []
+    ],
+    [
+     "HudEstado",
+     [
+      [
+       "Dt",
+       "float"
+      ]
+     ]
+    ],
+    [
+     "HudRelojF",
+     []
+    ],
+    [
+     "HudReloj",
+     []
+    ],
+    [
+     "HudAire",
+     []
+    ],
+    [
+     "HudLatido",
+     []
+    ],
+    [
+     "HudTrazosN",
+     []
+    ],
+    [
+     "HudHist",
+     []
+    ],
+    [
+     "HudLento",
+     []
+    ],
+    [
+     "HudDatos",
+     [
+      [
+       "Dt",
+       "float"
+      ]
+     ]
+    ],
+    [
+     "HudTick",
+     [
+      [
+       "Dt",
+       "float"
+      ]
+     ]
+    ],
+    [
+     "HudInicio",
+     []
+    ],
+    [
+     "ModoYa",
+     [
+      [
+       "E",
+       "int"
+      ]
+     ]
+    ],
+    [
+     "Modo",
+     [
+      [
+       "Exp",
+       "int"
+      ]
+     ]
+    ],
+    [
+     "Reloj",
+     [
+      [
+       "Segundos",
+       "float"
+      ]
+     ]
+    ]
+   ],
+   "comps": [
+    {
+     "name": "Pieza",
+     "class": "/Script/Engine.SkeletalMeshComponent",
+     "props": {
+      "skeletalMeshAsset": {
+       "refPath": "/Game/SoulCharger/ObraV7/Modelos/HUD3/SK_HUD3_SC.SK_HUD3_SC"
+      },
+      "overrideMaterials": [
+       {
+        "refPath": "/Game/Zemdaris/Materials/HUD/M_ZemHud3.M_ZemHud3"
+       },
+       {
+        "refPath": "/Game/Zemdaris/Materials/HUD/M_ZemHudVentana.M_ZemHudVentana"
+       }
+      ],
+      "translucencySortPriority": 30
+     },
+     "xf": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "name": "CunaI",
+     "class": "/Script/Engine.StaticMeshComponent",
+     "props": {
+      "staticMesh": {
+       "refPath": "/Engine/BasicShapes/Plane.Plane"
+      },
+      "overrideMaterials": [
+       {
+        "refPath": "/Game/Zemdaris/Materials/HUD/M_ZemHudCuna.M_ZemHudCuna"
+       }
+      ],
+      "translucencySortPriority": 32
+     },
+     "xf": [
+      [
+       -9.218,
+       0.0,
+       1.524
+      ],
+      [
+       -9.604,
+       0.0,
+       0.0
+      ],
+      [
+       0.052,
+       0.052,
+       0.052
+      ]
+     ]
+    },
+    {
+     "name": "CunaD",
+     "class": "/Script/Engine.StaticMeshComponent",
+     "props": {
+      "staticMesh": {
+       "refPath": "/Engine/BasicShapes/Plane.Plane"
+      },
+      "overrideMaterials": [
+       {
+        "refPath": "/Game/Zemdaris/Materials/HUD/M_ZemHudCuna.M_ZemHudCuna"
+       }
+      ],
+      "translucencySortPriority": 32
+     },
+     "xf": [
+      [
+       9.218,
+       0.0,
+       1.524
+      ],
+      [
+       9.604,
+       0.0,
+       0.0
+      ],
+      [
+       0.052,
+       0.052,
+       0.052
+      ]
+     ]
+    }
+   ],
+   "cdo": {
+    "Nuevo": true,
+    "Dist": 75.0,
+    "Opaco": 0.7,
+    "DurBreath": 150.0,
+    "DurHeart": 135.0,
+    "RelojExt": -1.0,
+    "Seg": -1.0,
+    "Idx": 61.0,
+    "IdxA": 61.0,
+    "IdxB": 73.0,
+    "L0": -99.0,
+    "L1": -99.0,
+    "L2": -99.0,
+    "L3": -99.0,
+    "UltM": -5
+   }
+  }
+ ]
+}

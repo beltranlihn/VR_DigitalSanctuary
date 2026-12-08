@@ -1,0 +1,197 @@
+{
+ "materials": [
+  {
+   "material": "/Game/Zemdaris/Materials/HUD/M_ZemHudCuna",
+   "flags": {
+    "shadingModel": "MSM_Unlit",
+    "blendMode": "BLEND_Translucent",
+    "twoSided": false,
+    "floatPrecisionMode": "MFPM_Full_MaterialExpressionOnly",
+    "bUseTranslucencyVertexFog": false
+   },
+   "params": [
+    {
+     "name": "T",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Lado",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Exp",
+     "kind": "scalar",
+     "default": -1.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Ver",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Indice",
+     "kind": "scalar",
+     "default": 61.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Nivel",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Golpe",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Atlas",
+     "kind": "texobj",
+     "default": "/Game/Zemdaris/Textures/T_ZemHudAtlas",
+     "group": "2 - Atlas",
+     "sampler": "SAMPLERTYPE_LinearGrayscale"
+    }
+   ],
+   "textures": [],
+   "nodes": [
+    {
+     "desc": "UV0",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    {
+     "desc": "PXP",
+     "cls": "MaterialExpressionScreenPosition",
+     "props": {}
+    }
+   ],
+   "customs": [
+    {
+     "desc": "ZemHudCunaPS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [
+      {
+       "outputName": "Alpha",
+       "outputType": "CMOT_Float1"
+      }
+     ],
+     "code": "// GENERADO (no editar): rectangulos x, y, w, h en px del atlas 1024 x 512\nfloat2 ATS = float2(1024.0, 512.0);\nfloat4 R_D = float4(8.0, 182.0, 836.0, 131.0);\nfloat4 R_DEMO = float4(8.0, 321.0, 326.0, 131.0);\nfloat4 R_EEG = float4(8.0, 8.0, 523.0, 166.0);\nfloat CW = 76.0;\n\n// ZemHudCunaPS - M_ZemHudCuna (unlit, translucido, plano de 5,2 cm en cada cuna del HUD3). Cuerpos mate, sin luz de escena.\n// Lado 1 = derecha: EL INDICE (piedra, arco ambar, cifra), siempre. Lado 0 = izquierda: LO QUE HACES:\n//   Entering: un domo que se llena con el aire (Nivel 0..1) · Recognizing: un domo que late (Golpe 1..0) y una onda por latido (Nivel = edad s)\n//   Surrounding: una cuenta por cada trazo hecho (Nivel = cuantos), en las cuatro tintas · menu (Exp -1): una piedra en reposo.\nstruct ZR {\n  float2 dx; float2 dy; float px; float2 at;\n  float pz(Texture2D tx, SamplerState ss, float2 p, float2 o, float2 s, float4 r) {\n    float2 q = (p - o) / s;\n    if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return 0.0;\n    float2 k = r.zw / (s * at);\n    return tx.SampleGrad(ss, (r.xy + q * r.zw) / at, dx * k, dy * k).r;\n  }\n  float gl(Texture2D tx, SamplerState ss, float2 p, float xc, float y, float em, float4 r, float cw, float g) {\n    float w = cw / r.w * 1.26 * em;\n    return pz(tx, ss, p, float2(xc - 0.5 * w, y - 0.98 * em), float2(w, 1.26 * em), float4(r.x + g * cw, r.y, cw, r.w));\n  }\n  float disco(float2 p, float r) { return saturate(0.5 - (length(p) - r) / px); }\n  float aro(float2 p, float r, float w) { return saturate(0.5 - (abs(length(p) - r) - w) / px); }\n  // piedra mate: claro arriba a la izquierda, sombra suave abajo\n  float3 domo(float2 p, float r, float3 col, float3 som) { float2 n = p / max(r, 0.01); float z = sqrt(saturate(1.0 - dot(n, n))); return lerp(som, col, saturate(0.42 + 0.58 * dot(float3(n, z), float3(-0.40, -0.55, 0.73)))); }\n  float sombra(float2 p, float r) { return exp(-max(length(p - float2(0.06, 0.14)) - r * 0.92, 0.0) * 5.0) * 0.32; }\n};\nZR R;\nfloat2 p = (UV - 0.5) * 5.2;\nR.at = ATS; R.dx = ddx(p); R.dy = ddy(p); R.px = max(max(length(R.dx), length(R.dy)), 0.0005);\nfloat3 SOM = float3(0.093, 0.105, 0.195); float3 INK = float3(0.042, 0.038, 0.034); float3 AMB = float3(0.80, 0.335, 0.035);\nfloat3 c = SOM; float a = 0.0; float m = 0.0;\nfloat q = saturate(Ver); float e = q - 1.0; float s = max(1.0 + 2.2 * e * e * e + 1.2 * e * e, 0.001); p /= s;   // entra con rebote corto\nif (Lado > 0.5) {\n  a = R.sombra(p, 1.68); m = R.disco(p, 1.68); c = lerp(c, R.domo(p, 1.68, float3(0.93, 0.92, 0.90), float3(0.60, 0.62, 0.68)), m); a = max(a, m);\n  m = R.aro(p, 2.07, 0.075); c = lerp(c, float3(0.53, 0.57, 0.69), m); a = max(a, m);\n  float f = saturate(Indice / 100.0) * 6.28319; float an = atan2(p.x, -p.y); an = an < 0.0 ? an + 6.28319 : an;\n  m = R.aro(p, 2.07, 0.135) * saturate((f - an) * 2.07 / R.px + 0.5); c = lerp(c, AMB, m); a = max(a, m);\n  m = max(R.disco(p - 2.07 * float2(sin(f), -cos(f)), 0.25), 0.0); c = lerp(c, float3(0.92, 0.55, 0.20), m); a = max(a, m);\n  float v = clamp(floor(Indice + 0.5), 0.0, 99.0);\n  m = max(R.gl(Atlas, AtlasSampler, p, -0.66, 0.77, 2.1, R_D, CW, floor(v / 10.0 + 0.001)), R.gl(Atlas, AtlasSampler, p, 0.66, 0.77, 2.1, R_D, CW, fmod(v, 10.0)));\n  c = lerp(c, INK, m); a = max(a, m);\n} else if (Exp > -0.5 && Exp < 0.5) {\n  float r = 2.05 * (0.46 + 0.54 * saturate(Nivel));\n  a = R.sombra(p, r); m = R.disco(p, r); c = lerp(c, R.domo(p, r, float3(0.74, 0.71, 0.95), float3(0.33, 0.30, 0.60)), m); a = max(a, m);\n  m = R.aro(p, 2.27, 0.045); c = lerp(c, float3(0.25, 0.23, 0.67), m); a = max(a, m);\n} else if (Exp > 1.5) {\n  float r = 1.28 * (1.0 + 0.2 * Golpe); float t = saturate(Nivel / 0.75); float ro = lerp(1.35, 2.3, 1.0 - (1.0 - t) * (1.0 - t));\n  m = R.aro(p, ro, 0.05) * 0.85 * (1.0 - t); c = lerp(c, float3(0.69, 0.19, 0.26), saturate(m * 4.0)); a = max(R.sombra(p, r), m);\n  m = R.disco(p, r); c = lerp(c, R.domo(p, r, float3(0.93, 0.50, 0.55), float3(0.46, 0.17, 0.21)), m); a = max(a, m);\n} else if (Exp > 0.5) {\n  a = R.sombra(p, 2.1); m = R.disco(p, 2.1); c = lerp(c, R.domo(p, 2.1, float3(0.93, 0.92, 0.90), float3(0.62, 0.64, 0.69)), m); a = max(a, m);\n  float n = clamp(Nivel, 0.0, 30.0);\n  for (int i = 0; i < 30; i++) {\n    float fi = float(i);\n    if (fi < n) {\n      float g = fi * 2.39996; float rr = 0.325 * sqrt(fi + 0.35); float2 d = p - rr * float2(sin(g), -cos(g));\n      float k = fmod(fi, 4.0); float3 ct = k < 0.5 ? float3(0.584, 0.242, 0.144) : (k < 1.5 ? float3(0.645, 0.381, 0.077) : (k < 2.5 ? float3(0.332, 0.539, 0.423) : float3(0.212, 0.386, 0.694)));\n      m = R.disco(d, 0.235); c = lerp(c, R.domo(d, 0.235, ct * 1.15, ct * 0.6), m);\n    }\n  }\n} else {\n  a = R.sombra(p, 1.5); m = R.disco(p, 1.5); c = lerp(c, R.domo(p, 1.5, float3(0.93, 0.92, 0.90), float3(0.62, 0.64, 0.69)), m); a = max(a, m);\n}\nAlpha = a * saturate(Ver * 3.0);\nreturn c;\n",
+     "inputs": [
+      {
+       "name": "UV",
+       "src": {
+        "kind": "node",
+        "desc": "UV0",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Px",
+       "src": {
+        "kind": "node",
+        "desc": "PXP",
+        "pin": "PixelPosition"
+       }
+      },
+      {
+       "name": "T",
+       "src": {
+        "kind": "param",
+        "param": "T",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Lado",
+       "src": {
+        "kind": "param",
+        "param": "Lado",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Exp",
+       "src": {
+        "kind": "param",
+        "param": "Exp",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Ver",
+       "src": {
+        "kind": "param",
+        "param": "Ver",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Indice",
+       "src": {
+        "kind": "param",
+        "param": "Indice",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Nivel",
+       "src": {
+        "kind": "param",
+        "param": "Nivel",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Golpe",
+       "src": {
+        "kind": "param",
+        "param": "Golpe",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Atlas",
+       "src": {
+        "kind": "param",
+        "param": "Atlas",
+        "pin": ""
+       }
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "outputs": [
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "ZemHudCunaPS",
+      "pin": ""
+     },
+     "prop": "MP_EmissiveColor"
+    },
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "ZemHudCunaPS",
+      "pin": "Alpha"
+     },
+     "prop": "MP_Opacity"
+    }
+   ]
+  }
+ ],
+ "instances": [],
+ "assign": {},
+ "mpcs": []
+}

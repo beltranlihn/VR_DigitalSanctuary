@@ -1,0 +1,232 @@
+{
+ "materials": [
+  {
+   "material": "/Game/Zemdaris/Materials/Resultados/M_ZemResultados",
+   "flags": {
+    "shadingModel": "MSM_Unlit",
+    "blendMode": "BLEND_Translucent",
+    "twoSided": false,
+    "floatPrecisionMode": "MFPM_Full_MaterialExpressionOnly",
+    "bUseTranslucencyVertexFog": false,
+    "bUsedWithSkeletalMesh": true,
+    "bUsedWithMorphTargets": true
+   },
+   "params": [
+    {
+     "name": "T",
+     "kind": "scalar",
+     "default": -10.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Exp",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Idioma",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Cifra",
+     "kind": "scalar",
+     "default": 5.2,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "IdxIni",
+     "kind": "scalar",
+     "default": 61.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "IdxFin",
+     "kind": "scalar",
+     "default": 73.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "TC",
+     "kind": "scalar",
+     "default": 100000.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Color",
+     "kind": "vector",
+     "default": [
+      0.855,
+      0.848,
+      0.825,
+      1.0
+     ],
+     "group": "3 - Lamina"
+    },
+    {
+     "name": "Opacity",
+     "kind": "scalar",
+     "default": 0.62,
+     "group": "3 - Lamina"
+    },
+    {
+     "name": "Atlas",
+     "kind": "texobj",
+     "default": "/Game/Zemdaris/Textures/T_ZemResultadosAtlas",
+     "group": "2 - Atlas",
+     "sampler": "SAMPLERTYPE_LinearGrayscale"
+    }
+   ],
+   "textures": [],
+   "nodes": [
+    {
+     "desc": "UV0",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    {
+     "desc": "PXP",
+     "cls": "MaterialExpressionScreenPosition",
+     "props": {}
+    }
+   ],
+   "customs": [
+    {
+     "desc": "ZemResultadosPS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [
+      {
+       "outputName": "Alpha",
+       "outputType": "CMOT_Float1"
+      }
+     ],
+     "code": "// GENERADO (no editar): rectangulos x, y, w, h en px del atlas 2048 x 2048\nfloat2 ATS = float2(2048.0, 2048.0);\nfloat4 R_IND_E = float4(8.0, 1204.0, 593.0, 76.0);\nfloat4 R_IND_S = float4(609.0, 1204.0, 709.0, 76.0);\nfloat4 R_INI_E = float4(1326.0, 1204.0, 226.0, 76.0);\nfloat4 R_INI_S = float4(1560.0, 1204.0, 222.0, 76.0);\nfloat4 R_FIN_E = float4(1790.0, 1204.0, 142.0, 76.0);\nfloat4 R_FIN_S = float4(8.0, 1288.0, 208.0, 76.0);\nfloat4 R_DEMO_E = float4(224.0, 1288.0, 417.0, 76.0);\nfloat4 R_DEMO_S = float4(649.0, 1288.0, 941.0, 76.0);\nfloat4 R_U0_E = float4(1598.0, 1288.0, 264.0, 76.0);\nfloat4 R_U0_S = float4(8.0, 1372.0, 273.0, 76.0);\nfloat4 R_U1_E = float4(289.0, 1372.0, 321.0, 76.0);\nfloat4 R_U1_S = float4(618.0, 1372.0, 280.0, 76.0);\nfloat4 R_U2_E = float4(906.0, 1372.0, 208.0, 76.0);\nfloat4 R_U2_S = float4(1122.0, 1372.0, 276.0, 76.0);\nfloat4 R_L0_E = float4(1406.0, 1372.0, 234.0, 76.0);\nfloat4 R_L0_S = float4(1648.0, 1372.0, 334.0, 76.0);\nfloat4 R_L1_E = float4(8.0, 1456.0, 228.0, 76.0);\nfloat4 R_L1_S = float4(244.0, 1456.0, 440.0, 76.0);\nfloat4 R_L2_E = float4(692.0, 1456.0, 199.0, 76.0);\nfloat4 R_L2_S = float4(899.0, 1456.0, 249.0, 76.0);\nfloat4 R_L3_E = float4(1156.0, 1456.0, 438.0, 76.0);\nfloat4 R_L3_S = float4(1602.0, 1456.0, 233.0, 76.0);\nfloat4 R_EEG_E = float4(8.0, 1540.0, 568.0, 76.0);\nfloat4 R_EEG_S = float4(584.0, 1540.0, 780.0, 76.0);\nfloat4 R_X0 = float4(1372.0, 1540.0, 355.0, 76.0);\nfloat4 R_X1 = float4(8.0, 1624.0, 516.0, 76.0);\nfloat4 R_X2 = float4(532.0, 1624.0, 489.0, 76.0);\nfloat4 R_G1_E = float4(8.0, 798.0, 704.0, 146.0);\nfloat4 R_G2_E = float4(720.0, 798.0, 560.0, 146.0);\nfloat4 R_G1_S = float4(1288.0, 798.0, 580.0, 146.0);\nfloat4 R_G2_S = float4(8.0, 952.0, 523.0, 146.0);\nfloat4 R_DB = float4(8.0, 8.0, 1837.0, 302.0);\nfloat4 R_DS = float4(888.0, 952.0, 649.0, 101.0);\nfloat4 R_I0 = float4(1250.0, 318.0, 785.0, 227.0);\nfloat4 R_IF0 = float4(1029.0, 1624.0, 274.0, 75.0);\nfloat4 R_T00 = float4(8.0, 1708.0, 193.0, 59.0);\nfloat4 R_T01 = float4(209.0, 1708.0, 193.0, 59.0);\nfloat4 R_T02 = float4(410.0, 1708.0, 193.0, 59.0);\nfloat4 R_I1 = float4(8.0, 563.0, 785.0, 227.0);\nfloat4 R_IF1 = float4(1311.0, 1624.0, 274.0, 75.0);\nfloat4 R_T10 = float4(611.0, 1708.0, 193.0, 59.0);\nfloat4 R_T11 = float4(812.0, 1708.0, 193.0, 59.0);\nfloat4 R_T12 = float4(1013.0, 1708.0, 193.0, 59.0);\nfloat4 R_I2 = float4(801.0, 563.0, 785.0, 227.0);\nfloat4 R_IF2 = float4(1593.0, 1624.0, 274.0, 75.0);\nfloat4 R_T20 = float4(1214.0, 1708.0, 193.0, 59.0);\nfloat4 R_T21 = float4(1415.0, 1708.0, 193.0, 59.0);\nfloat4 R_T22 = float4(1616.0, 1708.0, 193.0, 59.0);\nfloat4 R_RESP = float4(8.0, 318.0, 613.0, 237.0);\nfloat4 R_RESPF = float4(539.0, 952.0, 341.0, 126.0);\nfloat4 R_ECGA = float4(629.0, 318.0, 613.0, 237.0);\nfloat4 R_ECGB = float4(1545.0, 952.0, 193.0, 92.0);\nfloat4 R_ONDA = float4(8.0, 1106.0, 1781.0, 90.0);\nfloat CWB = 167.0;\nfloat CWS = 59.0;\n\n// ZemResultadosPS - M_ZemResultados (unlit, translucido): la lamina del panel aprobado + los RESULTADOS de una experiencia.\n// Composicion = web/zemdaris-lab/escenas/resultados/lienzo.js, en CM REALES del panel a escala 1,2 (157,2 x 82,8).\n// UV = ventana 0..1, (0,0) arriba a la izquierda. Atlas: T_ZemResultadosAtlas (cobertura en R; textos, cifras y curvas horneadas).\n// Exp 0 Entering (respiracion), 1 Surrounding (dibujo), 2 Recognizing (latido). Idioma 0 EN, 1 ES. T = s desde que entra el contenido.\n// Cifra = numero de la experiencia (por min / trazos / latidos). IdxIni, IdxFin = indice. TC = T en que empieza el cierre (grande = nunca).\n// Datos de DEMOSTRACION: el rotulo entra con la primera cifra y se va con la ultima. Salida = color; Alpha = opacidad.\nstruct ZR {\n  float2 dx; float2 dy; float px; float2 at;\n  float eo(float x) { x = 1.0 - saturate(x); return 1.0 - x * x * x; }\n  float es(float x) { x = saturate(x); return x * x * (3.0 - 2.0 * x); }\n  // pieza del atlas en la caja o..o+s (cm)\n  float pz(Texture2D tx, SamplerState ss, float2 p, float2 o, float2 s, float4 r) {\n    float2 q = (p - o) / s;\n    if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return 0.0;\n    float2 k = r.zw / (s * at);\n    return tx.SampleGrad(ss, (r.xy + q * r.zw) / at, dx * k, dy * k).r;\n  }\n  // texto: x izquierda, y linea base, em = cuerpo (cm), k = entrada (sube desde su linea)\n  float ancho(float em, float4 r) { return em * 1.26 * r.z / r.w; }\n  float txt(Texture2D tx, SamplerState ss, float2 p, float x, float y, float em, float4 r, float k) {\n    if (k <= 0.0) return 0.0;\n    float2 o = float2(x, y - 0.98 * em);\n    float m = step(o.y, p.y) * step(p.y, y + 0.28 * em);\n    return m * pz(tx, ss, p, o + float2(0.0, (1.0 - eo(k)) * 1.3 * em), float2(ancho(em, r), 1.26 * em), r) * saturate(k * 4.0);\n  }\n  // cifra tabular: g 0..9, 10 = punto. cw = ancho de celda en px del atlas, av = avance en cm\n  float gl(Texture2D tx, SamplerState ss, float2 p, float xc, float y, float em, float4 r, float cw, float g) {\n    float w = cw / r.w * 1.26 * em;\n    return pz(tx, ss, p, float2(xc - 0.5 * w, y - 0.98 * em), float2(w, 1.26 * em), float4(r.x + g * cw, r.y, cw, r.w));\n  }\n  // numero entero (dec 0) o con un decimal (dec 1), borde DERECHO en xr. n = digitos\n  float cuantos(float v) { return v >= 999.5 ? 4.0 : (v >= 99.5 ? 3.0 : (v >= 9.5 ? 2.0 : 1.0)); }\n  float num(Texture2D tx, SamplerState ss, float2 p, float xr, float y, float em, float4 r, float cw, float av, float v, float dec, float k) {\n    if (k <= 0.0 || p.y < y - em || p.y > y + 0.3 * em || p.x > xr + em) return 0.0;\n    float y2 = y + (1.0 - eo(k)) * 1.3 * em; float a = 0.0; float x = xr;\n    float n = floor(v * (dec > 0.5 ? 10.0 : 1.0) + 0.5);\n    if (dec > 0.5) { a = gl(tx, ss, p, x - 0.5 * av, y2, em, r, cw, fmod(n, 10.0)); x -= av; a = max(a, gl(tx, ss, p, x - 0.22 * av, y2, em, r, cw, 10.0)); x -= 0.44 * av; n = floor(n / 10.0 + 0.001); }\n    for (int i = 0; i < 4; i++) {\n      if (i == 0 || n > 0.5) { a = max(a, gl(tx, ss, p, x - 0.5 * av, y2, em, r, cw, fmod(n, 10.0))); x -= av; n = floor(n / 10.0 + 0.001); }\n    }\n    return a * saturate(k * 4.0);\n  }\n  float disco(float2 p, float2 c, float r) { return r < 0.01 ? 0.0 : saturate(0.5 - (length(p - c) - r) / px); }\n  // curva horneada (margen 0,6 cm) que se revela hasta k\n  float cur(Texture2D tx, SamplerState ss, float2 p, float2 o, float2 s, float4 r, float k) {\n    return k <= 0.0 ? 0.0 : pz(tx, ss, p, o - 0.6, s + 1.2, r) * saturate((o.x + s.x * k * 1.02 - p.x) / 0.25);\n  }\n  // curva periodica que corre: f = corrimiento 0..1\n  float rio(Texture2D tx, SamplerState ss, float2 p, float2 o, float2 s, float4 r, float k, float f) {\n    if (k <= 0.0 || p.x < o.x || p.x > o.x + s.x * k) return 0.0;\n    float u = frac((p.x - o.x) / s.x + f);\n    float2 q = float2(o.x + u * s.x, p.y);\n    return pz(tx, ss, q, o - 0.6, s + 1.2, r) * saturate((p.x - o.x) / 0.3) * saturate((o.x + s.x * k - p.x) / 0.3);\n  }\n};\nZR R;\nfloat2 W = float2(157.2, 82.8);\n// la curva del panel se compensa aca: vistas desde la persona, las lineas quedan rectas (lienzo.js: curvar)\nfloat2 p = UV * W;\nfloat sc = 1.0 - 1.2 * (1.0 - cos((p.x - 78.6) / 180.0));\np.y = 36.4 + (p.y - 36.4) / sc;\nR.at = ATS; R.dx = ddx(p); R.dy = ddy(p); R.px = max(max(length(R.dx), length(R.dy)), 0.0005);\nfloat3 INK = float3(0.0242, 0.0222, 0.0203); float3 NOTA = float3(0.0685, 0.0630, 0.0578);\nfloat3 AMB = float3(0.4452, 0.1559, 0.0024); float3 ROSA = float3(0.4233, 0.0284, 0.0762);\nfloat3 CE = Exp < 0.5 ? float3(0.1022, 0.0802, 0.5776) : (Exp < 1.5 ? float3(0.0160, 0.2874, 0.1441) : ROSA);\nfloat3 c = Color; float a = Opacity; float m = 0.0;\nbool esp = Idioma > 0.5;\n// barrido de luz al despertar\nfloat sw = T * 150.0 - 30.0 - (p.x * 0.85 + p.y * 0.45);\nc = lerp(c, float3(1.0, 1.0, 1.0), exp(-sw * sw / 70.0) * 0.5 * step(0.0, T));\nfloat S = T - TC;                                         // s desde el cierre\nfloat vI = 1.0 - R.es((S - 0.55) / 0.4); float vE = 1.0 - R.es((S - 0.35) / 0.4); float vL = 1.0 - R.es((S - 0.15) / 0.4); float vO = 1.0 - R.es(S / 0.4);\nfloat XT = 15.6; float X5 = 80.4; float XR = 141.6;\nif (p.y > 60.0 && S < 1.2) {\n  // ---- 4 - actividad cerebral al pie + \"Demo data\", siempre\n  float4 rd = esp ? R_DEMO_S : R_DEMO_E;\n  m = R.txt(Atlas, AtlasSampler, p, XR - R.ancho(3.6, rd), 65.4, 3.6, rd, (T - 0.5) / 0.8) * vI;\n  m = max(m, R.txt(Atlas, AtlasSampler, p, XT, 65.4, 3.6, esp ? R_EEG_S : R_EEG_E, (T - 7.4) / 0.8) * vO);\n  c = lerp(c, NOTA, m); a = lerp(a, 0.98, m);\n  m = R.rio(Atlas, AtlasSampler, p, float2(XT, 67.65), float2(126.0, 5.25), R_ONDA, R.eo((T - 7.7) / 1.9), T / 6.0) * vO;\n  c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n} else if (p.x < 78.0 && S < 1.2) {\n  // ---- 1 - el indice: rotulo, cifra muy grande, su curva y de donde partio\n  float k = R.eo((T - 0.8) / 2.6); float ya = 34.65; float alto = 15.0;\n  m = R.disco(p, float2(12.6, 11.0), 0.8 * R.eo((T - 0.3) / 0.6)) * vI;\n  c = lerp(c, AMB, m); a = lerp(a, 0.98, m);\n  m = R.txt(Atlas, AtlasSampler, p, XT, 12.15, 3.6, esp ? R_IND_S : R_IND_E, (T - 0.3) / 0.8);\n  float v = lerp(IdxIni, IdxFin, k); float avB = 12.6;\n  m = max(m, R.num(Atlas, AtlasSampler, p, XT - 0.9 + avB * R.cuantos(v), 30.15, 20.0, R_DB, CWB, avB, v, 0.0, (T - 0.42) / 0.8));\n  m *= vI; c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n  if (p.y > 33.0 && p.y < 51.0) {\n    float4 rc = Exp < 0.5 ? R_I0 : (Exp < 1.5 ? R_I1 : R_I2); float4 rf = Exp < 0.5 ? R_IF0 : (Exp < 1.5 ? R_IF1 : R_IF2);\n    float2 o = float2(XT, ya); float2 s = float2(54.9, alto);\n    float f = R.pz(Atlas, AtlasSampler, p, o, s, rf) * step(p.x, XT + 54.9 * k) * 0.3 * vI;\n    c = lerp(c, AMB, f); a = lerp(a, max(a, 0.8), f);\n    m = R.cur(Atlas, AtlasSampler, p, o, s, rc, k);\n    // la sesion vuelve a pasar: una luz recorre la curva cada 9 s\n    float q = (p.x - XT) / 54.9 - frac((T - 8.0) / 9.0) * 1.3 + 0.1; float vida = exp(-q * q * 160.0) * step(8.0, T);\n    m *= vI; c = lerp(c, lerp(AMB, float3(1.0, 0.82, 0.5), vida * 0.8), m); a = lerp(a, 0.98, m);\n  }\n  if (p.y > 50.0) {\n    float4 r1 = esp ? R_INI_S : R_INI_E; float4 r2 = esp ? R_FIN_S : R_FIN_E; float av = 2.62;\n    float x1 = XT + R.ancho(3.6, r1) + 1.2; float x2 = x1 + av * 2.0 + 4.0; float x3 = x2 + R.ancho(3.6, r2) + 1.2;\n    float k1 = (T - 0.9) / 0.8; float k2 = (T - 3.0) / 0.8;\n    m = max(R.txt(Atlas, AtlasSampler, p, XT, 54.15, 3.6, r1, k1), R.txt(Atlas, AtlasSampler, p, x2, 54.15, 3.6, r2, k2));\n    m = max(m, R.num(Atlas, AtlasSampler, p, x1 + av * 2.0, 54.15, 4.0, R_DS, CWS, av, IdxIni, 0.0, k1)) * vI;\n    c = lerp(c, NOTA, m); a = lerp(a, 0.98, m);\n    m = R.num(Atlas, AtlasSampler, p, x3 + av * 2.0, 54.15, 4.0, R_DS, CWS, av, IdxFin, 0.0, k2) * vI;\n    c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n  }\n} else if (p.y < 32.2 && S < 1.2) {\n  // ---- 2 - lo propio de la experiencia\n  float k = R.eo((T - 3.6) / 2.4); float kt = (T - 3.3) / 0.8;\n  m = R.txt(Atlas, AtlasSampler, p, X5, 12.15, 3.6, Exp < 0.5 ? R_X0 : (Exp < 1.5 ? R_X1 : R_X2), kt) * vE;\n  c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n  if (Exp > 0.5 && Exp < 1.5) {\n    // SURROUNDING: la cuenta real a la derecha y, debajo, sus trazos como una partitura: cada uno entra en su momento, en su tinta\n    float4 ru = esp ? R_U1_S : R_U1_E; float xu = XR - R.ancho(3.6, ru);\n    m = R.txt(Atlas, AtlasSampler, p, xu, 12.15, 3.6, ru, kt - 0.15) * vE; c = lerp(c, NOTA, m); a = lerp(a, 0.98, m);\n    m = R.num(Atlas, AtlasSampler, p, xu - 1.2, 12.15, 4.0, R_DS, CWS, 2.62, Cifra * k, 0.0, kt - 0.15) * vE; c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n    if (p.y > 14.0) {\n      float n = clamp(Cifra, 0.0, 22.0);\n      for (int i = 0; i < 22; i++) {\n        float fi = float(i);\n        if (fi < n) {\n          float h1 = frac(fi * 0.618034 + 0.31); float h2 = frac(fi * 0.754878 + 0.12); float h3 = frac(fi * 0.569840 + 0.47);\n          float L = lerp(7.0, 17.0, h3) * lerp(1.25, 1.0, n / 22.0); float x0 = X5 + 0.6 + (60.0 - L) * (fi + 0.5 * h2) / max(n, 1.0);\n          float t0 = fi / max(n, 1.0) * 0.86; float ll = L * saturate((k - t0) / 0.14);\n          if (ll > 0.01 && p.x > x0 - 1.0 && p.x < x0 + L + 1.0) {\n            float u = clamp(p.x - x0, 0.0, ll); float w = lerp(0.18, 0.42, h2); float fa = h3 * 6.2832; float am = lerp(0.8, 2.6, h1);\n            float yy = 16.9 + 11.8 * h1 + am * (sin(u * w + fa)); float sl = am * w * cos(u * w + fa);\n            float d = length(float2(p.x - x0 - u, (p.y - yy) / sqrt(1.0 + sl * sl))) - 0.26;\n            float g = fmod(fi * 3.0 + floor(h3 * 2.0), 4.0);\n            float3 ct = g < 0.5 ? float3(0.479, 0.141, 0.069) : (g < 1.5 ? float3(0.485, 0.254, 0.027) : (g < 2.5 ? float3(0.112, 0.275, 0.147) : float3(0.078, 0.188, 0.434)));\n            m = saturate(0.5 - d / R.px) * vE; c = lerp(c, ct, m); a = lerp(a, 0.98, m);\n          }\n        }\n      }\n    }\n  } else {\n    // ENTERING: la respiracion de la sesion, cada vez mas lenta y honda. RECOGNIZING: el registro del latido (ECG), que sigue corriendo\n    float2 o = float2(99.0, 15.15); float2 s = float2(42.6, 15.75); bool b = Exp < 0.5;\n    float v = b ? lerp(Cifra + 3.9, Cifra, k) : Cifra * k; float n = b ? R.cuantos(v) + 1.44 : R.cuantos(v);\n    m = R.num(Atlas, AtlasSampler, p, X5 - 0.3 + 4.55 * n, 20.4, 7.2, R_DB, CWB, 4.55, v, b ? 1.0 : 0.0, kt - 0.15) * vE;\n    c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n    m = R.txt(Atlas, AtlasSampler, p, X5, 25.4, 3.6, b ? (esp ? R_U0_S : R_U0_E) : (esp ? R_U2_S : R_U2_E), kt - 0.3) * vE;\n    c = lerp(c, NOTA, m); a = lerp(a, 0.98, m);\n    if (p.x > 98.0) {\n      if (b) {\n        float f = R.pz(Atlas, AtlasSampler, p, o, s, R_RESPF) * step(p.x, o.x + s.x * k) * 0.28 * vE; c = lerp(c, CE, f); a = lerp(a, max(a, 0.8), f);\n        m = R.cur(Atlas, AtlasSampler, p, o, s, R_RESP, k) * vE;\n      } else m = R.rio(Atlas, AtlasSampler, p, o, s, R_ECGA, k, T / 7.6) * vE;\n      c = lerp(c, CE, m); a = lerp(a, 0.98, m);\n    }\n  }\n} else if (S < 1.2) {\n  // ---- 3 - cuatro lecturas: nombre, trazo corto y valor final (se evalua solo la fila del pixel)\n  float fi = clamp(floor((p.y - 32.15) / 6.0), 0.0, 3.0); float yb = 36.15 + 6.0 * fi; float t0 = 5.4 + 0.45 * fi;\n  float4 rn = fi < 0.5 ? (esp ? R_L0_S : R_L0_E) : (fi < 1.5 ? (esp ? R_L1_S : R_L1_E) : (fi < 2.5 ? (esp ? R_L2_S : R_L2_E) : (esp ? R_L3_S : R_L3_E)));\n  float vf = fi < 0.5 ? (Exp < 0.5 ? 50.0 : (Exp < 1.5 ? 52.0 : 58.0)) : (fi < 1.5 ? (Exp < 1.5 ? 53.0 : 54.0) : (fi < 2.5 ? 92.0 : 64.0));\n  m = R.txt(Atlas, AtlasSampler, p, X5, yb, 3.6, rn, (T - t0) / 0.8);\n  m = max(m, R.num(Atlas, AtlasSampler, p, XR, yb, 4.0, R_DS, CWS, 2.62, vf, 0.0, (T - t0 - 0.3) / 0.8)) * vL;\n  c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n  if (p.x > 108.0 && p.x < 127.5) {\n    float k = R.eo((T - t0 - 0.2) / 1.2); float2 o = float2(112.5, yb - 3.0); float3 cc = INK;\n    if (fi > 2.5) { m = R.rio(Atlas, AtlasSampler, p, float2(112.5, yb - 4.1), float2(12.6, 5.4), R_ECGB, k, T / 1.875); cc = ROSA; }\n    else {\n      float2 s = float2(12.6, 3.0);\n      float4 rt = Exp < 0.5 ? (fi < 0.5 ? R_T00 : (fi < 1.5 ? R_T01 : R_T02)) : (Exp < 1.5 ? (fi < 0.5 ? R_T10 : (fi < 1.5 ? R_T11 : R_T12)) : (fi < 0.5 ? R_T20 : (fi < 1.5 ? R_T21 : R_T22)));\n      m = R.cur(Atlas, AtlasSampler, p, o, s, rt, k);\n    }\n    m *= vL; c = lerp(c, cc, m); a = lerp(a, 0.98, m);\n  }\n}\nif (S > 0.6) {\n  // ---- el cierre: una sola frase\n  float x = 78.6 - 0.5 * R.ancho(7.2, esp ? R_G1_S : R_G1_E);\n  m = max(R.txt(Atlas, AtlasSampler, p, x, 39.0, 7.2, esp ? R_G1_S : R_G1_E, (S - 0.9) / 0.8), R.txt(Atlas, AtlasSampler, p, x, 47.4, 7.2, esp ? R_G2_S : R_G2_E, (S - 1.0) / 0.8));\n  c = lerp(c, INK, m); a = lerp(a, 0.98, m);\n}\nAlpha = a;\nc += (frac(dot(Px, float2(0.7548776662, 0.5698402910))) - 0.5) * 2.0 / 255.0;\nreturn c;\n",
+     "inputs": [
+      {
+       "name": "UV",
+       "src": {
+        "kind": "node",
+        "desc": "UV0",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Px",
+       "src": {
+        "kind": "node",
+        "desc": "PXP",
+        "pin": "PixelPosition"
+       }
+      },
+      {
+       "name": "T",
+       "src": {
+        "kind": "param",
+        "param": "T",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Exp",
+       "src": {
+        "kind": "param",
+        "param": "Exp",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Idioma",
+       "src": {
+        "kind": "param",
+        "param": "Idioma",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Cifra",
+       "src": {
+        "kind": "param",
+        "param": "Cifra",
+        "pin": ""
+       }
+      },
+      {
+       "name": "IdxIni",
+       "src": {
+        "kind": "param",
+        "param": "IdxIni",
+        "pin": ""
+       }
+      },
+      {
+       "name": "IdxFin",
+       "src": {
+        "kind": "param",
+        "param": "IdxFin",
+        "pin": ""
+       }
+      },
+      {
+       "name": "TC",
+       "src": {
+        "kind": "param",
+        "param": "TC",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Color",
+       "src": {
+        "kind": "param",
+        "param": "Color",
+        "pin": "RGB"
+       }
+      },
+      {
+       "name": "Opacity",
+       "src": {
+        "kind": "param",
+        "param": "Opacity",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Atlas",
+       "src": {
+        "kind": "param",
+        "param": "Atlas",
+        "pin": ""
+       }
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "outputs": [
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "ZemResultadosPS",
+      "pin": ""
+     },
+     "prop": "MP_EmissiveColor"
+    },
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "ZemResultadosPS",
+      "pin": "Alpha"
+     },
+     "prop": "MP_Opacity"
+    }
+   ]
+  }
+ ],
+ "instances": [],
+ "assign": {},
+ "mpcs": []
+}

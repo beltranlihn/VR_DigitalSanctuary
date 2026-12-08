@@ -1,0 +1,403 @@
+{
+ "materials": [
+  {
+   "material": "/Game/Zemdaris/Materials/HUD/M_ZemHudVentana",
+   "flags": {
+    "shadingModel": "MSM_Unlit",
+    "blendMode": "BLEND_Translucent",
+    "twoSided": false,
+    "floatPrecisionMode": "MFPM_Full_MaterialExpressionOnly",
+    "bUseTranslucencyVertexFog": false,
+    "bUsedWithSkeletalMesh": true,
+    "bUsedWithMorphTargets": true
+   },
+   "params": [
+    {
+     "name": "T",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Exp",
+     "kind": "scalar",
+     "default": -1.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Seg",
+     "kind": "scalar",
+     "default": -1.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Ver",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Indice",
+     "kind": "scalar",
+     "default": 61.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "H0",
+     "kind": "vector",
+     "default": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "group": "1 - Datos"
+    },
+    {
+     "name": "H1",
+     "kind": "vector",
+     "default": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "group": "1 - Datos"
+    },
+    {
+     "name": "H2",
+     "kind": "vector",
+     "default": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "group": "1 - Datos"
+    },
+    {
+     "name": "H3",
+     "kind": "vector",
+     "default": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "group": "1 - Datos"
+    },
+    {
+     "name": "HF",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Lat",
+     "kind": "vector",
+     "default": [
+      99.0,
+      99.0,
+      99.0,
+      99.0
+     ],
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Opaco",
+     "kind": "scalar",
+     "default": 0.7,
+     "group": "1 - Datos"
+    },
+    {
+     "name": "Atlas",
+     "kind": "texobj",
+     "default": "/Game/Zemdaris/Textures/T_ZemHudAtlas",
+     "group": "2 - Atlas",
+     "sampler": "SAMPLERTYPE_LinearGrayscale"
+    },
+    {
+     "name": "Curvar",
+     "kind": "scalar",
+     "default": 1.0,
+     "group": "6 - Curva"
+    },
+    {
+     "name": "PieceOffX",
+     "kind": "scalar",
+     "default": 0.0,
+     "group": "6 - Curva",
+     "props": {
+      "bUseCustomPrimitiveData": true,
+      "PrimitiveDataIndex": 0
+     }
+    },
+    {
+     "name": "CurveR",
+     "kind": "scalar",
+     "default": 56.0,
+     "group": "6 - Curva"
+    }
+   ],
+   "textures": [],
+   "nodes": [
+    {
+     "desc": "LP",
+     "cls": "MaterialExpressionLocalPosition",
+     "props": {}
+    },
+    {
+     "desc": "WPO_W",
+     "cls": "MaterialExpressionTransform",
+     "props": {
+      "TransformSourceType": "TRANSFORMSOURCE_Local",
+      "TransformType": "TRANSFORM_World"
+     }
+    },
+    {
+     "desc": "UV0",
+     "cls": "MaterialExpressionTextureCoordinate",
+     "props": {
+      "CoordinateIndex": 0
+     }
+    },
+    {
+     "desc": "PXP",
+     "cls": "MaterialExpressionScreenPosition",
+     "props": {}
+    }
+   ],
+   "customs": [
+    {
+     "desc": "HUDBendVS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [],
+     "code": "// HUDBendVS v3 - WPO de CURVATURA del HUD 3D (M_SCObjectTrans_SC y M_SCGlass_SC, solo HUD). Perilla: MPC_HUD_SC.CurveR\n// (cm LOCALES, con signo: |R| < 1 plano; R > 0 extremos hacia +Z; R < 0 hacia -Z). Doblez exacto alrededor del Y local:\n// th = x/R, x' = R*sin(th), z' = R*(1 - cos(th)).\n// v3 (bug de Beltran en el visor: \"al girar la cabeza se enrolla como un tubo y se separa del anillo\"): la v1-v2 armaba la\n// posicion con WorldPosition - ActorPositionWS; ActorPositionWS no tiene version del cuadro previo y puede llegar\n// desfasado respecto de la transformada del primitivo (hijo de un ChildActor pegado a la cabeza). Ahora NO depende del\n// actor: P = LocalPosition (sin offsets) y OffX = CustomPrimitiveData[0] = corrimiento X de la pieza respecto del centro de\n// la pildora, en cm locales (0 en borde/marco/lamina; +-10,11 en los nidos, seteado en BP_HUDArt_SC).\n// Entradas: P (LocalPosition), OffX (CustomPrimitiveData 0), R (CurveR). Devuelve el offset LOCAL.\nif (abs(R) < 1.0) return float3(0.0, 0.0, 0.0);\nfloat px = P.x + OffX;\nfloat ar = abs(R);\nfloat x = clamp(px, -ar * 1.5, ar * 1.5);\nfloat th = x / R;\nreturn float3(R * sin(th) - px, 0.0, R * (1.0 - cos(th)));\n",
+     "inputs": [
+      {
+       "name": "P",
+       "src": {
+        "kind": "node",
+        "desc": "LP",
+        "pin": "XYZ"
+       }
+      },
+      {
+       "name": "OffX",
+       "src": {
+        "kind": "param",
+        "param": "PieceOffX",
+        "pin": ""
+       }
+      },
+      {
+       "name": "R",
+       "src": {
+        "kind": "param",
+        "param": "CurveR",
+        "pin": ""
+       }
+      }
+     ]
+    },
+    {
+     "desc": "HUD3LamVS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [],
+     "code": "// HUD3LamVS - M_HUD3Lamina_SC, WPO LOCAL: la misma curva del HUD (salida de HUDBendVS) por Curvar (1 en el HUD).\nreturn Bend * Curvar;\n",
+     "inputs": [
+      {
+       "name": "Bend",
+       "src": {
+        "kind": "custom",
+        "desc": "HUDBendVS",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Curvar",
+       "src": {
+        "kind": "param",
+        "param": "Curvar",
+        "pin": ""
+       }
+      }
+     ]
+    },
+    {
+     "desc": "ZemHudVentanaPS",
+     "outputType": "CMOT_Float3",
+     "additionalOutputs": [
+      {
+       "outputName": "Alpha",
+       "outputType": "CMOT_Float1"
+      }
+     ],
+     "code": "// GENERADO (no editar): rectangulos x, y, w, h en px del atlas 1024 x 512\nfloat2 ATS = float2(1024.0, 512.0);\nfloat4 R_D = float4(8.0, 182.0, 836.0, 131.0);\nfloat4 R_DEMO = float4(8.0, 321.0, 326.0, 131.0);\nfloat4 R_EEG = float4(8.0, 8.0, 523.0, 166.0);\nfloat CW = 76.0;\n\n// ZemHudVentanaPS - M_ZemHudVentana (unlit, translucido, slot 1 de SK_HUD3_SC): lo que se lee en la ventana del HUD.\n// Tres cosas y ninguna mas: el tiempo que queda (segundos reales), la SENAL de la experiencia y la linea ambar del indice.\n// UV = ventana 0..1. Se trabaja en cm de la pieza (12,36 x 5,46); a 75 cm el reloj mide 0,96 grados de alto y DEMO 0,91 (altura de la mayuscula).\n// Exp -1 menu (EEG, sin reloj), 0 Entering, 1 Surrounding, 2 Recognizing. Seg = s que quedan (< 0: sin reloj). Ver = encendido 0..1.\n// H0..H3 = las ultimas 16 muestras de la respiracion (H0.x la mas nueva, una cada 0,6 s), HF = fraccion desde la ultima.\n// Lat = edad (s) de los ultimos 4 latidos que SONARON (99 = ninguno): el pico del registro cae con el sonido.\nstruct ZR {\n  float2 dx; float2 dy; float px; float2 at;\n  float pz(Texture2D tx, SamplerState ss, float2 p, float2 o, float2 s, float4 r) {\n    float2 q = (p - o) / s;\n    if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return 0.0;\n    float2 k = r.zw / (s * at);\n    return tx.SampleGrad(ss, (r.xy + q * r.zw) / at, dx * k, dy * k).r;\n  }\n  float gl(Texture2D tx, SamplerState ss, float2 p, float xc, float y, float em, float4 r, float cw, float g) {\n    float w = cw / r.w * 1.26 * em;\n    return pz(tx, ss, p, float2(xc - 0.5 * w, y - 0.98 * em), float2(w, 1.26 * em), float4(r.x + g * cw, r.y, cw, r.w));\n  }\n  float sel(float4 v, float i) { return i < 0.5 ? v.x : (i < 1.5 ? v.y : (i < 2.5 ? v.z : v.w)); }\n  float h(float4 a, float4 b, float4 c, float4 d, float i) {\n    i = clamp(i, 0.0, 15.0); return i < 3.5 ? sel(a, i) : (i < 7.5 ? sel(b, i - 4.0) : (i < 11.5 ? sel(c, i - 8.0) : sel(d, i - 12.0)));\n  }\n  float aire(float4 a, float4 b, float4 c, float4 d, float x) {\n    float i = floor(x); float f = x - i; float v0 = h(a, b, c, d, i - 1.0); float v1 = h(a, b, c, d, i); float v2 = h(a, b, c, d, i + 1.0); float v3 = h(a, b, c, d, i + 2.0);\n    return v1 + 0.5 * f * (v2 - v0 + f * (2.0 * v0 - 5.0 * v1 + 4.0 * v2 - v3 + f * (3.0 * (v1 - v2) + v3 - v0)));\n  }\n  float gs(float t, float c, float w) { t = (t - c) / w; return exp(-t * t); }\n  float lat1(float t) { return 0.12 * gs(t, -0.17, 0.045) - 0.12 * gs(t, -0.05, 0.02) + gs(t, 0.0, 0.026) - 0.24 * gs(t, 0.05, 0.022) + 0.25 * gs(t, 0.30, 0.075); }\n  float ecg(float4 L, float e) { return lat1(L.x - e) * saturate(L.x * 12.0) + lat1(L.y - e) + lat1(L.z - e) + lat1(L.w - e) + 0.012 * sin(e * 3.1); }\n  float seg(float2 p, float2 a, float2 b) { float2 u = p - a; float2 v = b - a; return length(u - v * saturate(dot(u, v) / max(dot(v, v), 0.000001))); }\n};\nZR R;\nfloat2 p = UV * float2(12.36, 5.46);\nR.at = ATS; R.dx = ddx(p); R.dy = ddy(p); R.px = max(max(length(R.dx), length(R.dy)), 0.0005);\nfloat3 INK = float3(0.042, 0.038, 0.034); float3 AMB = float3(0.552, 0.212, 0.0116);\nfloat3 CE = Exp < -0.5 ? INK : (Exp < 0.5 ? float3(0.171, 0.146, 0.558) : (Exp < 1.5 ? float3(0.050, 0.130, 0.090) : float3(0.470, 0.080, 0.130)));\nfloat3 c = float3(0.955, 0.947, 0.922); float a = lerp(min(0.32, Opaco), Opaco, Ver); float m = 0.0;   // Opaco = fondo encendido; la tinta queda llena aunque se baje\nfloat X0 = 1.45; float X1 = 10.91;\nif (p.y < 2.0) {\n  if (Seg >= 0.0) {\n    float s = ceil(Seg - 0.001); float mi = floor(s / 60.0 + 0.0001); float r = s - mi * 60.0; float av = 1.105; float y = 1.76; float em = 1.7;\n    m = R.gl(Atlas, AtlasSampler, p, X0 + 0.48, y, em, R_D, CW, fmod(mi, 10.0));\n    m = max(m, R.gl(Atlas, AtlasSampler, p, X0 + 1.23, y - 0.06, em, R_D, CW, 10.0));\n    m = max(m, R.gl(Atlas, AtlasSampler, p, X0 + 1.97, y, em, R_D, CW, floor(r / 10.0 + 0.001)));\n    m = max(m, R.gl(Atlas, AtlasSampler, p, X0 + 1.97 + av, y, em, R_D, CW, fmod(r, 10.0)));\n  }\n  float w = 1.6 * 1.26 * R_DEMO.z / R_DEMO.w;\n  m = max(m, 0.66 * R.pz(Atlas, AtlasSampler, p, float2(X1 - w, 1.76 - 0.98 * 1.6), float2(w, 1.6 * 1.26), R_DEMO));\n  c = lerp(c, INK, m * Ver); a = max(a, m * Ver);\n}\nfloat u = (p.x - X0) / (X1 - X0); float borde = saturate((p.x - X0) / 0.35) * step(p.x, X1 + 0.15);\nif (u > -0.02 && u < 1.03 && p.y > 1.5) {\n  if (Exp > -0.5 && Exp < 0.5) {\n    float x = (1.0 - min(u, 1.0)) * 13.0 + 1.0 - HF; float e = 0.05;\n    float v = R.aire(H0, H1, H2, H3, x); float v2 = R.aire(H0, H1, H2, H3, x + e);\n    float y = 4.30 - 1.95 * v; float sl = (v2 - v) / e * 13.0 / (X1 - X0) * 1.95;\n    m = saturate(0.5 - (abs(p.y - y) / sqrt(1.0 + sl * sl) - 0.13) / R.px) * step(p.x, X1) * borde;\n    float yc = 4.30 - 1.95 * R.aire(H0, H1, H2, H3, 1.0 - HF);\n    m = max(m, saturate(0.5 - (length(p - float2(X1, yc)) - 0.25) / R.px));\n  } else if (Exp > 1.5) {\n    float st = 0.045; float x0 = floor(p.x / st) * st; float es = 5.4 / (X1 - X0); float d = 9.0;\n    float2 q = float2(x0 - 4.0 * st, 0.0); q.y = 3.95 - 1.85 * R.ecg(Lat, (X1 - q.x) * es);\n    for (int i = -3; i <= 5; i++) { float2 n = float2(x0 + float(i) * st, 0.0); n.y = 3.95 - 1.85 * R.ecg(Lat, (X1 - n.x) * es); d = min(d, R.seg(p, q, n)); q = n; }\n    m = saturate(0.5 - (d - 0.085) / R.px) * step(p.x, X1) * borde;\n  } else {\n    float f = frac(u + T / 2.6);\n    m = R.pz(Atlas, AtlasSampler, float2(X0 + f * (X1 - X0), p.y), float2(X0 - 0.3, 1.65), float2(X1 - X0 + 0.6, 3.2), R_EEG) * step(0.0, u) * step(u, 1.0) * borde;\n  }\n  c = lerp(c, CE, m * Ver); a = max(a, m * Ver);\n}\n// la linea del indice, siempre, al pie: sale del dial\nfloat yi = 4.86 - (0.05 * sin(p.x * 0.8 + T * 0.35) + 0.035 * sin(p.x * 1.7 + T * 0.6));\nm = saturate(0.5 - (abs(p.y - yi) - 0.055) / R.px) * step(X0, p.x) * step(p.x, X1 + 0.5) * Ver;\nc = lerp(c, AMB, m); a = max(a, m);\nAlpha = a;\nc += (frac(dot(Px, float2(0.7548776662, 0.5698402910))) - 0.5) * 2.0 / 255.0;\nreturn c;\n",
+     "inputs": [
+      {
+       "name": "UV",
+       "src": {
+        "kind": "node",
+        "desc": "UV0",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Px",
+       "src": {
+        "kind": "node",
+        "desc": "PXP",
+        "pin": "PixelPosition"
+       }
+      },
+      {
+       "name": "T",
+       "src": {
+        "kind": "param",
+        "param": "T",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Exp",
+       "src": {
+        "kind": "param",
+        "param": "Exp",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Seg",
+       "src": {
+        "kind": "param",
+        "param": "Seg",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Ver",
+       "src": {
+        "kind": "param",
+        "param": "Ver",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Indice",
+       "src": {
+        "kind": "param",
+        "param": "Indice",
+        "pin": ""
+       }
+      },
+      {
+       "name": "H0",
+       "src": {
+        "kind": "param",
+        "param": "H0",
+        "pin": "RGBA"
+       }
+      },
+      {
+       "name": "H1",
+       "src": {
+        "kind": "param",
+        "param": "H1",
+        "pin": "RGBA"
+       }
+      },
+      {
+       "name": "H2",
+       "src": {
+        "kind": "param",
+        "param": "H2",
+        "pin": "RGBA"
+       }
+      },
+      {
+       "name": "H3",
+       "src": {
+        "kind": "param",
+        "param": "H3",
+        "pin": "RGBA"
+       }
+      },
+      {
+       "name": "HF",
+       "src": {
+        "kind": "param",
+        "param": "HF",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Lat",
+       "src": {
+        "kind": "param",
+        "param": "Lat",
+        "pin": "RGBA"
+       }
+      },
+      {
+       "name": "Opaco",
+       "src": {
+        "kind": "param",
+        "param": "Opaco",
+        "pin": ""
+       }
+      },
+      {
+       "name": "Atlas",
+       "src": {
+        "kind": "param",
+        "param": "Atlas",
+        "pin": ""
+       }
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "HUD3LamVS",
+      "pin": ""
+     },
+     "to": "WPO_W",
+     "pin": "None"
+    }
+   ],
+   "outputs": [
+    {
+     "from": {
+      "kind": "node",
+      "desc": "WPO_W",
+      "pin": ""
+     },
+     "prop": "MP_WorldPositionOffset"
+    },
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "ZemHudVentanaPS",
+      "pin": ""
+     },
+     "prop": "MP_EmissiveColor"
+    },
+    {
+     "from": {
+      "kind": "custom",
+      "desc": "ZemHudVentanaPS",
+      "pin": "Alpha"
+     },
+     "prop": "MP_Opacity"
+    }
+   ]
+  }
+ ],
+ "instances": [],
+ "assign": {},
+ "mpcs": []
+}

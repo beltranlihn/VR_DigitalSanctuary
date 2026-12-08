@@ -53,3 +53,9 @@
   - Metaball: en `BreathTick` fase 0, `GetActorOfClass(BP_BreathBlob_SC)` -> `SetEnvT 0.6`, puesto por cirugía de dos nodos después de `SetRigActive`, sin reescribir el grafo. En PIE: `BLOB: salida terminada` a los 1,9 s, nace normal a los 66 s, tres ciclos. Falta medir en las gafas si el tirón al nacer bajó.
   - `R_tick.py` LEER daba `igual` false solo por nombres: con otras clases cargadas el lector muestra `StageIntro` de `BPBreathStageSC` como `BPHeartManagerSC`. Por eso no se usó ESCRIBIR. Para volver: borrar esos dos nodos y unir `SetRigActive` con el `Branch` siguiente.
   - La "H" oscura que se ve en el suelo en PIE ya estaba antes y no sale en las capturas de las gafas.
+- 2026-12-08 08:57 **PC de la casa, bloque 3 (HUD nuevo y resultados).** Respaldo: `respaldo/casa_0824_b2/` (antes de los bloques 2 y 3). Scripts: `tools/bp_fuentes/Zemdaris/resultados/`.
+  - En Breath (46 actores), Heart (35) y Draw (41): `Zem_HUD3` y `Zem_Resultados` nuevos, y `Results` pasa de `BP_DemoResults_SC` a su hija `BP_ZemRes_SC`. `FinShow` de `BP_ZemFlow_SC`: FINISH a -62 cm, inclinado 22°, TERMINAR si `Lang` contiene "es".
+  - 🔴 Dos cosas hechas a mano, que NO están en los scripts (si se vuelven a correr, se pierden): (1) `MI_ZemBtn_Finish_EN` y `MI_ZemBtn_Terminar_ES` con `Base` (0,055 0,06 0,11), porque el texto no se leía sobre fondo claro; `FinShow` apunta a ellas. (2) `BP_ZemPanelRes_SC`: variable `SubBaja` (2,5 cm) y función `PanSub` al final de `Abrir`, que baja `BP_ZemVoz_SC` para que el subtítulo no tape FINISH.
+  - Probado en PIE, en inglés, con etapas acortadas: las tres llegan a resultados sin errores de Blueprint nuevos; ENTERING vuelve al menú solo.
+  - Sin probar: apretar FINISH con el gatillo, TERMINAR y los textos en español, el agradecimiento en pantalla, mano izquierda, fps, gafas. Con un solo trazo el panel dice "1 TRAZOS".
+  - Volver: `n9_quitar_hud.py`, `n9_quitar_res.py`, `n9b_volver_res.py`, `r6_boton_volver.py`.
