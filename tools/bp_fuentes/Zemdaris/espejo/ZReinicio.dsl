@@ -1,0 +1,17 @@
+(fn ZReinicio ()
+  (if (and (Variables|Link|GetLevelSync) (and (not (Variables|Z-Estado|GetOpening)) (>= (Utilities|Array|Length (Variables|Z-Estado|GetRStF)) 10)))
+    (if (== (Variables|Default|GetZMarcaR) 0.0)
+      (if (Utilities|String|EqualExactly(String) (Variables|Z-Estado|GetRemoteLevel) (Game|GetCurrentLevelName true))
+        (Variables|Default|SetZMarcaR (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetRStF) 9)))
+      (elif (== (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetRStF) 9) (Variables|Default|GetZMarcaR))
+        (Variables|Default|SetZCambio 0.0)
+        (else
+          (Variables|Default|SetZCambio (+ (Variables|Default|GetZCambio) (Utilities|Time|GetWorldDeltaSeconds)))
+          (if (and (>= (Variables|Default|GetZCambio) 1.0) (Utilities|String|EqualExactly(String) (Variables|Z-Estado|GetRemoteLevel) (Game|GetCurrentLevelName true)))
+            (if (>= (Utilities|Time|GetGameTimeInSeconds) 8.0)
+              (Variables|Z-Estado|SetOpening true)
+              (Development|PrintString "MIRROR: las gafas se reiniciaron, el robot vuelve a abrir el nivel" :bPrintToScreen false)
+              (Game|OpenLevel(byName) (Utilities|String|StringToName (Variables|Z-Estado|GetRemoteLevel)))
+              (else
+                (Variables|Default|SetZMarcaR (Utilities|Array|Get(acopy) (Variables|Z-Estado|GetRStF) 9))
+                (Variables|Default|SetZCambio 0.0)))))))))
