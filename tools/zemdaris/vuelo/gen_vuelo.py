@@ -5,7 +5,6 @@ A = os.path.dirname(os.path.abspath(__file__)); Z = os.path.dirname(A); ROOT = o
 sys.path.insert(0, os.path.join(Z, 'paso')); import tiempos as X
 rd = lambda *p: open(os.path.join(*p), encoding='utf-8').read()
 DUR, REPOSO = 1.5, 0.10        # s que dura el vuelo; s que queda quieto sobre la cuna (ya pegado al HUD) antes del cambio: ahi se mide el error
-SUB_Z = 1.3                    # cm: altura relativa de la voz (subtitulo) cuando ya esta el HUD
 CERCA = 0.41                   # la cuna usa 0,42: un pelo mas cerca
 # ---- shader
 h = re.sub(r'\b(ATS|R_D|CW)\b', r'H_\1', '\n'.join(l for l in rd(Z, 'hud', 'atlas_rects.hlsl').splitlines() if re.search(r'\b(ATS|R_D|CW)\b', l)))
@@ -66,12 +65,11 @@ f['VueloLlega'] = fn('VueloLlega', W('Llego', 'true'), '(CallFunction|VueloMide)
 f['VueloTick'] = fn('VueloTick', '(if (not %s)\n    (Utilities|IsValid %s\n      (:"Is Valid"\n        (if (>= %s %s)\n          (CallFunction|VueloLlega)\n          (else\n            (CallFunction|VueloPone))))))' % (G('Llego'), G('Hud'), G('T'), TM('VI', DUR + REPOSO)))
 NUEVAS = list(f)
 # ---- funciones que cambian (el resto de BP_ZemPaso_SC no se toca)
-f['PasoHud'] = fn('PasoHud', W('Kit', '(Actor|GetActorOfClass "%s")' % rc(KIT)), W('Hud', '(Actor|GetActorOfClass "%s")' % rc(HUD)), '(CallFunction|PasoSubSube)',
+f['PasoHud'] = fn('PasoHud', W('Kit', '(Actor|GetActorOfClass "%s")' % rc(KIT)), W('Hud', '(Actor|GetActorOfClass "%s")' % rc(HUD)),
     '(Utilities|IsValid %s\n    (:"Is Valid"\n      (Class|BPDemoHudKitSC|HudInstall %s)\n      (CallFunction|PasoHudN)))' % (G('Kit'), G('Kit')))
 f['PasoHudN'] = fn('PasoHudN', '(Utilities|IsValid %s\n    (:"Is Valid"\n      (Rendering|SetTranslucentSortPriority (Class|BPZemHud3SC|GetPieza %s) 60)\n      (if %s\n        (Rendering|SetVisibility %s false false)\n        (CallFunction|VueloEmpieza)\n        (else\n          %s))))' % (G('Hud'), G('Hud'), G('ConCalibracion'), CUN, W('Llego', 'true')))
 # el subtitulo sube para no caer sobre el HUD (la voz nace en (0, 0, -3.5)). 1,3 es un calculo por fotos del integrador: verificar en juego
-f['PasoSubSube'] = fn('PasoSubSube', '(Utilities|IsValid %s\n    (:"Is Valid"\n      (Transformation|SetActorRelativeLocation :self %s :NewRelativeLocation (Math|Vector|MakeVector 0.0 0.0 %.1f) :bSweep false :bTeleport true)))' % (G('Voz'), G('Voz'), SUB_Z))
-NUEVAS += ['PasoHudN', 'PasoSubSube']
+NUEVAS += ['PasoHudN']
 viv = rd(ROOT, 'VR_Test', 'Saved', 'ClaudeScripts', 'Zemdaris', 'paso', 'codes_paso.json') and json.loads(rd(ROOT, 'VR_Test', 'Saved', 'ClaudeScripts', 'Zemdaris', 'paso', 'codes_paso.json'))['codes']
 a = '(>= %s %s)' % (G('T'), TM('EN')); assert viv['PasoPortal'].count(a) == 1; f['PasoPortal'] = viv['PasoPortal'].replace(a, '(>= %s %s)' % (G('T'), TM('VI')))
 E = lambda p, x: '(Rendering|Material|SetScalarParameterValueonMaterials %s "%s" %s)' % (G('Esfera'), p, x)
@@ -116,7 +114,7 @@ def genera():
     sc2('v3_estructura.py', 'estructura.py', [("        elif t.endswith('[]')", "        elif t == 'vec': n += T(BT + 'add_struct_variable', {'blueprint': Bo, 'name': v, 'struct_type': ref('/Script/CoreUObject.Vector')})[0]\n        elif t.endswith('[]')")], SPEC='spec_vuelo.json')
     IDS = sorted({i for s in f.values() for i in re.findall(r'\(((?:Class|Math|Transformation|Rendering|Utilities|Camera|Actor)\|[^\s]+)', s)}); IDS = [i.rstrip(')') if i.count('(') < i.count(')') else i for i in IDS]
     sc2('v4_ids.py', 'ids.py', [("i not in s", "i.lower() not in [z.lower() for z in s]")], IDS=IDS, GRAFO=r(BP) + ':VueloPone')
-    wj('codes_vuelo.json', {'bp': r(BP), 'codes': f, 'evg': ''}); ORD = ['VueloEmpieza', 'VueloAvance', 'VueloPuntas', 'VueloPega', 'VueloPone', 'VueloMide', 'VueloLlega', 'VueloTick', 'PasoHudN', 'PasoSubSube'] + CAMBIAN; assert set(ORD) == set(f); sc2('v5_grafos.py', 'grafos.py', JSON='codes_vuelo.json', FUNCS=ORD, EVG=False)
+    wj('codes_vuelo.json', {'bp': r(BP), 'codes': f, 'evg': ''}); ORD = ['VueloEmpieza', 'VueloAvance', 'VueloPuntas', 'VueloPega', 'VueloPone', 'VueloMide', 'VueloLlega', 'VueloTick', 'PasoHudN'] + CAMBIAN; assert set(ORD) == set(f); sc2('v5_grafos.py', 'grafos.py', JSON='codes_vuelo.json', FUNCS=ORD, EVG=False)
     # v6: el parche de la esfera, sobre el codigo VIVO del nodo (no lo reemplaza entero)
     s = CAB + 'CAMBIOS = %r\nM = %r\n' % (CAMBIOS, MP) + '''# cambia tres lineas del nodo ZemPasoPS en M_ZemPaso, recompila y guarda. Va DESPUES de v5: sin el plano, el indice desapareceria.
 def run():

@@ -18,6 +18,7 @@ Variantes:
   sentado      todo el menu con la cabeza 45 cm mas abajo: el laser tiene que dar donde se ven los botones
   chico        en la experiencia la cabeza esta 35 cm mas abajo (persona baja, o silla baja): nada se tiene que cortar con el suelo o el mar
   cabeza       corre la cabeza con las figuras a la vista (los dos ojos, a 6,3 cm) y en la calibracion (20 cm a cada lado, 15 arriba); imprime la hora de cada postura
+  giro         gira la cabeza mientras el numero de la calibracion viaja al HUD
   alto         en la experiencia la cabeza esta 20 cm mas arriba (1,40 m)
   dosfig       las dos manos apuntan a figuras distintas antes de elegir
   nadie        en la experiencia no hace nada
@@ -296,6 +297,9 @@ def menu(p, L, exp, idi, mano, var):
                         if t1 <= q < t2:
                             dy, dz = y2, z2
                 p.ojo = (o[0] + (6.25 * t * t if t < 4 else 100 + 50 * (t - 4)), o[1] + dy, o[2] + dz)
+                if "giro" in var and p.t8:          # gira hasta 20 grados a cada lado, 30 grados/s, mientras el numero viaja al HUD
+                    q = time.time() - p.t8 - (15.2 if idi == "es" else 12.4)
+                    p.mira = (0.0, 20.0 * math.sin(1.5 * q) if 0 < q < 4.189 else 0.0)
         p.fn = fn
     viaje()
     for f in (7, 8, 10):

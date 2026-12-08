@@ -9,13 +9,15 @@ El índice ya no se encoge dentro del dibujo de la esfera hacia un punto fijo. E
 | Cambio por `CunaD` (el HUD termina de armarse 1,35 s después de instalarse) | 14,54 | 17,30 |
 | Portal (no cambia) | 14,63 | 17,46 |
 
+**Estado (2026-12-08, 15:05): integrado en el proyecto.** El subtítulo del menú NO se mueve: el solape de las fotos venía de la cámara retrasada del robot de Windows y lo arregló `HudSigue` en `BP_ZemHud3_SC`.
+
 ## Integrar (con `Test_QuestCtrl` abierto, sin PIE)
 `python tools/zemdaris/vuelo/gen_vuelo.py` ya escribió los pasos en `VR_Test/Saved/ClaudeScripts/Zemdaris/vuelo/`. Cada uno es un script para `execute_tool_script`, se puede repetir y devuelve `err` vacío si salió bien.
 1. `v1_material.py`: crea `Materials/Paso/M_ZemVuelo`. Tiene que decir 6/6 y 2/2 entradas, 3 de 3 salidas.
 2. `v2_compila.py`: lo recompila y lo guarda. Buscar `M_ZemVuelo` y `error` en el log.
 3. `v3_estructura.py`: variables, funciones vacías y el plano `Vuelo` en `BP_ZemPaso_SC`.
 4. `v4_ids.py`: solo lee. `faltan` tiene que salir vacío. Sin antecedente en el repo: `Transformation|GetRightVector` (si se llama distinto, cambiarlo en `gen_vuelo.py` y regenerar).
-5. `v5_grafos.py`: escribe 10 funciones nuevas y 4 que cambian. Vacía cada grafo antes de escribir. Si devuelve `faltan`, correr otra vez con esas en `FUNCS`.
+5. `v5_grafos.py`: escribe 9 funciones nuevas y 4 que cambian. Vacía cada grafo antes de escribir. Si devuelve `faltan`, correr otra vez con esas en `FUNCS`.
 6. `v6_esfera.py`: **al final**, cambia tres líneas del nodo `ZemPasoPS` en `M_ZemPaso`. Para si el código vivo no es el esperado.
 7. Guardar `M_ZemVuelo`, `BP_ZemPaso_SC`, `M_ZemPaso`. El nivel `L_Zem_Menu` no hace falta tocarlo.
 8. En el repo: copiar `ZemPasoPS_body_nuevo.hlsl` sobre `tools/zemdaris/paso/ZemPasoPS_body.hlsl`. `gen_paso.py` no conoce estas funciones: no volver a correr su `p5_grafos.py`. (`probar_vuelo.py` compara con el cuerpo viejo: después de copiarlo, su asserción salta.)
@@ -29,8 +31,7 @@ Variables: `Fl`, `Lejos` (float) · `Va`, `Vb` (Vector) · `Pegado`, `Llego` (bo
 
 | Función | Antes | Después |
 |---|---|---|
-| `PasoHud` | instala el kit y pone `Pieza` en 60 | guarda `Hud`, sube el subtítulo (`PasoSubSube`), instala y llama a `PasoHudN` |
-| `PasoSubSube` | — | si hay `Voz`, la pone en (0, 0, 1,3) relativo. El 1,3 (`SUB_Z`) es un cálculo por fotos: falta verlo en juego |
+| `PasoHud` | instala el kit y pone `Pieza` en 60 | guarda `Hud`, instala y llama a `PasoHudN` |
 | `PasoHudN` | — | `Pieza` en 60; con calibración esconde `CunaD` y empieza el vuelo; sin calibración no hay vuelo |
 | `PasoPortal` | `PasoHud` en `tEN` (13,84 / 16,60) | en `tVI` (12,94 / 15,70) |
 | `PasoTick` | … `PasoPortal` | … `PasoPortal`, `VueloTick` |
