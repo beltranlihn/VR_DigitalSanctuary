@@ -149,6 +149,7 @@ def salir(p, L, donde):
     d = len(L.lineas)
     p.aga["l"] = p.aga["r"] = 1.0
     n0 = len(L.hist)
+    p.fn, p.ojo, p.mira = None, OJOS["L_Zem_Menu"], (0.0, 0.0)      # la cabeza ya en la altura del menu: este la toma 0,2 s despues de abrir
     ok = L.hasta(lambda: any(h[1] == "L_Zem_Menu" and h[2] in (0, 1) for h in L.hist[n0:]), 8)
     p.aga["l"] = p.aga["r"] = 0.0
     print("  salida con los dos agarres en %s: %s" % (donde, "vuelve al menu" if ok else "NO VUELVE"), flush=True)
@@ -387,6 +388,8 @@ def experiencia(p, L, exp, mano, var):
         falla("%s: FINISH no respondio al laser (4 intentos)" % exp)
     if intento and L.fase != 17:
         falla("%s: FINISH necesito %d intentos" % (exp, intento + 1))
+    L.hasta(lambda: L.nivel == "L_Zem_Menu", 3.2)                        # el velo tarda 2,5 s en cerrar
+    p.ojo, p.mira = OJOS["L_Zem_Menu"], (0.0, 0.0)
     if not L.hasta(lambda: L.nivel == "L_Zem_Menu", 60):
         falla("%s: no volvio al menu" % exp)
         return False
