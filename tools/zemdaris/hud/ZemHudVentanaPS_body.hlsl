@@ -32,8 +32,8 @@ struct ZR {
 ZR R;
 float2 p = UV * float2(12.36, 5.46);
 R.at = ATS; R.dx = ddx(p); R.dy = ddy(p); R.px = max(max(length(R.dx), length(R.dy)), 0.0005);
-float3 INK = float3(0.042, 0.038, 0.034); float3 AMB = float3(0.552, 0.212, 0.0116);
-float3 CE = Exp < -0.5 ? INK : (Exp < 0.5 ? float3(0.171, 0.146, 0.558) : (Exp < 1.5 ? float3(0.050, 0.130, 0.090) : float3(0.470, 0.080, 0.130)));
+float3 INK = lerp(float3(0.042, 0.038, 0.034), float3(0.880, 0.870, 0.840), Claro); float3 AMB = lerp(float3(0.552, 0.212, 0.0116), float3(0.930, 0.520, 0.150), Claro);   // Claro 0..1: tinta clara sobre fondo oscuro
+float3 CE = Exp < -0.5 ? INK : (Exp < 0.5 ? float3(0.171, 0.146, 0.558) : (Exp < 1.5 ? lerp(float3(0.050, 0.130, 0.090), float3(0.430, 0.800, 0.600), Claro) : float3(0.470, 0.080, 0.130)));
 float3 c = float3(0.955, 0.947, 0.922); float a = lerp(min(0.32, Opaco), Opaco, Ver); float m = 0.0;   // Opaco = fondo encendido; la tinta queda llena aunque se baje
 float X0 = 1.45; float X1 = 10.91; float XT = 0.5 * (X0 + X1) - 1.78;
 if (p.y < 2.0) {
