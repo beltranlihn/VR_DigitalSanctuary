@@ -1,0 +1,9 @@
+{
+ "_": "Unico lugar con los valores de la mezcla de ZEMDARIS. Se aplican con ue_3_mezcla.py. Recalcular: python mezcla.py",
+ "limitador": {"InputGainDb": 11.0, "ThresholdDb": -3.2, "KneeBandwidthDb": 0.0, "LookAheadMsec": 1.5, "AttackTimeMsec": 0.0, "ReleaseTimeMsec": 250.0, "OutputGainDb": 0.0, "bAnalogMode": false},
+ "headroom_db": {"Android": -6.0, "Windows": -3.0},
+ "musica_vol": {"L_Zem_Menu": 0.85, "L_Zem_Breath": 0.62, "L_Zem_Heart": 0.38, "L_Zem_Draw": 1.6},
+ "pacer_sfx_vol": {"L_Zem_Breath": 0.62},
+ "duck": {"DuckDb": 6.0, "DuckBaja": 0.3, "DuckSube": 0.8},
+ "voz_objetivo_lufs": -15.2
+}
