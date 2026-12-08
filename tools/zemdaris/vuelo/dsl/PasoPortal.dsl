@@ -9,8 +9,6 @@
     (Development|PrintString "ZEMPASO: portal" :bPrintToScreen false))
   (if (and (== (Variables|Default|GetN) 9) (>= (Variables|Default|GetT) (select (Variables|Default|GetEnEsp) 22.46 19.63)))
     (Variables|Default|SetN 10)
-    (if (Variables|Default|GetConTitulo)
-    (Audio|PlaySound2D "/Game/Zemdaris/Audio/SFX/SND_Zem_Titulo.SND_Zem_Titulo" 1.0))
     (Development|PrintString "ZEMPASO: titulo" :bPrintToScreen false))
   (if (and (== (Variables|Default|GetN) 10) (>= (Variables|Default|GetT) (select (Variables|Default|GetConTitulo) (select (Variables|Default|GetEnEsp) 26.56 23.73) (+ (select (Variables|Default|GetEnEsp) 22.46 19.63) 0.3))))
     (Variables|Default|SetN 11)

@@ -65,9 +65,9 @@ FIN_B = FN('PasoFin', '', W('Terminado', 'true'), W('Activo', 'false'), '(Utilit
 f['PasoFin'] = FIN_B   # Class|Actor|GetTags no existe en 5.8
 def EV(i, t, *b): return SI('(and (== %s %d) (>= %s %s))' % (G('N'), i, G('T'), t), W('N', str(i + 1)), *b)
 DI = lambda n: (W('Cual', str(n)), '(CallFunction|PasoVoz)')
-f['PasoCal'] = FN('PasoCal', '', EV(0, TM('Z03'), *DI(3)), *([EV(i, TM('L%d' % i), SND('SND_Zem_Senal', '0.8')) for i in (1, 2, 3, 4)] + [EV(5, TM('Z04'), *DI(4), SND('SND_Zem_Indice', '0.8')), EV(6, TM('Z05'), *DI(5))]))
+f['PasoCal'] = FN('PasoCal', '', EV(0, TM('Z03'), *DI(3)), *([EV(i, TM('L%d' % i)) for i in (1, 2, 3, 4)] + [EV(5, TM('Z04'), *DI(4)), EV(6, TM('Z05'), *DI(5))]))
 f['PasoPortal'] = FN('PasoPortal', '', EV(7, TM('EN'), '(CallFunction|PasoHud)', PR('HUD')), EV(8, TM('PO'), SND('SND_Zem_Portal', '1.0'), PR('portal')),
-    EV(9, TM('TI'), SI(G('ConTitulo'), SND('SND_Zem_Titulo', '1.0')), PR('titulo')), EV(10, '(select %s %s (+ %s 0.3))' % (G('ConTitulo'), TM('FI'), TM('TI')), '(CallFunction|PasoFin)'))
+    EV(9, TM('TI'), PR('titulo')), EV(10, '(select %s %s (+ %s 0.3))' % (G('ConTitulo'), TM('FI'), TM('TI')), '(CallFunction|PasoFin)'))
 FINT = '(select %s %s (+ %s 0.3))' % (G('ConTitulo'), TM('FI'), TM('TI'))
 # el volumen maestro baja en los ultimos 1,8 s (con la cola del titulo): al terminar ya esta en 0 y el menu abre el nivel enseguida, sin salto ni blanco mudo. El nivel lo repone (FBoot).
 f['PasoVolumen'] = FN('PasoVolumen', '', SI('(>= %s (- %s 1.8))' % (G('T'), FINT), '(Audio|SetSubmixOutputVolume(lineargain) %s (Math|Float|MapRangeClamped %s (- %s 1.8) (- %s 0.1) 1.0 0.0))' % (G('Mezcla'), G('T'), FINT, FINT)))

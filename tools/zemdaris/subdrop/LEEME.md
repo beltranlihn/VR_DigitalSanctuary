@@ -3,6 +3,10 @@
 Nota de Beltrán: "Cuando inician y terminan las experiencias, hay un audio como de subdrop que es malisimo. Simplemente usar el
 sonido de entrada y salida de animacion de los sensores."
 
+🔴 **REEMPLAZADO el 2026-12-09.** Beltrán rechazó también los sonidos que se pusieron acá (`VR_shep_scale_down_02` al terminar y `ProtoSelect` al aparecer:
+"es como una sinusoide bajando. Es horrible"). Ya no suena nada al aparecer ni al desaparecer: ver [`../sin_sonido_aparicion/`](../sin_sonido_aparicion/LEEME.md).
+La sección 4 **no se vuelve a aplicar**; las demás sirven para saber dónde estaba cada clip.
+
 **Estado (2026-12-08, 15:02): APLICADO (A, B, C y D), leído de vuelta y guardado. No se ha oído en el juego.** En `L_Zem_Draw`, D1 quedó en None y no en `VR_shep_scale_down_02`: ese clip ya suena al guardar el dibujo.
 
 Los segundos son los de la grabación de la pasada A0 (`zem_breath_1..4.wav`). **Solo existe grabación de ENTERING.** Lo de RECOGNIZING y
